@@ -9,6 +9,8 @@ final class InventoryStore: ObservableObject {
     @Published private(set) var assignments: [SlotAssignment] = []
     @Published private(set) var lowStockThreshold = 20.0
     @Published private(set) var spoolman = false
+    /// Ask before assigning a spool whose material doesn't match the slot (server setting).
+    @Published private(set) var filamentWarnings = true
     @Published private(set) var loaded = false
     @Published var error: String?
 
@@ -42,10 +44,14 @@ final class InventoryStore: ObservableObject {
         if let settings = try? await APIClient.shared.inventorySettings() {
             spoolman = settings.spoolmanEnabled == true && !(settings.spoolmanUrl ?? "").isEmpty
             if let t = settings.lowStockThreshold, t > 0 { lowStockThreshold = t }
+            filamentWarnings = settings.disableFilamentWarnings != true
         } else if let status = try? await APIClient.shared.spoolmanStatus() {
             spoolman = status.enabled == true && !(status.url ?? "").isEmpty
         }
     }
+
+    /// Re-reads Spoolman mode and the filament-warning setting, e.g. before a scan.
+    func refreshMode() async { await detectMode() }
 
     func load(includeArchived: Bool? = nil) async {
         if let includeArchived { self.includeArchived = includeArchived }

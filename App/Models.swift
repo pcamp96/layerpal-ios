@@ -436,6 +436,9 @@ struct Spool: Codable, Identifiable {
     let weightLocked: Bool?
     /// Raw timestamp string; non-nil means archived.
     let archivedAt: String?
+    /// Slicer filament preset id and name, for the material check before an assign.
+    let slicerFilament: String?
+    let slicerFilamentName: String?
 
     var remainingGrams: Double { max(0, (labelWeight ?? 1000) - (weightUsed ?? 0)) }
     var remainingFraction: Double { (labelWeight ?? 0) > 0 ? remainingGrams / (labelWeight ?? 1000) : 0 }

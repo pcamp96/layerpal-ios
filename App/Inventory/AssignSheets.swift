@@ -8,6 +8,9 @@ struct SlotTarget: Identifiable, Hashable {
     let unitTitle: String
     let colorHex: String?
     let filament: String
+    /// What the printer reports in the slot (`tray_type`, `tray_sub_brands`), for the material check.
+    var trayType: String? = nil
+    var trayProfile: String? = nil
 
     var id: String { "\(amsId)-\(trayId)" }
 
@@ -22,7 +25,8 @@ struct SlotTarget: Identifiable, Hashable {
                                       title: SlotNaming.name(amsId: unit.id, trayId: tray.id),
                                       unitTitle: unit.displayName,
                                       colorHex: tray.isEmpty ? nil : tray.trayColor,
-                                      filament: tray.isEmpty ? "Empty" : tray.label))
+                                      filament: tray.isEmpty ? "Empty" : tray.label,
+                                      trayType: tray.trayType, trayProfile: tray.traySubBrands))
             }
         }
         let external = (status.vtTray ?? []).sorted { $0.id < $1.id }
@@ -33,14 +37,15 @@ struct SlotTarget: Identifiable, Hashable {
                                       title: external.count == 2 ? (slot == 0 ? "Ext-L" : "Ext-R") : "External spool",
                                       unitTitle: "External",
                                       colorHex: tray.isEmpty ? nil : tray.trayColor,
-                                      filament: tray.isEmpty ? "Empty" : tray.label))
+                                      filament: tray.isEmpty ? "Empty" : tray.label,
+                                      trayType: tray.trayType, trayProfile: tray.traySubBrands))
             }
         }
         return out
     }
 }
 
-private func assignMessage(_ result: AssignResult) -> String {
+func assignMessage(_ result: AssignResult) -> String {
     if result.pendingConfig == true { return "Saved. The slot looked empty, so the printer is configured when filament is inserted." }
     if result.configured == true { return "The printer's slot was configured with this spool." }
     return "Assigned."

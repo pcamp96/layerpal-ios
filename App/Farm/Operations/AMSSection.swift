@@ -59,6 +59,7 @@ struct AMSSection: View {
     @State private var scheduleRefresh = 0
     @State private var notice: String?
     @State private var assignTarget: TrayChoice?
+    @State private var scanTarget: TrayChoice?
     @State private var assignNotice: String?
     @State private var unassignTarget: SlotAssignment?
     @State private var configureTarget: TrayChoice?
@@ -114,6 +115,7 @@ struct AMSSection: View {
                     }
                     if canAssign {
                         Button("Assign spool…") { assignTarget = choice }
+                        Button("Scan spool label…") { scanTarget = choice }
                         if let current = assignment(amsId: choice.amsId, trayId: choice.assignTray) {
                             Button("Unassign spool", role: .destructive) { unassignTarget = current }
                         }
@@ -141,6 +143,12 @@ struct AMSSection: View {
             }
             .sheet(item: $assignTarget) { choice in
                 AssignSpoolSheet(printerId: printerId, amsId: choice.amsId, trayId: choice.assignTray, slotTitle: choice.title, store: inventory) { assignNotice = $0 }
+            }
+            .sheet(item: $scanTarget) { choice in
+                let tray = currentTray(choice)
+                ScanAssignSheet(slot: ScanSlot(printerId: printerId, amsId: choice.amsId, trayId: choice.assignTray, title: choice.title,
+                                               trayType: tray?.trayType, trayProfile: tray?.traySubBrands),
+                                store: inventory) { assignNotice = $0 }
             }
             .alert("Spool assigned", isPresented: Binding(get: { assignNotice != nil }, set: { if !$0 { assignNotice = nil } }), presenting: assignNotice) { _ in
                 Button("OK") { assignNotice = nil }

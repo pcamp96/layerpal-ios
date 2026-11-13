@@ -43,6 +43,7 @@ struct InventoryHomeView: View {
     @State private var selected: Set<Int> = []
     @State private var showLabels = false
     @State private var showImport = false
+    @State private var scanAssign = false
     @State private var showBulkLocation = false
     @State private var bulkConfirm: String?
     @State private var exportFile: URL?
@@ -148,6 +149,7 @@ struct InventoryHomeView: View {
             SpoolFormView(store: store, editing: nil) { _ in }
         }
         .sheet(isPresented: $showLabels) { LabelPrintSheet(spoolIds: Array(selected), spoolman: store.spoolman) }
+        .sheet(isPresented: $scanAssign) { ScanAssignPickerSheet(store: store) { notice = $0 } }
         .sheet(isPresented: $showImport) { CSVImportSheet { Task { await store.load(includeArchived: showArchived) } } }
         .sheet(isPresented: Binding(get: { exportFile != nil }, set: { if !$0 { exportFile = nil } })) {
             if let exportFile { AdvShareSheet(items: [exportFile]) }
@@ -205,6 +207,10 @@ struct InventoryHomeView: View {
 
     private var toolsMenu: some View {
         Menu {
+            if store.canWrite {
+                Button { scanAssign = true } label: { Label("Assign by QR", systemImage: "qrcode.viewfinder") }
+                Divider()
+            }
             if canViewForecast {
                 NavigationLink { ForecastView() } label: { Label("Forecast and shopping list", systemImage: "chart.line.downtrend.xyaxis") }
             }

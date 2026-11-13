@@ -37,6 +37,7 @@ targets:
         NSSupportsLiveActivities: true
         NSSupportsLiveActivitiesFrequentUpdates: true
         UIBackgroundModes: [remote-notification]
+        NSCameraUsageDescription: LayerPal uses the camera to scan spool label QR codes and assign the spool to an AMS slot.
         AppIdentifierPrefix: $(AppIdentifierPrefix)
         BundleBase: $(LAYERPAL_BUNDLE_ID)
         AppGroup: $(APP_GROUP)

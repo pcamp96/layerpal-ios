@@ -29,6 +29,11 @@ extension APIClient {
         try await get("\(base(spoolman))/spools", query: [URLQueryItem(name: "include_archived", value: includeArchived ? "true" : "false")])
     }
 
+    /// GET /inventory/spools/{id} (inventory:read). Spoolman mode: /spoolman/inventory/spools/{id}.
+    func inventorySpool(_ id: Int, spoolman: Bool) async throws -> Spool {
+        try await get("\(base(spoolman))/spools/\(id)")
+    }
+
     /// POST /inventory/spools (server gate: inventory:update). Required: `material`.
     func createInventorySpool(_ body: InventoryPatch, spoolman: Bool) async throws -> Spool {
         try decoder().decode(Spool.self, from: try await request("\(base(spoolman))/spools", method: "POST", body: body))

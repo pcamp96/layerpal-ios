@@ -96,6 +96,8 @@ struct InventorySettings: Decodable {
     let spoolmanEnabled: Bool?
     let spoolmanUrl: String?
     let lowStockThreshold: Double?
+    /// Turns off the material-mismatch confirm before an assign.
+    let disableFilamentWarnings: Bool?
 }
 
 struct SpoolmanStatus: Decodable {
