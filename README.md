@@ -33,13 +33,13 @@ Run the unit tests with the `LayerPal` scheme (`Cmd+U`).
 
 ## Push notifications and the relay
 
-Apple only delivers pushes to an app from a server holding that app's APNs key, so LayerPal uses a small relay: a Cloudflare Worker in the [layerpal-relay](../layerpal-relay) project.
+Apple only delivers pushes to an app from a server holding that app's APNs key, so LayerPal uses a small relay: a Cloudflare Worker in the [layerpal-relay](https://github.com/pcamp96/layerpal-relay) project.
 
 - The app registers the phone with the relay and installs a webhook notification provider in Bambuddy that points at it. Bambuddy's stock webhook provider does the rest.
 - For Live Activities, the relay polls Bambuddy's status once a minute with a read-only API key, encrypted at rest.
 - The relay stores your phone's push tokens, your Bambuddy address and that read-only key. It doesn't store print files, camera images or account passwords.
 
-To run your own relay, deploy `layerpal-relay` with your APNs key and point `RELAY_URL` at it. With `RELAY_URL` empty, the app works without push or Live Activity updates.
+To run your own relay, follow the [layerpal-relay README](https://github.com/pcamp96/layerpal-relay#deploy-your-own), then point `RELAY_URL` at it. You need a paid Apple Developer account, because free provisioning can't receive push. With `RELAY_URL` empty, the app works without push or Live Activity updates.
 
 Debug builds register as APNs `sandbox`; TestFlight and App Store builds register as `production`.
 
