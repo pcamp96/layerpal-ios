@@ -185,7 +185,7 @@ struct LibraryFileDetailView: View {
     private var platesSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             SectionHeader(title: "Plates", trailing: farm.canQueue && file.isSliced ? "Tap to queue just one" : nil)
-            HorizontalStrip {
+            ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
                     ForEach(plates) { p in
                         Button { plate = plate == p.index ? nil : p.index } label: {

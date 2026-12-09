@@ -351,7 +351,7 @@ struct ArchiveDetailView: View {
                             }
                         }
                         if !archive.tagList.isEmpty {
-                            HorizontalStrip {
+                            ScrollView(.horizontal, showsIndicators: false) {
                                 HStack(spacing: 6) { ForEach(archive.tagList, id: \.self) { Pill(text: $0, tint: .accentTeal, systemImage: "tag") } }
                             }
                         }
@@ -383,7 +383,7 @@ struct ArchiveDetailView: View {
                     if hasTimelapse { timelapseSection }
                     if let photos = archive.photos, !photos.isEmpty {
                         SectionHeader(title: "Photos", trailing: "\(photos.count)")
-                        HorizontalStrip {
+                        ScrollView(.horizontal, showsIndicators: false) {
                             HStack(spacing: 8) {
                                 ForEach(photos, id: \.self) { photo in
                                     RemoteImage(path: "archives/\(archiveId)/photos/\(photo)")
@@ -521,7 +521,7 @@ struct ArchiveDetailView: View {
     private var platesSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             SectionHeader(title: "Plates", trailing: "\(plates.count)")
-            HorizontalStrip {
+            ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
                     ForEach(plates) { plate in
                         VStack(alignment: .leading, spacing: 4) {

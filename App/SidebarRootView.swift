@@ -31,9 +31,10 @@ struct SidebarRootView: View {
     @EnvironmentObject private var farm: FarmStore
     @ObservedObject private var admin = AdminSession.shared
     @ObservedObject private var badges = MoreBadges.shared
+    @State private var columns = NavigationSplitViewVisibility.automatic
 
     var body: some View {
-        NavigationSplitView {
+        NavigationSplitView(columnVisibility: $columns) {
             List(selection: $selection) {
                 Section {
                     NavigationLink(value: SidebarItem.farm) {
@@ -61,12 +62,17 @@ struct SidebarRootView: View {
                     }
                 }
             }
+            .listStyle(.sidebar)
             .navigationTitle("LayerPal")
             .navigationSplitViewColumnWidth(min: 260, ideal: 300, max: 360)
             .task {
                 await admin.refreshStatus()
                 await badges.load()
             }
+            #if DEBUG
+            // Simulator screenshots: `-sidebar hidden` shows the detail at full width.
+            .onAppear { if UserDefaults.standard.string(forKey: "sidebar") == "hidden" { columns = .detailOnly } }
+            #endif
         } detail: {
             detail
                 .id(selection)
@@ -76,15 +82,16 @@ struct SidebarRootView: View {
     @ViewBuilder private var detail: some View {
         switch selection ?? .farm {
         case .farm:
-            // The farm grid and printer detail lay out for the full width themselves;
-            // screens pushed from them (history, AMS tools) get the readable width.
-            FarmView().readableContentMargins(maxWidth: 820)
+            // The farm grid and printer detail lay out for the full width themselves.
+            FarmView()
         case .queue:
-            QueueView().readableContentMargins(maxWidth: 820)
+            QueueView().readableContentWidth(820)
         case .prints:
-            NavigationStack { ArchiveListView() }.readableContentMargins(maxWidth: 820)
+            NavigationStack { ArchiveListView() }.readableContentWidth(820)
+        case .more(.camWall):
+            NavigationStack { CamWallView() }
         case let .more(item):
-            NavigationStack { item.destination(farm: farm) }.readableContentMargins()
+            NavigationStack { item.destination(farm: farm) }.readableContentWidth()
         }
     }
 }

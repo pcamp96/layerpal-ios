@@ -70,7 +70,6 @@ struct CamWallView: View {
             .padding(.horizontal, 12)
             .padding(.bottom, 24)
         }
-        .fullWidthContent()
         .background(Color.bgPrimary)
         .navigationTitle("Camera wall")
         .navigationBarTitleDisplayMode(.inline)

@@ -51,7 +51,6 @@ struct PrinterDetailView: View {
                 .padding()
             }
         }
-        .fullWidthContent()
         .background(Color.bgPrimary)
         .navigationTitle(printer?.name ?? "Printer")
         .navigationBarTitleDisplayMode(.inline)

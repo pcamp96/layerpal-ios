@@ -5,7 +5,7 @@ Everything App Store Connect asks for, for LayerPal 1.0.0. Keep the privacy answ
 ## App information
 
 - **Name:** LayerPal
-- **Subtitle (30):** Your Bambuddy farm on iPhone
+- **Subtitle (30):** Your Bambuddy farm, anywhere
 - **Category:** Utilities (secondary: Productivity)
 - **Age rating:** 4+ (no objectionable content; the app shows only the user's own server data)
 - **Privacy policy URL:** https://layerpal.campanale.me/privacy
@@ -21,7 +21,9 @@ Every print in your farm on the Lock Screen. LayerPal connects to your own Bambu
 
 ## Description
 
-LayerPal is an iPhone app for Bambuddy, the self-hosted print farm manager for Bambu Lab printers. It connects to your own Bambuddy server, at home or through your own domain or VPN, and puts the whole farm in your pocket.
+LayerPal is an iPhone and iPad app for Bambuddy, the self-hosted print farm manager for Bambu Lab printers. It connects to your own Bambuddy server, at home or through your own domain or VPN, and puts the whole farm in your pocket or on your desk.
+
+On iPad, a sidebar puts every section one tap away, the farm becomes a multi-column grid, and each printer shows its live camera, job and controls beside its AMS and tools.
 
 FARM AT A GLANCE
 - Live status, progress, layers, time left and errors for every printer
@@ -83,7 +85,7 @@ First App Store release.
 
 ## Screenshots
 
-Required: 6.9" iPhone (1320 x 2868), 3 to 10. Suggested set, taken against the real farm in the simulator or on the iPhone 17 Pro:
+Required: 6.9" iPhone (1320 x 2868) and 13" iPad (2064 x 2752), 3 to 10 each. The iPad set can come from the iPad Pro 13-inch simulator on the Mac (debug launch arguments `-serverURL`, `-apiKey`, `-startTab <screen>`, `-openPrinter <name>`, `-sidebar hidden`). Suggested iPhone set, taken against the real farm in the simulator or on the iPhone 17 Pro:
 
 1. Farm overview with two or three printers mid-print
 2. Lock Screen with the LayerPal Live Activity
@@ -91,6 +93,8 @@ Required: 6.9" iPhone (1320 x 2868), 3 to 10. Suggested set, taken against the r
 4. Camera wall
 5. Inventory with a spool assigned by QR
 6. Queue with filament mapping
+
+Suggested iPad set: farm grid with the sidebar, printer detail (two columns, live camera), camera wall, inventory, stats.
 
 ## Release checklist
 

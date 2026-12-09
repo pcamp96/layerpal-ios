@@ -81,7 +81,7 @@ struct RootView: View {
                     farm.restart()
                 })
             }
-            .readableContentMargins(maxWidth: 640)
+            .readableContentWidth(640)
         }
     }
 

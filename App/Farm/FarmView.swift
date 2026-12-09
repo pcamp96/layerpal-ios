@@ -46,7 +46,6 @@ struct FarmView: View {
                 .padding(.horizontal)
                 .padding(.bottom, 24)
             }
-            .fullWidthContent()
             .background(Color.bgPrimary)
             .navigationTitle("Farm")
             .navigationDestination(for: Printer.self) { PrinterDetailView(printerId: $0.id) }
@@ -238,7 +237,6 @@ private struct StatusStrip: View {
             }
             .padding(.vertical, 2)
         }
-        .fullWidthContent()
     }
 
     private func chip(label: String, count: Int, color: Color, selected: Bool, action: @escaping () -> Void) -> some View {

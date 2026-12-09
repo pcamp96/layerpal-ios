@@ -150,7 +150,7 @@ struct StatsDashboardView: View {
 
     private var rangeBar: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HorizontalStrip {
+            ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 8) {
                     ForEach(StatsPreset.allCases) { preset in
                         Button {
