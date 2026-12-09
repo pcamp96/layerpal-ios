@@ -314,7 +314,7 @@ struct LibraryFolderView: View {
     }
 
     private var tagChips: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
+        HorizontalStrip {
             HStack {
                 ForEach(tags.filter { selectedTags.contains($0.id) }) { tag in
                     Button { selectedTags.remove(tag.id) } label: {

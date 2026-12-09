@@ -25,7 +25,7 @@ struct ArchiveCompareView: View {
                     if let result {
                         Toggle("Show differences only", isOn: $differencesOnly).tint(.accentTeal)
                         Card(padding: 0) {
-                            ScrollView(.horizontal, showsIndicators: false) {
+                            HorizontalStrip {
                                 VStack(alignment: .leading, spacing: 0) {
                                     header(result)
                                     Divider()

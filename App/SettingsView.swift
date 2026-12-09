@@ -27,6 +27,11 @@ struct SettingsView: View {
 
     private enum Field { case url, username, password, code, key }
 
+    /// iPads that can't show Live Activities get no Lock Screen card switch.
+    private var supportsLiveActivities: Bool {
+        UIDevice.current.userInterfaceIdiom == .phone || ActivityAuthorizationInfo().areActivitiesEnabled
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             Form {
@@ -116,16 +121,18 @@ struct SettingsView: View {
                     row("Connected to LayerPal push", ok: push.relayReady)
                     row("Installed in Bambuddy", ok: webhookInstalled,
                         detail: webhookInstalled ? nil : "Connect above, or add the webhook URL in Bambuddy → Settings → Notifications.")
-                    Toggle(isOn: $liveActivities) {
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Lock Screen print activity")
-                            Text("One card for all active prints. Tap it once for details, again to open LayerPal.")
-                                .font(.caption).foregroundStyle(Color.textMuted)
+                    if supportsLiveActivities {
+                        Toggle(isOn: $liveActivities) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Lock Screen print activity")
+                                Text("One card for all active prints. Tap it once for details, again to open LayerPal.")
+                                    .font(.caption).foregroundStyle(Color.textMuted)
+                            }
                         }
-                    }
-                    .onChange(of: liveActivities) { _, on in Task { await push.setLiveActivitiesEnabled(on) } }
-                    if liveActivities {
-                        row("Live Activities allowed", ok: ActivityAuthorizationInfo().areActivitiesEnabled)
+                        .onChange(of: liveActivities) { _, on in Task { await push.setLiveActivitiesEnabled(on) } }
+                        if liveActivities {
+                            row("Live Activities allowed", ok: ActivityAuthorizationInfo().areActivitiesEnabled)
+                        }
                     }
                     if let error = push.lastError { Text(error).font(.caption).foregroundStyle(.red) }
                     Button("Send test notification") {

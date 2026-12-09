@@ -4,6 +4,7 @@ import SwiftUI
 struct FarmView: View {
     @EnvironmentObject private var farm: FarmStore
     @EnvironmentObject private var push: PushManager
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @AppStorage("farm.layout") private var layoutRaw = Layout.auto.rawValue
     @AppStorage("farm.sort") private var sortRaw = Sort.status.rawValue
     @State private var filter: FarmState?
@@ -45,6 +46,7 @@ struct FarmView: View {
                 .padding(.horizontal)
                 .padding(.bottom, 24)
             }
+            .fullWidthContent()
             .background(Color.bgPrimary)
             .navigationTitle("Farm")
             .navigationDestination(for: Printer.self) { PrinterDetailView(printerId: $0.id) }
@@ -53,6 +55,7 @@ struct FarmView: View {
             .toolbar { toolbar }
             .onChange(of: push.openPrinterName) { _, name in open(name) }
             .onChange(of: farm.printers) { _, _ in open(push.openPrinterName) }
+            .onAppear { open(push.openPrinterName) }
         }
     }
 
@@ -70,7 +73,15 @@ struct FarmView: View {
                 if groups.count > 1 {
                     SectionHeader(title: location.isEmpty ? "No location" : location, trailing: "\(printers.count)")
                 }
-                if compact {
+                if compact, sizeClass == .regular {
+                    // iPad: compact rows flow into columns instead of one long list.
+                    LazyVGrid(columns: adaptiveCardColumns(sizeClass, minimum: 300, spacing: 10), spacing: 10) {
+                        ForEach(printers) { printer in
+                            NavigationLink(value: printer) { Card(padding: 0) { CompactPrinterRow(printer: printer) } }
+                                .buttonStyle(.plain)
+                        }
+                    }
+                } else if compact {
                     Card(padding: 0) {
                         VStack(spacing: 0) {
                             ForEach(Array(printers.enumerated()), id: \.element.id) { index, printer in
@@ -81,8 +92,10 @@ struct FarmView: View {
                         }
                     }
                 } else {
-                    ForEach(printers) { printer in
-                        NavigationLink(value: printer) { PrinterCard(printer: printer) }.buttonStyle(.plain)
+                    LazyVGrid(columns: adaptiveCardColumns(sizeClass), spacing: 14) {
+                        ForEach(printers) { printer in
+                            NavigationLink(value: printer) { PrinterCard(printer: printer) }.buttonStyle(.plain)
+                        }
                     }
                 }
             }
@@ -225,6 +238,7 @@ private struct StatusStrip: View {
             }
             .padding(.vertical, 2)
         }
+        .fullWidthContent()
     }
 
     private func chip(label: String, count: Int, color: Color, selected: Bool, action: @escaping () -> Void) -> some View {
@@ -274,13 +288,16 @@ private struct ConnectionBanner: View {
 
 private struct NeedsAttentionSection: View {
     @EnvironmentObject private var farm: FarmStore
+    @Environment(\.horizontalSizeClass) private var sizeClass
     let printers: [Printer]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             SectionHeader(title: "Needs you", trailing: "\(printers.count)")
-            ForEach(printers) { printer in
-                NavigationLink(value: printer) { row(printer) }.buttonStyle(.plain)
+            LazyVGrid(columns: adaptiveCardColumns(sizeClass, spacing: 8), spacing: 8) {
+                ForEach(printers) { printer in
+                    NavigationLink(value: printer) { row(printer) }.buttonStyle(.plain)
+                }
             }
         }
     }

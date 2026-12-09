@@ -1,111 +1,25 @@
 import SwiftUI
 
+/// iPhone (compact width) More tab. On iPad the same items live in the sidebar.
 struct MoreView: View {
     @EnvironmentObject private var farm: FarmStore
     @ObservedObject private var admin = AdminSession.shared
-    @State private var maintenanceDue = 0
-    @State private var lowSpools = 0
-    @State private var pendingUploads = 0
-
-    /// Before sign-in every admin row shows (the screen asks for a login);
-    /// afterwards rows the account has no permission for are hidden.
-    private func adminShows(_ permission: String) -> Bool { !admin.isSignedIn || admin.can(permission) }
+    @ObservedObject private var badges = MoreBadges.shared
 
     var body: some View {
         NavigationStack {
             List {
-                Section("Farm") {
-                    if farm.can("camera:view") {
-                        NavigationLink { CamWallView() } label: { IconLabel(title: "Camera wall", symbol: "video.fill", tint: .teal) }
-                    }
-                    NavigationLink { LocationsView() } label: {
-                        IconLabel(title: "Locations", symbol: "mappin.and.ellipse", tint: .statusFinished)
-                    }
-                    if farm.can("smart_plugs:read") {
-                        NavigationLink { SmartPlugsView() } label: {
-                            IconLabel(title: "Smart plugs", symbol: "powerplug.fill", tint: .statusWarning)
+                ForEach(MoreItem.Group.allCases, id: \.self) { group in
+                    Section {
+                        if group == .admin { AdminSessionRow() }
+                        ForEach(MoreItem.visible(in: group, farm: farm, admin: admin)) { item in
+                            NavigationLink { item.destination(farm: farm) } label: { MoreItemLabel(item: item) }
                         }
-                    }
-                    if farm.can("firmware:read") {
-                        NavigationLink { FirmwareView() } label: { IconLabel(title: "Firmware", symbol: "cpu.fill", tint: .indigo) }
-                    }
-                }
-                Section("Work") {
-                    if farm.can("projects:read") {
-                        NavigationLink { ProjectsView() } label: {
-                            IconLabel(title: "Projects", symbol: "square.stack.3d.up.fill", tint: .pink)
+                        if group == .app, let url = ServerConfig.serverURL {
+                            OpenBambuddyLink(url: url)
                         }
-                    }
-                    NavigationLink { LibraryHomeView() } label: {
-                        IconLabel(title: "Library", symbol: "folder.fill", tint: .statusFinished)
-                    }
-                    NavigationLink { InventoryHomeView() } label: {
-                        badgeLabel("Inventory", "cylinder.split.1x2.fill", iconTint: .purple, count: lowSpools, tint: .statusWarning)
-                    }
-                    NavigationLink { MaintenanceHomeView() } label: {
-                        badgeLabel("Maintenance", "wrench.and.screwdriver.fill", iconTint: .orange, count: maintenanceDue, tint: .statusError)
-                    }
-                    NavigationLink { StatsDashboardView() } label: { IconLabel(title: "Stats", symbol: "chart.bar.fill") }
-                    NavigationLink { PrintLogView() } label: { IconLabel(title: "Print log", symbol: "list.bullet.rectangle.fill", tint: .teal) }
-                    if farm.can("queue:read_all") || farm.can("queue:read_own") {
-                        NavigationLink { PendingUploadsView() } label: {
-                            badgeLabel("Pending uploads", "tray.and.arrow.down.fill", iconTint: .indigo, count: pendingUploads, tint: .statusFinished)
-                        }
-                    }
-                    NavigationLink { ActivityView() } label: { IconLabel(title: "Activity", symbol: "bell.badge.fill", tint: .statusError) }
-                    NavigationLink { ProfilesView() } label: { IconLabel(title: "Profiles & K-values", symbol: "slider.vertical.3", tint: .cyan) }
-                    if farm.can("pipelines:read") {
-                        NavigationLink { PipelinesView() } label: { IconLabel(title: "Pipelines", symbol: "arrow.triangle.branch", tint: .mint) }
-                    }
-                    NavigationLink { ModelSourcesView() } label: { IconLabel(title: "Model sources", symbol: "shippingbox.fill", tint: .brown) }
-                    NavigationLink { FinanceView() } label: { IconLabel(title: "Finance", symbol: "dollarsign.circle.fill", tint: .green) }
-                    NavigationLink { FilamentCatalogView() } label: { IconLabel(title: "Filament catalog", symbol: "books.vertical.fill", tint: .purple) }
-                    NavigationLink { LabelTemplatesView() } label: { IconLabel(title: "Spool labels", symbol: "tag.fill", tint: .orange) }
-                    NavigationLink { IntegrationsView() } label: { IconLabel(title: "Integrations", symbol: "puzzlepiece.extension.fill", tint: .blue) }
-                    if farm.can("external_links:read") {
-                        NavigationLink { ExternalLinksView() } label: { IconLabel(title: "Links", symbol: "link", tint: .blue) }
-                    }
-                }
-                Section {
-                    AdminSessionRow()
-                    if adminShows("printers:read") {
-                        NavigationLink { PrintersAdminView() } label: { IconLabel(title: "Printers", symbol: "printer.fill", tint: .accentTeal) }
-                    }
-                    if adminShows("notifications:read") {
-                        NavigationLink { NotificationsAdminView() } label: { IconLabel(title: "Notifications", symbol: "bell.fill", tint: .orange) }
-                    }
-                    if adminShows("users:read") {
-                        NavigationLink { UsersAdminView() } label: { IconLabel(title: "Users & groups", symbol: "person.2.fill", tint: .blue) }
-                    }
-                    if adminShows("api_keys:read") {
-                        NavigationLink { APIKeysAdminView() } label: { IconLabel(title: "API keys", symbol: "key.fill", tint: .purple) }
-                    }
-                    if adminShows("settings:read") {
-                        NavigationLink { SettingsAdminView() } label: { IconLabel(title: "Bambuddy settings", symbol: "slider.horizontal.3", tint: .gray) }
-                    }
-                    if adminShows("settings:read") {
-                        NavigationLink { VirtualPrintersView() } label: { IconLabel(title: "Virtual printers", symbol: "printer.dotmatrix.fill", tint: .indigo) }
-                    }
-                    if adminShows("camera:view") {
-                        NavigationLink { TokensView() } label: { IconLabel(title: "Access tokens", symbol: "key.horizontal.fill", tint: .yellow) }
-                    }
-                    NavigationLink { BackupsView() } label: { IconLabel(title: "Backups", symbol: "externaldrive.fill.badge.timemachine", tint: .blue) }
-                    NavigationLink { UpdatesView() } label: { IconLabel(title: "Bambuddy updates", symbol: "arrow.down.circle.fill", tint: .accentTeal) }
-                    NavigationLink { SupportView() } label: { IconLabel(title: "Support & logs", symbol: "stethoscope", tint: .red) }
-                    NavigationLink { PurgeView() } label: { IconLabel(title: "Purge", symbol: "trash.fill", tint: .gray) }
-                    if adminShows("system:read") {
-                        NavigationLink { SystemInfoView() } label: { IconLabel(title: "System", symbol: "server.rack", tint: .teal) }
-                    }
-                } header: { Text("Admin") }
-                Section("You") {
-                    NavigationLink { AccountView() } label: { IconLabel(title: "Account & security", symbol: "person.crop.circle.fill", tint: .blue) }
-                }
-                Section("App") {
-                    NavigationLink { SettingsView(onSaved: { farm.restart() }) } label: {
-                        IconLabel(title: "LayerPal settings", symbol: "gearshape.fill", tint: .gray)
-                    }
-                    if let url = ServerConfig.serverURL {
-                        Link(destination: url) { IconLabel(title: "Open Bambuddy on the web", symbol: "safari", tint: .blue) }.foregroundStyle(.primary)
+                    } header: {
+                        Text(group.rawValue)
                     }
                 }
             }
@@ -113,23 +27,18 @@ struct MoreView: View {
             .navigationTitle("More")
             .task {
                 await admin.refreshStatus()
-                maintenanceDue = ((try? await APIClient.shared.maintenanceOverview()) ?? []).reduce(0) { $0 + ($1.dueCount ?? 0) }
-                lowSpools = ((try? await APIClient.shared.spools()) ?? []).filter { $0.remainingFraction < 0.2 }.count
-                pendingUploads = await PendingUploadsBadge.count()
+                await badges.load()
             }
         }
     }
+}
 
-    private func badgeLabel(_ title: String, _ symbol: String, iconTint: Color, count: Int, tint: Color) -> some View {
-        HStack {
-            IconLabel(title: title, symbol: symbol, tint: iconTint)
-            Spacer()
-            if count > 0 {
-                Text("\(count)").font(.caption.weight(.bold).monospacedDigit())
-                    .padding(.horizontal, 7).padding(.vertical, 2)
-                    .background(tint, in: Capsule()).foregroundStyle(.white)
-            }
-        }
+struct OpenBambuddyLink: View {
+    let url: URL
+
+    var body: some View {
+        Link(destination: url) { IconLabel(title: "Open Bambuddy on the web", symbol: "safari", tint: .blue) }
+            .foregroundStyle(.primary)
     }
 }
 

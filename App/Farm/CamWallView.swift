@@ -13,7 +13,9 @@ import SwiftUI
 struct CamWallView: View {
     @EnvironmentObject private var farm: FarmStore
     @Environment(\.scenePhase) private var scenePhase
-    @AppStorage("wall.columns") private var columns = 2
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @AppStorage("wall.columns") private var phoneColumns = 2
+    @AppStorage("wall.columns.wide") private var wideColumns = 3
     @AppStorage("wall.interval") private var interval = 8
     @State private var location: String?
     @State private var stateFilter: FarmState?
@@ -31,6 +33,11 @@ struct CamWallView: View {
     }
 
     private var active: Bool { onScreen && scenePhase == .active }
+    private var wide: Bool { sizeClass == .regular }
+    private var columns: Int { wide ? wideColumns : phoneColumns }
+    /// How crowded a tile is, on the phone's 1 to 3 scale: an iPad tile at 3 columns
+    /// is as roomy as a single phone column.
+    private var density: Int { wide ? max(1, wideColumns - 2) : phoneColumns }
 
     var body: some View {
         let printers = shown
@@ -52,7 +59,7 @@ struct CamWallView: View {
                                 CamLiveView(printerId: printer.id)
                             } label: {
                                 CamWallCell(printer: printer, status: farm.statuses[printer.id],
-                                            state: farm.state(printer.id), columns: columns,
+                                            state: farm.state(printer.id), columns: density,
                                             interval: Double(interval), active: active)
                             }
                             .buttonStyle(.plain)
@@ -63,6 +70,7 @@ struct CamWallView: View {
             .padding(.horizontal, 12)
             .padding(.bottom, 24)
         }
+        .fullWidthContent()
         .background(Color.bgPrimary)
         .navigationTitle("Camera wall")
         .navigationBarTitleDisplayMode(.inline)
@@ -103,8 +111,8 @@ struct CamWallView: View {
 
     private var layoutMenu: some View {
         Menu {
-            Picker("Columns", selection: $columns) {
-                ForEach(1 ... 3, id: \.self) { Text($0 == 1 ? "1 column" : "\($0) columns").tag($0) }
+            Picker("Columns", selection: wide ? $wideColumns : $phoneColumns) {
+                ForEach(wide ? Array(2 ... 5) : Array(1 ... 3), id: \.self) { Text($0 == 1 ? "1 column" : "\($0) columns").tag($0) }
             }
             Picker("Refresh", selection: $interval) {
                 Text("Every 5 seconds").tag(5)

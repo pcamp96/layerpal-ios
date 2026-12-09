@@ -3,6 +3,7 @@ import SwiftUI
 struct PrinterDetailView: View {
     let printerId: Int
     @EnvironmentObject private var farm: FarmStore
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @State private var upNext: [QueueItem] = []
     @State private var actionError: String?
     @State private var confirmStop = false
@@ -25,57 +26,32 @@ struct PrinterDetailView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                if status?.isConnected == true {
-                    LiveCameraView(printerId: printerId)
-                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                }
-                jobCard
-                FirmwareBadge(printerId: printerId)
-                if status?.isConnected == true { controlCard }
-                temperatureCard
-                if let status, status.isConnected {
-                    AMSSection(printerId: printerId, status: status, controllable: controllable,
-                               canRFID: farm.can("printers:ams_rfid"), run: run)
-                    HMSAlertsSection(printerId: printerId, problems: status.problems, canControl: controllable, run: run)
-                    if controllable {
-                        MoreControlsSection(printerId: printerId, model: printer?.displayModel ?? "", status: status, run: run)
+            if sizeClass == .regular {
+                // iPad: live view, job and controls beside the AMS, alerts and tools.
+                HStack(alignment: .top, spacing: 16) {
+                    VStack(alignment: .leading, spacing: 14) {
+                        primarySections
+                        if !upNext.isEmpty { upNextCard }
                     }
-                }
-                AdvancedSection(printerId: printerId, printerName: printer?.name ?? "This printer",
-                                model: printer?.model, status: status)
-                SmartPlugCard(printerId: printerId, printerName: printer?.name ?? "This printer",
-                              printing: status?.isPrinting == true, run: run)
-                if !upNext.isEmpty { upNextCard }
-                if farm.can("printer_sensor_history:read") || farm.can("ams_history:read") {
-                    NavigationLink {
-                        PrinterHistoryView(printerId: printerId, printerName: printer?.name ?? "Printer")
-                    } label: {
-                        Card(padding: 12) {
-                            HStack {
-                                Label("Temperature and AMS history", systemImage: "chart.xyaxis.line")
-                                Spacer()
-                                Image(systemName: "chevron.right").font(.caption).foregroundStyle(Color.textMuted)
-                            }
-                        }
+                    .frame(maxWidth: .infinity)
+                    VStack(alignment: .leading, spacing: 14) {
+                        hardwareSections
+                        historyLinks
                     }
-                    .buttonStyle(.plain)
+                    .frame(maxWidth: .infinity)
                 }
-                NavigationLink {
-                    ArchiveListView(printerId: printerId, title: "\(printer?.name ?? "Printer") history")
-                } label: {
-                    Card(padding: 12) {
-                        HStack {
-                            Label("Print history", systemImage: "clock.arrow.circlepath")
-                            Spacer()
-                            Image(systemName: "chevron.right").font(.caption).foregroundStyle(Color.textMuted)
-                        }
-                    }
+                .padding()
+            } else {
+                VStack(alignment: .leading, spacing: 14) {
+                    primarySections
+                    hardwareSections
+                    if !upNext.isEmpty { upNextCard }
+                    historyLinks
                 }
-                .buttonStyle(.plain)
+                .padding()
             }
-            .padding()
         }
+        .fullWidthContent()
         .background(Color.bgPrimary)
         .navigationTitle(printer?.name ?? "Printer")
         .navigationBarTitleDisplayMode(.inline)
@@ -110,6 +86,63 @@ struct PrinterDetailView: View {
             }
             .presentationDetents([.height(260)])
         }
+    }
+
+    // MARK: Sections
+
+    @ViewBuilder private var primarySections: some View {
+        if status?.isConnected == true {
+            LiveCameraView(printerId: printerId)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        }
+        jobCard
+        FirmwareBadge(printerId: printerId)
+        if status?.isConnected == true { controlCard }
+        temperatureCard
+    }
+
+    @ViewBuilder private var hardwareSections: some View {
+        if let status, status.isConnected {
+            AMSSection(printerId: printerId, status: status, controllable: controllable,
+                       canRFID: farm.can("printers:ams_rfid"), run: run)
+            HMSAlertsSection(printerId: printerId, problems: status.problems, canControl: controllable, run: run)
+            if controllable {
+                MoreControlsSection(printerId: printerId, model: printer?.displayModel ?? "", status: status, run: run)
+            }
+        }
+        AdvancedSection(printerId: printerId, printerName: printer?.name ?? "This printer",
+                        model: printer?.model, status: status)
+        SmartPlugCard(printerId: printerId, printerName: printer?.name ?? "This printer",
+                      printing: status?.isPrinting == true, run: run)
+    }
+
+    @ViewBuilder private var historyLinks: some View {
+        if farm.can("printer_sensor_history:read") || farm.can("ams_history:read") {
+            NavigationLink {
+                PrinterHistoryView(printerId: printerId, printerName: printer?.name ?? "Printer")
+            } label: {
+                Card(padding: 12) {
+                    HStack {
+                        Label("Temperature and AMS history", systemImage: "chart.xyaxis.line")
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(Color.textMuted)
+                    }
+                }
+            }
+            .buttonStyle(.plain)
+        }
+        NavigationLink {
+            ArchiveListView(printerId: printerId, title: "\(printer?.name ?? "Printer") history")
+        } label: {
+            Card(padding: 12) {
+                HStack {
+                    Label("Print history", systemImage: "clock.arrow.circlepath")
+                    Spacer()
+                    Image(systemName: "chevron.right").font(.caption).foregroundStyle(Color.textMuted)
+                }
+            }
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: Job
