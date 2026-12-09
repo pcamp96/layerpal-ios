@@ -143,6 +143,16 @@ struct SettingsView: View {
                 } footer: {
                     Text("Bambuddy sends events to LayerPal's push service, which forwards them to this phone. Print and printer names pass through it; nothing is stored beyond what's needed to deliver them.")
                 }
+
+                Section {
+                    Link("Privacy policy", destination: URL(string: "https://layerpal.campanale.me/privacy")!)
+                    Link("Help and support", destination: URL(string: "https://layerpal.campanale.me/support")!)
+                    Link("Source code", destination: URL(string: "https://github.com/pcamp96/layerpal")!)
+                } header: {
+                    Text("About")
+                } footer: {
+                    Text("LayerPal is an independent app. It isn't affiliated with Bambuddy or Bambu Lab.")
+                }
             }
             .safeAreaInset(edge: .bottom) {
                 Text("LayerPal \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "") (\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? ""))")

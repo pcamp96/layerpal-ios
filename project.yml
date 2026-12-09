@@ -12,9 +12,9 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.10"
-    # Shown as "LayerPal 0.4.0 (1)". Bump MARKETING_VERSION per release, CURRENT_PROJECT_VERSION per upload.
-    MARKETING_VERSION: "0.4.0"
-    CURRENT_PROJECT_VERSION: "8"
+    # Shown as "LayerPal 1.0.0 (9)". Bump MARKETING_VERSION per release, CURRENT_PROJECT_VERSION per upload.
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "9"
 
 targets:
   LayerPal:
@@ -38,6 +38,7 @@ targets:
         NSSupportsLiveActivitiesFrequentUpdates: true
         UIBackgroundModes: [remote-notification]
         NSCameraUsageDescription: LayerPal uses the camera to scan spool label QR codes and assign the spool to an AMS slot.
+        NSLocalNetworkUsageDescription: LayerPal connects to your Bambuddy server and printer cameras on your local network.
         AppIdentifierPrefix: $(AppIdentifierPrefix)
         BundleBase: $(LAYERPAL_BUNDLE_ID)
         AppGroup: $(APP_GROUP)
