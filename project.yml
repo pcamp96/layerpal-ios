@@ -43,7 +43,8 @@ targets:
         NSSupportsLiveActivities: true
         NSSupportsLiveActivitiesFrequentUpdates: true
         UIBackgroundModes: [remote-notification]
-        NSCameraUsageDescription: LayerPal uses the camera to scan spool label QR codes and assign the spool to an AMS slot.
+        NSCameraUsageDescription: LayerPal uses the camera to scan spool label QR codes and printer plate tags.
+        NFCReaderUsageDescription: LayerPal reads and writes printer plate tag stickers so you can clear a printer's plate with a tap.
         NSLocalNetworkUsageDescription: LayerPal connects to your Bambuddy server and printer cameras on your local network.
         AppIdentifierPrefix: $(AppIdentifierPrefix)
         BundleBase: $(LAYERPAL_BUNDLE_ID)
@@ -57,6 +58,8 @@ targets:
         aps-environment: development
         com.apple.security.application-groups: [$(APP_GROUP)]
         keychain-access-groups: [$(AppIdentifierPrefix)$(LAYERPAL_BUNDLE_ID).shared]
+        # Plate tag stickers (NDEF read/write). Only TAG: App Store validation rejects NDEF here.
+        com.apple.developer.nfc.readersession.formats: [TAG]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(LAYERPAL_BUNDLE_ID)

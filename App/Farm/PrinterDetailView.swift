@@ -116,6 +116,20 @@ struct PrinterDetailView: View {
     }
 
     @ViewBuilder private var historyLinks: some View {
+        if farm.can("printers:update") {
+            NavigationLink {
+                PlateTagView(printerId: printerId, printerName: printer?.name ?? "This printer")
+            } label: {
+                Card(padding: 12) {
+                    HStack {
+                        Label("Plate tag (QR / NFC)", systemImage: "qrcode")
+                        Spacer()
+                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(Color.textMuted)
+                    }
+                }
+            }
+            .buttonStyle(.plain)
+        }
         if farm.can("printer_sensor_history:read") || farm.can("ams_history:read") {
             NavigationLink {
                 PrinterHistoryView(printerId: printerId, printerName: printer?.name ?? "Printer")

@@ -11,6 +11,7 @@ struct FarmView: View {
     @State private var locationFilter: String?
     @State private var search = ""
     @State private var path = NavigationPath()
+    @State private var showClearPlates = false
 
     enum Layout: String, CaseIterable { case auto, cards, compact }
     enum Sort: String, CaseIterable {
@@ -52,6 +53,7 @@ struct FarmView: View {
             .searchable(text: $search, prompt: "Printers, jobs, locations")
             .refreshable { await farm.refresh() }
             .toolbar { toolbar }
+            .sheet(isPresented: $showClearPlates) { ClearPlateScanView() }
             .onChange(of: push.openPrinterName) { _, name in open(name) }
             .onChange(of: farm.printers) { _, _ in open(push.openPrinterName) }
             .onAppear { open(push.openPrinterName) }
@@ -168,6 +170,12 @@ struct FarmView: View {
             ToolbarItem(placement: .topBarLeading) {
                 NavigationLink { CamWallView() } label: { Image(systemName: "video.fill") }
                     .accessibilityLabel("Camera wall")
+            }
+        }
+        if farm.can("printers:clear_plate"), ServerConfig.serverURL != nil {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { showClearPlates = true } label: { Image(systemName: "qrcode.viewfinder") }
+                    .accessibilityLabel("Clear plates by scanning plate tags")
             }
         }
         ToolbarItem(placement: .topBarTrailing) {
