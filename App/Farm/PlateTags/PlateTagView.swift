@@ -27,8 +27,8 @@ struct PlateTagView: View {
                 case .loading:
                     ProgressView().frame(maxWidth: .infinity, minHeight: 200)
                 case .unsupported:
-                    EmptyStateCard(title: "Plate tags need the LayerPal server",
-                                   message: "Your Bambuddy server doesn't have plate tags. They're in the LayerPal server image (ghcr.io/pcamp96/layerpal).",
+                    EmptyStateCard(title: "Plate tags need a newer server",
+                                   message: "This server doesn't have plate tags yet. Update it to the latest LayerPal server (ghcr.io/pcamp96/layerpal).",
                                    symbol: "qrcode")
                 case let .failed(text):
                     EmptyStateCard(title: "Couldn't load the plate tag", message: text, symbol: "exclamationmark.triangle")
