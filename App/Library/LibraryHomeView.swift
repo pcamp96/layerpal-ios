@@ -119,6 +119,34 @@ struct LibraryFolderView: View {
         return sort.sorted(list)
     }
 
+    /// One file row with its swipe actions and menu. Kept out of `body` so the compiler can type-check it in time.
+    private func fileLink(_ file: LibFileItem) -> some View {
+        NavigationLink {
+            LibraryFileDetailView(file: file, tree: tree, tags: tags) { Task { await load() } }
+        } label: { fileRow(file) }
+            .swipeActions(edge: .trailing) {
+                if access.canDelete(createdBy: file.createdById) {
+                    Button(role: .destructive) { confirmDeleteFile = file } label: { Label("Delete", systemImage: "trash") }
+                }
+            }
+            .swipeActions(edge: .leading) {
+                if farm.canQueue, file.isSliced {
+                    Button { queuing = file } label: { Label("Queue", systemImage: "plus.circle") }.tint(.accentTeal)
+                }
+            }
+            .contextMenu {
+                if farm.canQueue, file.isSliced {
+                    Button { queuing = file } label: { Label("Add to queue", systemImage: "plus.circle") }
+                }
+                if access.canUpdate(createdBy: file.createdById) {
+                    Button { moving = .file(file) } label: { Label("Move to folder", systemImage: "folder") }
+                }
+                if access.canDelete(createdBy: file.createdById) {
+                    Button(role: .destructive) { confirmDeleteFile = file } label: { Label("Delete", systemImage: "trash") }
+                }
+            }
+    }
+
     var body: some View {
         List {
             if let notice { Label(notice, systemImage: "checkmark.circle.fill").font(.footnote).foregroundStyle(Color.accentTeal) }
@@ -151,32 +179,7 @@ struct LibraryFolderView: View {
                 }
             }
             Section(searching ? "Results from the whole library" : "Files") {
-                ForEach(visibleFiles) { file in
-                    NavigationLink {
-                        LibraryFileDetailView(file: file, tree: tree, tags: tags) { Task { await load() } }
-                    } label: { fileRow(file) }
-                        .swipeActions(edge: .trailing) {
-                            if access.canDelete(createdBy: file.createdById) {
-                                Button(role: .destructive) { confirmDeleteFile = file } label: { Label("Delete", systemImage: "trash") }
-                            }
-                        }
-                        .swipeActions(edge: .leading) {
-                            if farm.canQueue, file.isSliced {
-                                Button { queuing = file } label: { Label("Queue", systemImage: "plus.circle") }.tint(.accentTeal)
-                            }
-                        }
-                        .contextMenu {
-                            if farm.canQueue, file.isSliced {
-                                Button { queuing = file } label: { Label("Add to queue", systemImage: "plus.circle") }
-                            }
-                            if access.canUpdate(createdBy: file.createdById) {
-                                Button { moving = .file(file) } label: { Label("Move to folder", systemImage: "folder") }
-                            }
-                            if access.canDelete(createdBy: file.createdById) {
-                                Button(role: .destructive) { confirmDeleteFile = file } label: { Label("Delete", systemImage: "trash") }
-                            }
-                        }
-                }
+                ForEach(visibleFiles) { file in fileLink(file) }
             }
         }
         .farmBackground()
