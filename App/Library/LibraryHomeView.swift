@@ -147,40 +147,55 @@ struct LibraryFolderView: View {
             }
     }
 
-    var body: some View {
+    // The page is built in stages (rows, list, importers, sheets, alerts). As one expression it takes
+    // the compiler too long to type-check.
+
+    @ViewBuilder private var statusRows: some View {
+        if let notice { Label(notice, systemImage: "checkmark.circle.fill").font(.footnote).foregroundStyle(Color.accentTeal) }
+        if let error { Text(error).font(.footnote).foregroundStyle(Color.statusError) }
+        if let progress = uploadProgress {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(uploadLabel).font(.footnote).lineLimit(1)
+                FarmProgressBar(value: progress * 100)
+            }
+            .accessibilityElement(children: .combine)
+        }
+        if !selectedTags.isEmpty { tagChips }
+        if let node, !searching {
+            if node.projectName != nil || node.archiveName != nil {
+                Button { showLinks = true } label: {
+                    VStack(alignment: .leading, spacing: 3) {
+                        if let name = node.projectName { Label("Project: \(name)", systemImage: "square.stack.3d.up") }
+                        if let name = node.archiveName { Label("Print: \(name)", systemImage: "clock.arrow.circlepath") }
+                    }
+                    .font(.footnote).foregroundStyle(Color.accentTeal)
+                }
+            }
+            if let folderId { FolderReadmeSection(folderId: folderId) }
+        }
+    }
+
+    @ViewBuilder private var folderSection: some View {
+        if !searching, selectedTags.isEmpty, !subfolders.isEmpty {
+            Section("Folders") {
+                ForEach(subfolders) { folder in
+                    NavigationLink { LibraryFolderView(folderId: folder.id).navigationTitle(folder.name) } label: { folderRow(folder) }
+                }
+            }
+        }
+    }
+
+    private var fileSection: some View {
+        Section(searching ? "Results from the whole library" : "Files") {
+            ForEach(visibleFiles) { file in fileLink(file) }
+        }
+    }
+
+    private var fileList: some View {
         List {
-            if let notice { Label(notice, systemImage: "checkmark.circle.fill").font(.footnote).foregroundStyle(Color.accentTeal) }
-            if let error { Text(error).font(.footnote).foregroundStyle(Color.statusError) }
-            if let progress = uploadProgress {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(uploadLabel).font(.footnote).lineLimit(1)
-                    FarmProgressBar(value: progress * 100)
-                }
-                .accessibilityElement(children: .combine)
-            }
-            if !selectedTags.isEmpty { tagChips }
-            if let node, !searching {
-                if node.projectName != nil || node.archiveName != nil {
-                    Button { showLinks = true } label: {
-                        VStack(alignment: .leading, spacing: 3) {
-                            if let name = node.projectName { Label("Project: \(name)", systemImage: "square.stack.3d.up") }
-                            if let name = node.archiveName { Label("Print: \(name)", systemImage: "clock.arrow.circlepath") }
-                        }
-                        .font(.footnote).foregroundStyle(Color.accentTeal)
-                    }
-                }
-                if let folderId { FolderReadmeSection(folderId: folderId) }
-            }
-            if !searching, selectedTags.isEmpty, !subfolders.isEmpty {
-                Section("Folders") {
-                    ForEach(subfolders) { folder in
-                        NavigationLink { LibraryFolderView(folderId: folder.id).navigationTitle(folder.name) } label: { folderRow(folder) }
-                    }
-                }
-            }
-            Section(searching ? "Results from the whole library" : "Files") {
-                ForEach(visibleFiles) { file in fileLink(file) }
-            }
+            statusRows
+            folderSection
+            fileSection
         }
         .farmBackground()
         .navigationTitle(node?.name ?? "Library")
@@ -201,6 +216,10 @@ struct LibraryFolderView: View {
         .onChange(of: search) { _, text in
             if !text.trimmingCharacters(in: .whitespaces).isEmpty, allFiles == nil { Task { await loadAll() } }
         }
+    }
+
+    private var listWithImporters: some View {
+        fileList
         .fileImporter(isPresented: $importing, allowedContentTypes: Self.uploadTypes, allowsMultipleSelection: true) { result in
             switch result {
             case let .success(urls): upload(urls)
@@ -235,6 +254,10 @@ struct LibraryFolderView: View {
                 notice = "Queued \(file.filename)."
             }
         }
+    }
+
+    private var listWithSheets: some View {
+        listWithImporters
         .sheet(item: $moving) { target in
             LibraryFolderPicker(tree: tree, title: target.title, exclude: target.excluded(in: tree), allowRoot: true) { destination in
                 try await performMove(target, to: destination)
@@ -253,6 +276,10 @@ struct LibraryFolderView: View {
         .sheet(isPresented: $showLinks) {
             if let node { FolderLinksSheet(node: node) { Task { await load() } } }
         }
+    }
+
+    var body: some View {
+        listWithSheets
         .alert("New folder", isPresented: $showNewFolder) {
             TextField("Name", text: $newFolderName)
             Button("Create") { createFolder() }
