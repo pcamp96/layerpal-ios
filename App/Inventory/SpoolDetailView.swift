@@ -23,7 +23,10 @@ struct SpoolDetailView: View {
     private var spool: Spool? { store.spool(spoolId) }
     private var slots: [SlotAssignment] { store.slots(for: spoolId) }
 
-    var body: some View {
+    // Built in stages (page, sheets, archive and delete, alerts). As one expression it takes the
+    // compiler too long to type-check.
+
+    private var page: some View {
         Group {
             if let spool {
                 content(spool)
@@ -57,6 +60,10 @@ struct SpoolDetailView: View {
                 }
             }
         }
+    }
+
+    private var pageWithSheets: some View {
+        page
         .sheet(isPresented: $editing) {
             if let spool { SpoolFormView(store: store, editing: spool) { _ in } }
         }
@@ -71,6 +78,10 @@ struct SpoolDetailView: View {
         } message: {
             Text("Weigh the filament (without the spool) and enter what is left.")
         }
+    }
+
+    private var pageWithDialogs: some View {
+        pageWithSheets
         .confirmationDialog("Mark as a full spool?", isPresented: $confirmFull, titleVisibility: .visible) {
             Button("Reset used weight to 0") { setUsed(0) }
         } message: {
@@ -88,6 +99,10 @@ struct SpoolDetailView: View {
         } message: {
             Text("This can't be undone. Its printer slots are freed. Archive it instead to keep the history.")
         }
+    }
+
+    var body: some View {
+        pageWithDialogs
         .confirmationDialog("Unassign from \(unassignTarget?.fullName ?? "slot")?", isPresented: Binding(get: { unassignTarget != nil }, set: { if !$0 { unassignTarget = nil } }),
                             titleVisibility: .visible, presenting: unassignTarget) { target in
             Button("Unassign", role: .destructive) { unassign(target) }
