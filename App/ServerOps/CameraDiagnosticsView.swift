@@ -64,7 +64,7 @@ struct CameraDiagnosticsView: View {
                                 disabled: !session.can("printers:read")) { loadUSB() }
                 if let usb {
                     if usb.isEmpty {
-                        Text("No USB cameras found on the Bambuddy server.").font(.subheadline).foregroundStyle(Color.textMuted)
+                        Text("No USB cameras found on your server.").font(.subheadline).foregroundStyle(Color.textMuted)
                     }
                     ForEach(usb) { cam in
                         VStack(alignment: .leading, spacing: 3) {

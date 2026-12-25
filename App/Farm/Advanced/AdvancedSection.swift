@@ -58,7 +58,7 @@ struct AdvancedSection: View {
                             Divider()
                         }
                         if let url = APIClient.shared.webAppURL() {
-                            linkRow("Open in Bambuddy", "safari", url)
+                            linkRow("Open on the web", "safari", url)
                         }
                     }
                     .padding(.top, 6)

@@ -45,7 +45,7 @@ targets:
         UIBackgroundModes: [remote-notification]
         NSCameraUsageDescription: LayerPal uses the camera to scan spool label QR codes and printer plate tags.
         NFCReaderUsageDescription: LayerPal reads and writes printer plate tag stickers so you can clear a printer's plate with a tap.
-        NSLocalNetworkUsageDescription: LayerPal connects to your Bambuddy server and printer cameras on your local network.
+        NSLocalNetworkUsageDescription: LayerPal connects to your print server and printer cameras on your local network.
         AppIdentifierPrefix: $(AppIdentifierPrefix)
         BundleBase: $(LAYERPAL_BUNDLE_ID)
         AppGroup: $(APP_GROUP)

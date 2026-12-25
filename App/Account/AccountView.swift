@@ -33,7 +33,7 @@ private struct AccountContent: View {
                     if let groups = profile.groups, !groups.isEmpty {
                         LabeledContent("Groups", value: groups.map(\.name).joined(separator: ", "))
                     }
-                    LabeledContent("Sign-in", value: profile.isLocal ? "Bambuddy password" : "Directory (\(profile.authSource ?? "external"))")
+                    LabeledContent("Sign-in", value: profile.isLocal ? "Server password" : "Directory (\(profile.authSource ?? "external"))")
                 } else if error == nil {
                     HStack { Text("Loading"); Spacer(); ProgressView() }
                 }
@@ -75,10 +75,10 @@ private struct AccountContent: View {
             }
             Section {
                 Button("Sign out of LayerPal", role: .destructive) { confirmSignOut = true }
-            } footer: { Text("Ends the sign-in session stored on this iPhone. Your Bambuddy account is untouched.") }
+            } footer: { Text("Ends the sign-in session stored on this iPhone. Your account on the server is untouched.") }
         }
         .farmBackground()
-        .confirmationDialog("Sign out of Bambuddy on this iPhone?", isPresented: $confirmSignOut, titleVisibility: .visible) {
+        .confirmationDialog("Sign out of your server on this iPhone?", isPresented: $confirmSignOut, titleVisibility: .visible) {
             Button("Sign out", role: .destructive) { session.signOut() }
         }
         .task { await load() }
@@ -151,7 +151,7 @@ private struct ChangePasswordView: View {
                     HStack { Text("Change password"); if busy { Spacer(); ProgressView() } }
                 }
                 .disabled(!canSubmit)
-            } footer: { Text("Bambuddy signs every device out after a password change, including this one.") }
+            } footer: { Text("Your server signs every device out after a password change, including this one.") }
         }
         .farmBackground()
         .navigationTitle("Change password")
@@ -197,7 +197,7 @@ private struct EmailPreferencesView: View {
                     Toggle("Print failed", isOn: bind(\.notifyPrintFailed, prefs))
                     Toggle("Print stopped", isOn: bind(\.notifyPrintStopped, prefs))
                 } header: { Text("Email me when") } footer: {
-                    Text(hasEmail ? "Sent to the address on your Bambuddy account." : "Your account has no email address, so Bambuddy can't save these. Ask an admin to add one.")
+                    Text(hasEmail ? "Sent to the address on your account." : "Your account has no email address, so the server can't save these. Ask an admin to add one.")
                 }
             } else if error == nil {
                 Section { HStack { Text("Loading"); Spacer(); ProgressView() } }
@@ -275,7 +275,7 @@ private struct AnnouncementsView: View {
             if !loaded, error == nil { ProgressView() }
             else if loaded, !visible {
                 ContentUnavailableView("Not shown to your account", systemImage: "megaphone",
-                                       description: Text("Bambuddy only shows announcements to admins, unless an admin turns them on for everyone."))
+                                       description: Text("The server only shows announcements to admins, unless an admin turns them on for everyone."))
             } else if loaded, items.isEmpty, error == nil {
                 ContentUnavailableView("No announcements", systemImage: "megaphone")
             }

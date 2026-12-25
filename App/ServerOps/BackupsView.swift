@@ -469,7 +469,7 @@ private struct GitBackupSection: View {
         } header: {
             Text("Repository")
         } footer: {
-            Text("Use a private repository: backups can include printer access codes and integration tokens, and Bambuddy refuses a public one. The token is sent to your Bambuddy server only and isn't shown again.")
+            Text("Use a private repository: backups can include printer access codes and integration tokens, and Bambuddy refuses a public one. The token is sent to your server only and isn't shown again.")
         }
     }
 

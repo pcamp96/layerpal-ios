@@ -140,7 +140,7 @@ struct LibrarySliceSheet: View {
                 }
             }
             if let error { Section { Text(error).font(.footnote).foregroundStyle(Color.statusError) } }
-            Section { } footer: { Text("The sliced file is saved next to the source as a new library file. Slicing runs on the Bambuddy server.") }
+            Section { } footer: { Text("The sliced file is saved next to the source as a new library file. Slicing runs on your server.") }
         }
     }
 

@@ -46,7 +46,7 @@ struct HAConnectionView: View {
                     .disabled(!canEdit || tokenFromEnv)
             } header: { Text("Connection") } footer: {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Create a long-lived access token in Home Assistant under your profile. The token is stored on your Bambuddy server and never shown again.")
+                    Text("Create a long-lived access token in Home Assistant under your profile. The token is stored on your server and never shown again.")
                     if urlFromEnv || tokenFromEnv {
                         Text("Part of this is set by environment variables on the server (HA_URL / HA_TOKEN), so it can't be changed here.")
                     }

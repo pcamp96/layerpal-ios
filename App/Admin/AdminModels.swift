@@ -130,7 +130,7 @@ enum AdminError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .signInRequired: "Sign in as a Bambuddy admin to continue."
+        case .signInRequired: "Sign in as a server admin to continue."
         case let .message(m): m
         }
     }
@@ -148,8 +148,8 @@ enum AdminError: LocalizedError {
                 }
             }
             if code == 401 { return "Your admin session ended. Sign in again." }
-            if code == 403 { return "Your Bambuddy account isn't allowed to do that." }
-            return "Bambuddy returned \(code)."
+            if code == 403 { return "Your account isn't allowed to do that." }
+            return "Your server returned \(code)."
         }
         return error.localizedDescription
     }

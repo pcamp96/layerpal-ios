@@ -37,7 +37,7 @@ struct OpenBambuddyLink: View {
     let url: URL
 
     var body: some View {
-        Link(destination: url) { IconLabel(title: "Open Bambuddy on the web", symbol: "safari", tint: .blue) }
+        Link(destination: url) { IconLabel(title: "Open your server on the web", symbol: "safari", tint: .blue) }
             .foregroundStyle(.primary)
     }
 }

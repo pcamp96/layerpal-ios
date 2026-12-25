@@ -28,7 +28,7 @@ struct FarmView: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 14, pinnedViews: []) {
                     if ServerConfig.serverURL == nil {
-                        EmptyStateCard(title: "Connect your Bambuddy",
+                        EmptyStateCard(title: "Connect your server",
                                        message: "Add your server in Settings to see your farm.", symbol: "server.rack")
                     } else {
                         FarmSummaryLine()
@@ -279,7 +279,7 @@ private struct ConnectionBanner: View {
             Card {
                 Label {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Can't reach Bambuddy").font(.subheadline.weight(.semibold))
+                        Text("Can't reach your server").font(.subheadline.weight(.semibold))
                         Text(message).font(.caption).foregroundStyle(Color.textMuted)
                     }
                 } icon: {

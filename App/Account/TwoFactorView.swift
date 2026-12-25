@@ -63,7 +63,7 @@ struct TwoFactorView: View {
                 } header: { Text("Email") } footer: {
                     Text((email ?? "").isEmpty
                          ? "Your account has no email address. Ask an admin to add one first."
-                         : "Bambuddy emails a 6-digit code at sign-in. The server needs outgoing mail (SMTP) set up.")
+                         : "Your server emails a 6-digit code at sign-in. The server needs outgoing mail (SMTP) set up.")
                 }
             } else if error == nil {
                 Section { HStack { Text("Loading"); Spacer(); ProgressView() } }
@@ -90,13 +90,13 @@ struct TwoFactorView: View {
                     return []
                 } onDone: { await load() }
             case let .emailConfirm(token):
-                CodePromptSheet(title: "Confirm email code", message: "Enter the 6-digit code Bambuddy just emailed you. It expires in 10 minutes.",
+                CodePromptSheet(title: "Confirm email code", message: "Enter the 6-digit code your server just emailed you. It expires in 10 minutes.",
                                 label: "6-digit code", action: "Turn on", destructive: false, reveals: false) { code in
                     try await session.performKeepingSession { try await APIClient.shared.acctEmailConfirm(setupToken: token, code: code, bearer: $0) }
                     return []
                 } onDone: { await load() }
             case .emailDisable:
-                CodePromptSheet(title: "Turn off email codes", message: "Enter your Bambuddy password to confirm.",
+                CodePromptSheet(title: "Turn off email codes", message: "Enter your server password to confirm.",
                                 label: "Password", action: "Turn off", destructive: true, reveals: false, secure: true) { password in
                     // A wrong password answers 401; keep the session.
                     try await session.performKeepingSession { try await APIClient.shared.acctEmailDisable(password: password, bearer: $0) }
@@ -354,7 +354,7 @@ private struct BackupCodesView: View {
                 Button { copySecretToClipboard(codes.joined(separator: "\n")); copied = true } label: {
                     Label(copied ? "Copied for 2 minutes" : "Copy all", systemImage: "doc.on.doc")
                 }
-                ShareLink(item: codes.joined(separator: "\n"), subject: Text("Bambuddy backup codes")) {
+                ShareLink(item: codes.joined(separator: "\n"), subject: Text("Server backup codes")) {
                     Label("Share or save", systemImage: "square.and.arrow.up")
                 }
             }

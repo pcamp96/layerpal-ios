@@ -69,7 +69,7 @@ struct MakerWorldView: View {
                     .disabled(resolving || urlText.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
                 .buttonStyle(.borderless)
-            } footer: { Text("Paste any MakerWorld model link. The Bambuddy server downloads the file, not this phone.") }
+            } footer: { Text("Paste any MakerWorld model link. Your server downloads the file, not this phone.") }
 
             if let status, importable, !status.canDownload {
                 Section {
