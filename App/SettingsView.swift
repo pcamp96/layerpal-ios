@@ -44,11 +44,11 @@ struct SettingsView: View {
                         }
                         if let message { Text(message).font(.callout).foregroundStyle(.secondary) }
                     } header: {
-                        Text("Bambuddy")
+                        Text("Your server")
                     }
                 } else {
                 Section {
-                    TextField("bambuddy.example.com", text: $url)
+                    TextField("farm.example.com", text: $url)
                         .keyboardType(.URL)
                         .textContentType(.URL)
                         .textInputAutocapitalization(.never)
@@ -57,7 +57,7 @@ struct SettingsView: View {
                         .submitLabel(.next)
                         .onSubmit { focus = useAPIKey ? .key : .username }
                 } header: {
-                    Text("Bambuddy server")
+                    Text("Your server")
                 } footer: {
                     Text("Use an address your phone can reach away from home, like your own domain or Tailscale.")
                 }
@@ -103,8 +103,8 @@ struct SettingsView: View {
                 } footer: {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(useAPIKey
-                            ? "With an API key, LayerPal can read your printers but can't set up notifications for you. You'll paste the webhook URL below into Bambuddy yourself."
-                            : "LayerPal signs in once to create its own read-only key and turn on notifications. Your password isn't saved. Leave it blank if Bambuddy's login is off.")
+                            ? "With an API key, LayerPal can read your printers but can't set up notifications for you. You'll paste the webhook URL below into your server's settings yourself."
+                            : "LayerPal signs in once to create its own read-only key and turn on notifications. Your password isn't saved. Leave it blank if your server's login is off.")
                         Button(useAPIKey ? "Sign in instead" : "Use an API key instead") {
                             useAPIKey.toggle()
                             twoFA.reset()
@@ -119,8 +119,8 @@ struct SettingsView: View {
                     row("Notifications allowed", ok: push.authorization == .authorized,
                         detail: push.authorization == .denied ? "Turn them on in iOS Settings → LayerPal." : nil)
                     row("Connected to LayerPal push", ok: push.relayReady)
-                    row("Installed in Bambuddy", ok: webhookInstalled,
-                        detail: webhookInstalled ? nil : "Connect above, or add the webhook URL in Bambuddy → Settings → Notifications.")
+                    row("Installed on your server", ok: webhookInstalled,
+                        detail: webhookInstalled ? nil : "Connect above, or add the webhook URL on your server's web page, under Settings → Notifications.")
                     if supportsLiveActivities {
                         Toggle(isOn: $liveActivities) {
                             VStack(alignment: .leading, spacing: 2) {
@@ -148,7 +148,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Notifications")
                 } footer: {
-                    Text("Bambuddy sends events to LayerPal's push service, which forwards them to this phone. Print and printer names pass through it; nothing is stored beyond what's needed to deliver them.")
+                    Text("Your server sends events to LayerPal's push service, which forwards them to this phone. Print and printer names pass through it; nothing is stored beyond what's needed to deliver them.")
                 }
 
                 Section {
@@ -258,7 +258,7 @@ struct SettingsView: View {
                     }
                     message = "All set. \(printers.count) printer\(printers.count == 1 ? "" : "s") found, notifications on."
                 } else {
-                    message = "Connected. Copy the webhook URL below into Bambuddy → Settings → Notifications → Webhook."
+                    message = "Connected. Copy the webhook URL below, then add it on your server's web page, under Settings → Notifications → Webhook."
                     connected = true
                 }
             } catch {

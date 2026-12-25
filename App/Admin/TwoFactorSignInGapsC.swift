@@ -154,8 +154,8 @@ struct TwoFactorFields: View {
         case .totp: "Type the 6-digit code shown in your authenticator app."
         case .email:
             flow.emailSent
-                ? "Enter the 6-digit code Bambuddy emailed you."
-                : "Bambuddy will email a 6-digit code to the address on your account."
+                ? "Enter the 6-digit code your server emailed you."
+                : "Your server will email a 6-digit code to the address on your account."
         case .backup: "Enter one of your 8-character backup codes. Each one works once."
         }
     }

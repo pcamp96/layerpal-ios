@@ -8,13 +8,13 @@ enum APIError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .notConfigured: "Add your Bambuddy server in Settings."
-        case .emptyResponse: "Bambuddy sent back nothing. The server may be down or still starting."
+        case .notConfigured: "Add your server in Settings."
+        case .emptyResponse: "Your server sent back nothing. It may be down or still starting."
         case .needsTwoFactor: "This account uses two-step sign-in. Type the 6-digit code from your authenticator app."
         case let .http(code, body):
             code == 401 || code == 403
-                ? "Bambuddy rejected the request (\(code)). Sign in again in Settings."
-                : "Bambuddy returned \(code). \(body.prefix(120))"
+                ? "The server rejected the request (\(code)). Sign in again in Settings."
+                : "The server returned \(code). \(body.prefix(120))"
         }
     }
 }

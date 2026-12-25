@@ -63,14 +63,14 @@ final class AdminSession: ObservableObject {
     func signIn(username: String, password: String) async throws -> Outcome {
         let result = try await APIClient.shared.adminLogin(username: username.trimmingCharacters(in: .whitespaces), password: password)
         if result.requires2fa == true, let pre = result.preAuthToken { return .needsCode(preAuthToken: pre, methods: result.twoFaMethods) }
-        guard let jwt = result.accessToken else { throw AdminError.message("Bambuddy didn't return a session. Check the username and password.") }
+        guard let jwt = result.accessToken else { throw AdminError.message("Your server didn't return a session. Check the username and password.") }
         await adopt(jwt, fallbackName: result.user?.username ?? username)
         return .signedIn
     }
 
     func verify(preAuthToken: String, code: String, method: String = "totp") async throws {
         let result = try await APIClient.shared.adminVerify(preAuthToken: preAuthToken, code: code.trimmingCharacters(in: .whitespaces), method: method)
-        guard let jwt = result.accessToken else { throw AdminError.message("Bambuddy didn't return a session.") }
+        guard let jwt = result.accessToken else { throw AdminError.message("Your server didn't return a session.") }
         await adopt(jwt, fallbackName: result.user?.username ?? "")
     }
 
@@ -193,7 +193,7 @@ struct AdminGate<Content: View>: View {
                 signInCard
             } else if let permission, !session.can(permission) {
                 ContentUnavailableView("Not available for your account", systemImage: "lock.fill",
-                                       description: Text("Your Bambuddy account doesn't have \(permission)."))
+                                       description: Text("Your account doesn't have \(permission)."))
             } else {
                 content
             }
@@ -210,7 +210,7 @@ struct AdminGate<Content: View>: View {
                 VStack(spacing: 12) {
                     Image(systemName: "lock.shield.fill").font(.largeTitle).foregroundStyle(Color.accentTeal)
                     Text("Sign in to manage").font(.headline)
-                    Text("Bambuddy only lets a signed-in admin change \(title.lowercased()). LayerPal keeps your session on this iPhone, never your password.")
+                    Text("Your server only lets a signed-in admin change \(title.lowercased()). LayerPal keeps your session on this iPhone, never your password.")
                         .font(.subheadline).foregroundStyle(Color.textSecondary).multilineTextAlignment(.center)
                     Button { session.showSignIn = true } label: {
                         Text("Sign in").frame(maxWidth: .infinity)
@@ -249,7 +249,7 @@ struct AdminSignInSheet: View {
                         SecureField("Password", text: $password)
                             .textContentType(.password).focused($focus, equals: .pass)
                     } footer: {
-                        Text("Your Bambuddy login. The password is used once to get a session and is not stored.")
+                        Text("The login for your server. The password is used once to get a session and is not stored.")
                     }
                 } else {
                     Section {
@@ -275,7 +275,7 @@ struct AdminSignInSheet: View {
                 }
             }
             .farmBackground()
-            .navigationTitle("Sign in to Bambuddy")
+            .navigationTitle("Sign in to your server")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { session.showSignIn = false; dismiss() } } }
             .onAppear { focus = .user }
@@ -325,7 +325,7 @@ struct AdminSessionRow: View {
     var body: some View {
         Group {
             if session.authEnabled == false {
-                row(title: "Bambuddy login is off", detail: "Admin screens need no sign-in.", symbol: "lock.open.fill", tint: .statusWarning)
+                row(title: "Server login is off", detail: "Admin screens need no sign-in.", symbol: "lock.open.fill", tint: .statusWarning)
             } else if session.isSignedIn {
                 HStack {
                     row(title: "Signed in as \(session.username ?? "admin")",
@@ -342,7 +342,7 @@ struct AdminSessionRow: View {
             }
         }
         .task { await session.refreshStatus() }
-        .confirmationDialog("Sign out of Bambuddy admin?", isPresented: $confirmSignOut, titleVisibility: .visible) {
+        .confirmationDialog("Sign out of server admin?", isPresented: $confirmSignOut, titleVisibility: .visible) {
             Button("Sign out", role: .destructive) { session.signOut() }
         }
         .sheet(isPresented: $presentSignIn) { AdminSignInSheet() }

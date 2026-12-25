@@ -71,6 +71,7 @@ struct RootView: View {
                 if let name = UserDefaults.standard.string(forKey: "openPrinter") { push.openPrinterName = name }
             #endif
         }
+        .ageCheck(isReady: isReadyForAgeCheck)
         #if DEBUG
         .fullScreenCover(item: $debugScreen) { $0.view }
         #endif
@@ -83,6 +84,14 @@ struct RootView: View {
             }
             .readableContentWidth(640)
         }
+    }
+
+    /// Setup asks for notifications right after it closes, so the age range waits for that answer too.
+    private var isReadyForAgeCheck: Bool {
+        #if DEBUG
+            if debugScreen != nil { return false }
+        #endif
+        return scenePhase == .active && !needsSetup && push.authorization != .notDetermined
     }
 
     private var tabs: some View {

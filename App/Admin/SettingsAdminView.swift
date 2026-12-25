@@ -4,7 +4,7 @@ import SwiftUI
 /// Only keys the server's settings schema accepts (PATCH /settings/) are used.
 struct SettingsAdminView: View {
     var body: some View {
-        AdminGate(title: "Bambuddy settings", permission: "settings:read") { SettingsAdminForm() }
+        AdminGate(title: "Server settings", permission: "settings:read") { SettingsAdminForm() }
     }
 }
 
@@ -140,7 +140,7 @@ private struct SettingsAdminForm: View {
 
     private var updates: some View {
         Section("Updates") {
-            Toggle("Check for Bambuddy updates", isOn: bool("check_updates"))
+            Toggle("Check for server updates", isOn: bool("check_updates"))
             Toggle("Check printer firmware", isOn: bool("check_printer_firmware"))
             Toggle("Include beta releases", isOn: bool("include_beta_updates"))
         }

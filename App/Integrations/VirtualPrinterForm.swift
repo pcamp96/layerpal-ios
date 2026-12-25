@@ -113,7 +113,7 @@ struct VirtualPrinterForm: View {
             } header: {
                 Text("Network")
             } footer: {
-                Text("The bind IP is the address of this Bambuddy server's network card that slicers connect to. Each running virtual printer needs its own. Override the remote interface only if the auto-detected address is wrong (several network cards, Docker, VPN).")
+                Text("The bind IP is the address of your server's network card that slicers connect to. Each running virtual printer needs its own. Override the remote interface only if the auto-detected address is wrong (several network cards, Docker, VPN).")
             }
             if let problem = enableProblem { Section { OpsBanner(kind: .warning, text: problem) } }
             if let error { Section { OpsBanner(kind: .error, text: error) } }

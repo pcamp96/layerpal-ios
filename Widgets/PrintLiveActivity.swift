@@ -91,7 +91,7 @@ private struct LockScreenCard: View {
             Image(systemName: "square.grid.2x2.fill").foregroundStyle(Palette.green)
             Text(state.headline).font(.subheadline.weight(.semibold)).lineLimit(1)
             Spacer(minLength: 4)
-            Text(isStale ? "Waiting for Bambuddy" : "\(Date(timeIntervalSince1970: state.updatedAt), style: .relative) ago")
+            Text(isStale ? "Waiting for your server" : "\(Date(timeIntervalSince1970: state.updatedAt), style: .relative) ago")
                 .font(.caption2).foregroundStyle(.secondary).lineLimit(1)
         }
     }

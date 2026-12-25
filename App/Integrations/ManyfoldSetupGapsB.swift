@@ -44,7 +44,7 @@ private struct ManyfoldSetupForm: View {
                 SecureField(config?.hasClientSecret == true ? "New client secret (blank keeps the saved one)" : "Client secret", text: $secret)
                     .textContentType(.password).textInputAutocapitalization(.never).autocorrectionDisabled()
             } header: { Text("Connection") } footer: {
-                Text("Create an OAuth application in Manyfold (Settings > Developer) and paste its client ID and secret. The secret is stored on your Bambuddy server and never shown again.")
+                Text("Create an OAuth application in Manyfold (Settings > Developer) and paste its client ID and secret. The secret is stored on your server and never shown again.")
             }
             if let message {
                 Section {

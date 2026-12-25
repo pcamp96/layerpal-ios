@@ -46,7 +46,7 @@ private struct UpdatesContent: View {
         .refreshable { await loadVersion() }
         .sheet(isPresented: $confirming) {
             TypedConfirmSheet(
-                title: "Update Bambuddy",
+                title: "Update the server",
                 consequence: "Bambuddy will download \(check?.latestVersion.map { "version \($0)" } ?? "the latest release") and replace its own code on the server. The web interface and this app may be unreachable while it installs, and Bambuddy must be restarted on the server afterwards, so only continue if you can do that. Make a backup first.",
                 word: "UPDATE", actionTitle: "Install update") { Task { await apply() } }
         }
@@ -61,7 +61,7 @@ private struct UpdatesContent: View {
                 Task { await runCheck() }
             }
         } footer: {
-            Text("The check runs on your Bambuddy server, which asks GitHub for the latest release.")
+            Text("The check runs on your server, which asks GitHub for the latest release.")
         }
     }
 

@@ -16,13 +16,13 @@ struct SessionGate<Content: View>: View {
             if session.authEnabled == nil {
                 ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if needsLogin, session.authEnabled == false {
-                ContentUnavailableView("Bambuddy login is off", systemImage: "lock.open.fill",
-                                       description: Text("There are no user accounts to manage while Bambuddy's login is switched off."))
+                ContentUnavailableView("Server login is off", systemImage: "lock.open.fill",
+                                       description: Text("There are no user accounts to manage while the server's login is switched off."))
             } else if !session.isReady {
                 signInCard
             } else if let permission, !session.can(permission) {
                 ContentUnavailableView("Not available for your account", systemImage: "lock.fill",
-                                       description: Text("Your Bambuddy account doesn't have \(permission)."))
+                                       description: Text("Your account doesn't have \(permission)."))
             } else {
                 content
             }
@@ -39,7 +39,7 @@ struct SessionGate<Content: View>: View {
                 VStack(spacing: 12) {
                     Image(systemName: "person.badge.key.fill").font(.largeTitle).foregroundStyle(Color.accentTeal)
                     Text("Sign in to continue").font(.headline)
-                    Text("\(title) uses your own Bambuddy sign-in. LayerPal keeps the session on this iPhone, never your password.")
+                    Text("\(title) uses your own server sign-in. LayerPal keeps the session on this iPhone, never your password.")
                         .font(.subheadline).foregroundStyle(Color.textSecondary).multilineTextAlignment(.center)
                     Button { session.showSignIn = true } label: { Text("Sign in").frame(maxWidth: .infinity) }
                         .buttonStyle(.borderedProminent).tint(.accentTeal)

@@ -294,7 +294,7 @@ enum FriendlyError {
             if let detail = json["detail"] as? String { return detail }
             if let list = json["detail"] as? [[String: Any]], let msg = list.first?["msg"] as? String { return msg }
         }
-        if code == 403 { return "Your Bambuddy account or this app's API key isn't allowed to do that." }
+        if code == 403 { return "Your account or this app's API key isn't allowed to do that." }
         return error.localizedDescription
     }
 

@@ -74,6 +74,33 @@ private func bucketLabel(_ date: Date, _ unit: Calendar.Component) -> String {
     }
 }
 
+private extension View {
+    /// Names beside horizontal bars, level with each bar. Swift Charts draws these labels at the top edge of
+    /// the row, so its own labels only reserve the space here.
+    func barNames(_ names: [String]) -> some View {
+        chartYAxis {
+            AxisMarks(preset: .extended, position: .leading) { _ in AxisValueLabel().font(.caption).foregroundStyle(.clear) }
+        }
+        .chartOverlay { proxy in
+            GeometryReader { geo in
+                if let anchor = proxy.plotFrame {
+                    let plot = geo[anchor]
+                    let width = max(0, plot.minX - 4)
+                    ForEach(names, id: \.self) { name in
+                        if let y = proxy.position(forY: name) {
+                            Text(name).font(.caption).foregroundStyle(Color.textSecondary).lineLimit(1)
+                                .frame(width: width, alignment: .leading)
+                                .position(x: width / 2, y: plot.minY + y)
+                        }
+                    }
+                }
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        }
+    }
+}
+
 // MARK: Prints over time
 
 struct PrintsOverTimeChart: View {
@@ -119,7 +146,7 @@ struct HoursPerPrinterChart: View {
                     Text(formatHours(r.hours)).font(.caption2).foregroundStyle(Color.textSecondary)
                 }
         }
-        .chartYAxis { AxisMarks { _ in AxisValueLabel().font(.caption) } }
+        .barNames(rows.map(\.name))
         .chartXAxis(.hidden)
         .frame(height: max(80, CGFloat(rows.count) * rowHeight))
         .accessibilityLabel("Print hours per printer")
@@ -143,6 +170,7 @@ struct FilamentMaterialChart: View {
                     Text(formatGrams(r.grams)).font(.caption2).foregroundStyle(Color.textSecondary)
                 }
         }
+        .barNames(rows.map(\.name))
         .chartXAxis(.hidden)
         .frame(height: max(70, CGFloat(rows.count) * rowHeight))
         .accessibilityLabel("Filament used by material")
@@ -167,7 +195,7 @@ struct FilamentColorChart: View {
         .chartForegroundStyleScale(domain: rows.map { "#" + $0.hex }, range: colors)
         .chartLegend(.hidden)
         .chartXAxis(.hidden)
-        .chartYAxis { AxisMarks { _ in AxisValueLabel().font(.caption2) } }
+        .barNames(rows.map { "#" + $0.hex })
         .frame(height: max(70, CGFloat(rows.count) * 28))
         .accessibilityLabel("Filament used by color")
         .accessibilityValue(rows.map { "#\($0.hex) \(formatGrams($0.grams))" }.joined(separator: ", "))
@@ -221,6 +249,7 @@ struct TimeAccuracyChart: View {
             }
             RuleMark(x: .value("Perfect", 100)).foregroundStyle(Color.textMuted).lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
         }
+        .barNames(rows.map(\.name))
         .chartXScale(domain: 0 ... 130)
         .chartXAxis { AxisMarks(values: [0, 50, 100]) { v in AxisGridLine(); AxisValueLabel { if let d = v.as(Double.self) { Text("\(Int(d))%") } } } }
         .frame(height: max(80, CGFloat(rows.count) * rowHeight + 24))
@@ -317,6 +346,7 @@ struct FailureReasonsChart: View {
                 .foregroundStyle(Color.statusError)
                 .annotation(position: .trailing) { Text("\(r.count)").font(.caption2).foregroundStyle(Color.textSecondary) }
         }
+        .barNames(rows.map(\.reason))
         .chartXAxis(.hidden)
         .frame(height: max(70, CGFloat(rows.count) * 30))
         .accessibilityLabel("Failures by reason")

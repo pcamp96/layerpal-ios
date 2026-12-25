@@ -192,7 +192,7 @@ struct PrinterDetailView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(state == .offline ? "Offline" : (status?.phase == "finished" ? "Print finished" : (status?.phase == "failed" ? "Print failed" : "Ready")))
                             .font(.headline)
-                        Text(status?.jobName.isEmpty == false ? status!.jobName : (state == .offline ? "Bambuddy can't reach this printer." : "Nothing printing."))
+                        Text(status?.jobName.isEmpty == false ? status!.jobName : (state == .offline ? "Your server can't reach this printer." : "Nothing printing."))
                             .font(.footnote).foregroundStyle(Color.textMuted)
                     }
                     Spacer()
@@ -216,9 +216,9 @@ struct PrinterDetailView: View {
 
     @ViewBuilder private var controlCard: some View {
         if !farm.canControl {
-            InfoRow(symbol: "lock", text: "Your Bambuddy account can view this printer but not control it.")
+            InfoRow(symbol: "lock", text: "Your account can view this printer but not control it.")
         } else if status?.acceptsControl == false {
-            InfoRow(symbol: "eye", text: "Watch-only: this printer isn't in LAN-only Developer Mode, so its firmware rejects commands from Bambuddy.")
+            InfoRow(symbol: "eye", text: "Watch-only: this printer isn't in LAN-only Developer Mode, so its firmware rejects commands from your server.")
         } else if let status {
             Card {
                 VStack(spacing: 12) {
