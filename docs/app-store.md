@@ -44,12 +44,12 @@ MADE FOR IPAD TOO
 A sidebar keeps every section one tap away, the farm becomes a grid, and each printer shows its camera, job and controls side by side.
 
 WHAT YOU NEED
-A LayerPal server, or Bambuddy 1.3.0 or newer. LayerPal servers support Bambu Lab and FlashForge printers. Bambu Lab printers in cloud mode can be watched but not controlled, because Bambu Lab only allows control in LAN-only mode with Developer Mode on.
+A LayerPal server, or Bambuddy 1.3.0 or newer. LayerPal servers support Bambu Lab, FlashForge and Klipper printers. Bambu Lab printers in cloud mode can be watched but not controlled, because Bambu Lab only allows control in LAN-only mode with Developer Mode on.
 
 PRIVATE BY DESIGN
 No account with us, no ads, no analytics and no tracking. Your login stays on your device. If you turn on notifications, a small relay we run stores only what it needs to deliver them.
 
-LayerPal is free and open source. It's an independent project, not affiliated with Bambuddy, Bambu Lab or FlashForge.
+LayerPal is free and open source. It's an independent project, not affiliated with Bambuddy, Bambu Lab, FlashForge or Klipper.
 
 ## Keywords (100)
 
