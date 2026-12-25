@@ -86,10 +86,10 @@ extension APIClient {
     /// The server downloads the file before answering, so this allows a few minutes (APIClient.request stops at 15 s).
     func mfyImport(modelId: String, fileId: String, folderId: Int? = nil) async throws -> MfyImportResult {
         struct Body: Encodable { let modelId: String; let fileId: String; let folderId: Int? }
-        guard let base = ServerConfig.serverURL else { throw APIError.notConfigured }
+        guard let base = baseURL else { throw APIError.notConfigured }
         var req = URLRequest(url: base.appending(path: "api/v1/manyfold/import"), timeoutInterval: 240)
         req.httpMethod = "POST"
-        ServerConfig.authorize(&req)
+        authorize(&req)
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
         let encoder = JSONEncoder()
         encoder.keyEncodingStrategy = .convertToSnakeCase

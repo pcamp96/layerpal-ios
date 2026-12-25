@@ -21,29 +21,43 @@ enum OverlayLink {
     }
 
     /// Resolves what can be done without side effects: a plain URL (login off), or one with the cached token.
-    static func resolve(printerId: Int) async throws -> Resolution {
-        let session = AdminSession.shared
-        if session.authEnabled == nil { await session.refreshStatus() }
-        guard let plain = APIClient.shared.overlayURL(printerId: printerId) else { throw APIError.notConfigured }
-        if session.authEnabled == false { return .ready(plain) }
-        if let cached = OverlayTokenStore.load(), cached.expiresAt.timeIntervalSinceNow > renewBefore {
+    static func resolve(printerId: Int, api: APIClient = .shared, store: FarmStore? = nil) async throws -> Resolution {
+        guard let plain = api.overlayURL(printerId: printerId) else { throw APIError.notConfigured }
+        if let cached = OverlayTokenStore.load(server: api.baseURL), cached.expiresAt.timeIntervalSinceNow > renewBefore {
             return .ready(withToken(cached.token, to: plain))
         }
+        if !isActive(api) {
+            // The sign-in session belongs to the selected server; another server's printer uses its own farm's
+            // login state.
+            if store?.authEnabled == false { return .ready(plain) }
+            return .needsToken
+        }
+        let session = AdminSession.shared
+        if session.authEnabled == nil { await session.refreshStatus() }
+        if session.authEnabled == false { return .ready(plain) }
         return .needsToken
     }
 
+    private static func isActive(_ api: APIClient) -> Bool {
+        api.server?.id == nil || api.server?.id == ServerStore.current.active?.id
+    }
+
     /// Mints and stores a token (sign-in session; asks for sign-in when there is none) and returns the URL.
-    static func create(printerId: Int) async throws -> URL {
+    static func create(printerId: Int, api: APIClient = .shared) async throws -> URL {
         let session = AdminSession.shared
-        guard let plain = APIClient.shared.overlayURL(printerId: printerId) else { throw APIError.notConfigured }
+        guard let plain = api.overlayURL(printerId: printerId) else { throw APIError.notConfigured }
+        guard isActive(api) else {
+            let name = api.server?.name ?? "this printer's server"
+            throw AdminError.message("Select \(name) as your server, then create the overlay link.")
+        }
         if session.authEnabled == nil { await session.refreshStatus() }
         guard session.can("camera:view") else {
             throw AdminError.message("Your Bambuddy account needs camera:view to create an overlay token.")
         }
         let name = "LayerPal overlay (\(UIDevice.current.name))"
-        let record = try await session.perform { try await APIClient.shared.tokCreate(name: name, days: lifetimeDays, scope: "overlay", bearer: $0) }
+        let record = try await session.perform { try await api.tokCreate(name: name, days: lifetimeDays, scope: "overlay", bearer: $0) }
         guard let token = record.token else { throw AdminError.message("Bambuddy didn't return the token.") }
-        OverlayTokenStore.save(.init(token: token, expiresAt: record.expiresAt ?? Date().addingTimeInterval(Double(lifetimeDays) * 86400)))
+        OverlayTokenStore.save(.init(token: token, expiresAt: record.expiresAt ?? Date().addingTimeInterval(Double(lifetimeDays) * 86400)), server: api.baseURL)
         return withToken(token, to: plain)
     }
 
@@ -59,14 +73,14 @@ enum OverlayLink {
 enum OverlayTokenStore {
     struct Stored: Codable { let token: String; let expiresAt: Date }
 
-    private static func query() -> [String: Any] {
+    private static func query(server: URL?) -> [String: Any] {
         [kSecClass as String: kSecClassGenericPassword,
          kSecAttrService as String: "\(ServerConfig.bundleBase).overlaytoken",
-         kSecAttrAccount as String: ServerConfig.serverURL?.absoluteString ?? "none"]
+         kSecAttrAccount as String: server?.absoluteString ?? "none"]
     }
 
-    static func load() -> Stored? {
-        var q = query()
+    static func load(server: URL?) -> Stored? {
+        var q = query(server: server)
         q[kSecReturnData as String] = true
         q[kSecMatchLimit as String] = kSecMatchLimitOne
         var item: CFTypeRef?
@@ -74,10 +88,10 @@ enum OverlayTokenStore {
         return try? JSONDecoder().decode(Stored.self, from: data)
     }
 
-    static func save(_ stored: Stored) {
-        SecItemDelete(query() as CFDictionary)
+    static func save(_ stored: Stored, server: URL?) {
+        SecItemDelete(query(server: server) as CFDictionary)
         guard let data = try? JSONEncoder().encode(stored) else { return }
-        var q = query()
+        var q = query(server: server)
         q[kSecValueData as String] = data
         q[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
         SecItemAdd(q as CFDictionary, nil)
@@ -87,6 +101,8 @@ enum OverlayTokenStore {
 /// "Open stream overlay" row for the printer's Advanced section: opens the overlay in the in-app Safari sheet, asking
 /// before it creates a token the first time, and offers the link for OBS or a browser source.
 struct OverlayLinkRows: View {
+    @Environment(\.api) private var api
+    @EnvironmentObject private var farm: FarmStore
     let printerId: Int
     var open: (URL) -> Void
     @ObservedObject private var session = AdminSession.shared
@@ -138,7 +154,7 @@ struct OverlayLinkRows: View {
         Task {
             defer { working = false }
             do {
-                switch try await OverlayLink.resolve(printerId: printerId) {
+                switch try await OverlayLink.resolve(printerId: printerId, api: api, store: farm) {
                 case let .ready(url): deliver(url)
                 case .needsToken: confirmCreate = true
                 }
@@ -151,7 +167,7 @@ struct OverlayLinkRows: View {
         awaitingSignIn = true
         defer { working = false; awaitingSignIn = false }
         do {
-            deliver(try await OverlayLink.create(printerId: printerId))
+            deliver(try await OverlayLink.create(printerId: printerId, api: api))
         } catch {
             self.error = AdminError.friendly(error)
             UINotificationFeedbackGenerator().notificationOccurred(.error)

@@ -5,6 +5,7 @@ import SwiftUI
 /// A folder's README.md (or description.md): GET /library/folders/{id}/readme. View only, as in
 /// the web UI; the server has no endpoint that edits a library file's contents.
 struct FolderReadmeSection: View {
+    @Environment(\.api) private var api
     let folderId: Int
     @EnvironmentObject private var farm: FarmStore
     @State private var readme: FolderReadme?
@@ -27,7 +28,7 @@ struct FolderReadmeSection: View {
         }
         .task(id: folderId) {
             guard farm.can("library:read_all") || farm.can("library:read_own") else { return }
-            readme = try? await APIClient.shared.libFolderReadme(folderId)
+            readme = try? await api.libFolderReadme(folderId)
         }
     }
 }
@@ -116,6 +117,7 @@ struct MarkdownLite: View {
 
 /// Which project and archive a folder is linked to. Linking needs library:update_all.
 struct FolderLinksSheet: View {
+    @Environment(\.api) private var api
     let node: LibFolderNode
     let onChanged: () -> Void
     @EnvironmentObject private var farm: FarmStore
@@ -158,16 +160,16 @@ struct FolderLinksSheet: View {
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
             .sheet(isPresented: $pickingProject) {
                 ProjectPickerSheet(currentId: projectId) { id in
-                    try await APIClient.shared.libLinkFolder(node.id, projectId: id)
+                    try await api.libLinkFolder(node.id, projectId: id)
                     projectId = id
                     projectName = nil
-                    if let id, let project = try? await APIClient.shared.project(id) { projectName = project.name }
+                    if let id, let project = try? await api.project(id) { projectName = project.name }
                     onChanged()
                 }
             }
             .sheet(isPresented: $pickingArchive) {
                 ArchiveLinkPicker { archive in
-                    try await APIClient.shared.libLinkFolder(node.id, archiveId: archive.id)
+                    try await api.libLinkFolder(node.id, archiveId: archive.id)
                     archiveId = archive.id
                     archiveName = archive.name
                     onChanged()
@@ -195,7 +197,7 @@ struct FolderLinksSheet: View {
 
     private func unlinkProject() async {
         do {
-            try await APIClient.shared.libLinkFolder(node.id, projectId: nil)
+            try await api.libLinkFolder(node.id, projectId: nil)
             projectId = nil
             projectName = nil
             UINotificationFeedbackGenerator().notificationOccurred(.success)
@@ -207,7 +209,7 @@ struct FolderLinksSheet: View {
 
     private func unlinkArchive() async {
         do {
-            try await APIClient.shared.libLinkFolder(node.id, archiveId: nil)
+            try await api.libLinkFolder(node.id, archiveId: nil)
             archiveId = nil
             archiveName = nil
             UINotificationFeedbackGenerator().notificationOccurred(.success)
@@ -278,6 +280,7 @@ struct ArchiveLinkPicker: View {
 
 /// Library folders linked to this print (GET /library/folders/by-archive/{id}).
 struct ArchiveFoldersSection: View {
+    @Environment(\.api) private var api
     let archiveId: Int
     @EnvironmentObject private var farm: FarmStore
     @State private var folders: [LibFolderNode] = []
@@ -310,7 +313,7 @@ struct ArchiveFoldersSection: View {
         }
         .task {
             guard farm.can("library:read_all") || farm.can("library:read_own") else { return }
-            folders = (try? await APIClient.shared.libFolders(archiveId: archiveId)) ?? []
+            folders = (try? await api.libFolders(archiveId: archiveId)) ?? []
         }
     }
 }

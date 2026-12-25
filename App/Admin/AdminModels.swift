@@ -283,7 +283,9 @@ struct NotificationProviderItem: Identifiable, Hashable {
     var isThisApp: Bool {
         if providerType == "webhook" {
             if config["webhook_url"]?.contains("layerpal-relay") == true { return true }
-            if let mine = ServerConfig.webhookURL?.absoluteString, config["webhook_url"] == mine { return true }
+            let mine = [ServerConfig.webhookURL, ServerStore.current.active.flatMap(ServerConfig.webhookURL(for:))]
+                .compactMap { $0?.absoluteString }
+            if let url = config["webhook_url"], mine.contains(url) { return true }
         }
         return name.hasPrefix("LayerPal")
     }

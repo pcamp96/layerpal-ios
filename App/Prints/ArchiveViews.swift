@@ -20,6 +20,7 @@ struct ArchiveAccess {
 
 /// Prints tab and per-printer history.
 struct ArchiveListView: View {
+    @Environment(\.api) private var api
     var printerId: Int?
     var title = "Prints"
     @EnvironmentObject private var farm: FarmStore
@@ -151,7 +152,7 @@ struct ArchiveListView: View {
 
     private func refreshMergeCount() async {
         guard canMerge, printerId == nil else { return }
-        mergeCount = (try? await APIClient.shared.archiveMergeCount()) ?? 0
+        mergeCount = (try? await api.archiveMergeCount()) ?? 0
     }
 
     private var toolsMenu: some View {
@@ -195,7 +196,7 @@ struct ArchiveListView: View {
             do {
                 let q = search.trimmingCharacters(in: .whitespaces)
                 let status = statusFilter == "cancelled" ? nil : statusFilter
-                exportFile = ExportFile(url: try await APIClient.shared.exportArchives(
+                exportFile = ExportFile(url: try await api.exportArchives(
                     format: format, status: status, printerId: effectivePrinter, projectId: nil,
                     search: q.count >= 2 ? q : nil, dateFrom: nil, dateTo: nil))
                 error = nil
@@ -211,7 +212,7 @@ struct ArchiveListView: View {
         Task {
             defer { exporting = false }
             do {
-                exportFile = ExportFile(url: try await APIClient.shared.exportStats(format: "csv", days: 30))
+                exportFile = ExportFile(url: try await api.exportStats(format: "csv", days: 30))
                 error = nil
             } catch {
                 UINotificationFeedbackGenerator().notificationOccurred(.error)
@@ -241,14 +242,14 @@ struct ArchiveListView: View {
         do {
             let q = search.trimmingCharacters(in: .whitespaces)
             if q.count >= 2 {
-                archives = try await APIClient.shared.searchArchives(q, status: nil, printerId: effectivePrinter)
+                archives = try await api.searchArchives(q, status: nil, printerId: effectivePrinter)
                 reachedEnd = true
             } else {
                 // The list route has no status or favorite filter, so those apply to what has been fetched;
                 // keep pulling pages until a filtered view has something to show.
                 var pages = 0
                 repeat {
-                    let page = try await APIClient.shared.archives(limit: 40, offset: archives.count, printerId: effectivePrinter)
+                    let page = try await api.archives(limit: 40, offset: archives.count, printerId: effectivePrinter)
                     archives += page
                     reachedEnd = page.count < 40
                     pages += 1
@@ -308,6 +309,7 @@ struct ArchiveRow: View {
 }
 
 struct ArchiveDetailView: View {
+    @Environment(\.api) private var api
     let archiveId: Int
     @State var initial: Archive?
     @EnvironmentObject private var farm: FarmStore
@@ -424,7 +426,7 @@ struct ArchiveDetailView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         Task {
-                            do { initial = try await APIClient.shared.toggleFavorite(archiveId) } catch { self.error = FriendlyError.message(error) }
+                            do { initial = try await api.toggleFavorite(archiveId) } catch { self.error = FriendlyError.message(error) }
                         }
                     } label: {
                         Image(systemName: archive?.isFavorite == true ? "star.fill" : "star")
@@ -447,13 +449,13 @@ struct ArchiveDetailView: View {
         }
         .task {
             userId = await IdentityCache.shared.userId()
-            if let fresh = try? await APIClient.shared.archive(archiveId) { initial = fresh }
-            plates = (try? await APIClient.shared.archivePlates(archiveId)) ?? []
+            if let fresh = try? await api.archive(archiveId) { initial = fresh }
+            plates = (try? await api.archivePlates(archiveId)) ?? []
         }
         .sheet(isPresented: $reprinting) {
             TargetPicker(title: archive?.name ?? "Print", slicedFor: archive?.slicedForModel, archiveId: archiveId,
                          initialPlateId: archive?.plateId) { request in
-                try await APIClient.shared.addToQueue(QueueCreateBody(archiveId: archiveId, libraryFileId: nil, request: request))
+                try await api.addToQueue(QueueCreateBody(archiveId: archiveId, libraryFileId: nil, request: request))
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 message = "Added to the queue."
             }
@@ -465,7 +467,7 @@ struct ArchiveDetailView: View {
             ProjectPickerSheet(currentId: archive?.projectId) { projectId in
                 var patch = SparsePatch()
                 patch["project_id"] = .optionalInt(projectId)
-                initial = try await APIClient.shared.updateArchive(archiveId, patch)
+                initial = try await api.updateArchive(archiveId, patch)
             }
         }
         .fullScreenCover(isPresented: $playing) { if let timelapseURL { TimelapsePlayerView(url: timelapseURL) } }
@@ -570,7 +572,7 @@ struct ArchiveDetailView: View {
             var patch = SparsePatch()
             patch["user_verdict"] = verdict.map(JSONScalar.string) ?? .null
             do {
-                initial = try await APIClient.shared.updateArchive(archiveId, patch)
+                initial = try await api.updateArchive(archiveId, patch)
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 error = nil
             } catch {
@@ -583,7 +585,7 @@ struct ArchiveDetailView: View {
     private func deleteArchive() {
         Task {
             do {
-                try await APIClient.shared.deleteArchive(archiveId)
+                try await api.deleteArchive(archiveId)
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 dismiss()
             } catch {
@@ -597,7 +599,7 @@ struct ArchiveDetailView: View {
         loadingTimelapse = true
         defer { loadingTimelapse = false }
         do {
-            let url = try await APIClient.shared.downloadTimelapse(archiveId)
+            let url = try await api.downloadTimelapse(archiveId)
             guard ["mp4", "mov", "m4v"].contains(url.pathExtension) else {
                 try? FileManager.default.removeItem(at: url)
                 error = "This timelapse is a .\(url.pathExtension) file, which iOS can't play. Bambuddy converts it to MP4 in the background; try again later."
@@ -645,6 +647,7 @@ struct TimelapsePlayerView: View {
 
 /// Edit an archive's notes and tags (PATCH /archives/{id}).
 struct ArchiveEditSheet: View {
+    @Environment(\.api) private var api
     let archive: Archive
     let onSaved: (Archive) -> Void
     @Environment(\.dismiss) private var dismiss
@@ -692,7 +695,7 @@ struct ArchiveEditSheet: View {
         saving = true
         defer { saving = false }
         do {
-            onSaved(try await APIClient.shared.updateArchive(archive.id, patch))
+            onSaved(try await api.updateArchive(archive.id, patch))
             UINotificationFeedbackGenerator().notificationOccurred(.success)
             dismiss()
         } catch {

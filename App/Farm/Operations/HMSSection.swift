@@ -52,6 +52,7 @@ enum HMSActionLabel {
 
 /// Printer alerts with the one-tap actions the printer offers for each fault.
 struct HMSAlertsSection: View {
+    @Environment(\.api) private var api
     let printerId: Int
     let problems: [HMSError]
     let canControl: Bool
@@ -81,7 +82,7 @@ struct HMSAlertsSection: View {
                             }
                             .font(.subheadline.weight(.medium))
                             .confirmationDialog("Clear alerts?", isPresented: $confirmClear, titleVisibility: .visible) {
-                                Button("Clear alerts") { run { try await APIClient.shared.clearHMS(printerId) } }
+                                Button("Clear alerts") { run { try await api.clearHMS(printerId) } }
                             } message: {
                                 Text("Clears the error list on the printer. Problems that still exist will come back.")
                             }
@@ -130,6 +131,6 @@ struct HMSAlertsSection: View {
 
     private func send(_ item: Pending) {
         guard let code = item.error.fullCode else { return }
-        run { try await APIClient.shared.executeHMSAction(printerId, printError: code, action: item.action, jobId: item.error.jobId) }
+        run { try await api.executeHMSAction(printerId, printError: code, action: item.action, jobId: item.error.jobId) }
     }
 }

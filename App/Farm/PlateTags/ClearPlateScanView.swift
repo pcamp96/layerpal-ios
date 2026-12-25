@@ -5,15 +5,22 @@ import VisionKit
 
 /// Walk the farm and clear plates: scan a printer's plate tag QR code (or tap its NFC sticker),
 /// confirm, and the next queued print can start. Stays open so a whole row can be done in one go.
-/// The tag is checked against this app's own server, and the clear goes through the signed-in
-/// account, so its printers:clear_plate permission and printer scope apply.
+/// The tag is checked against the server its link points at (or, for an address LayerPal doesn't know, each
+/// server in turn), and the clear goes through that server's account, so its printers:clear_plate permission
+/// and printer scope apply.
 struct ClearPlateScanView: View {
-    @EnvironmentObject private var farm: FarmStore
+    @EnvironmentObject private var hub: FarmHub
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
 
     private enum Camera { case checking, ready, denied, unsupported, unavailable }
+
+    /// A tag that is waiting for its plate to be cleared, with the server it was found on.
+    private struct Found {
+        let info: PlateTagInfo
+        let farm: FarmStore
+    }
 
     private struct Cleared: Identifiable {
         let id = UUID()
@@ -25,7 +32,7 @@ struct ClearPlateScanView: View {
     @State private var busy = false
     @State private var message: String?
     @State private var messageIsError = false
-    @State private var pending: PlateTagInfo?
+    @State private var pending: Found?
     @State private var cleared: [Cleared] = []
     @State private var nfc = PlateTagNFC()
 
@@ -66,13 +73,13 @@ struct ClearPlateScanView: View {
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active, camera == .denied || camera == .unavailable { Task { await prepare() } }
             }
-            .alert(pending.map { "Clear the plate on \($0.printerName)?" } ?? "",
+            .alert(pending.map { "Clear the plate on \($0.info.printerName)?" } ?? "",
                    isPresented: Binding(get: { pending != nil }, set: { if !$0 { cancel() } }),
-                   presenting: pending) { info in
+                   presenting: pending) { found in
                 Button("Cancel", role: .cancel) { cancel() }
-                Button("Plate is clear") { clear(info) }
-            } message: { info in
-                Text([info.location, "Make sure the build plate is empty and back in place. The next queued print may start right away."]
+                Button("Plate is clear") { clear(found) }
+            } message: { found in
+                Text([serverName(found.farm), found.info.location, "Make sure the build plate is empty and back in place. The next queued print may start right away."]
                     .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: "\n\n"))
             }
         }
@@ -163,28 +170,58 @@ struct ClearPlateScanView: View {
         Task {
             defer { busy = false }
             do {
-                let info = try await APIClient.shared.plateTagInfo(link)
+                let (info, farm) = try await lookUp(link, payload: payload)
                 if info.awaitingPlateClear {
                     message = nil
-                    pending = info
+                    pending = Found(info: info, farm: farm)
                 } else {
                     show("\(info.printerName) isn't waiting for its plate to be cleared.", error: false)
                 }
             } catch APIError.http(404, _) {
-                show("This tag isn't for your server, or it was replaced. Make a new one from the printer's Plate tag screen.", error: true)
+                show(hub.stores.count > 1
+                     ? "This tag isn't for any of your servers, or it was replaced. Make a new one from the printer's Plate tag screen."
+                     : "This tag isn't for your server, or it was replaced. Make a new one from the printer's Plate tag screen.", error: true)
             } catch {
                 show(FriendlyError.message(error), error: true)
             }
         }
     }
 
-    private func clear(_ info: PlateTagInfo) {
+    /// The server the link's address belongs to; failing that, every server, the selected one first. Tag tokens
+    /// are long and random, so only the right server answers.
+    private func lookUp(_ link: PlateTagLink, payload: String) async throws -> (PlateTagInfo, FarmStore) {
+        let stores = hub.stores.filter { $0.server != nil }
+        let matched = URL(string: payload.trimmingCharacters(in: .whitespacesAndNewlines))
+            .flatMap { ServerStore.current.profile(matching: $0) }
+            .flatMap { hub.store($0.id) }
+        let candidates = matched.map { [$0] } ?? ([hub.activeStore] + stores.filter { $0 !== hub.activeStore })
+        var failure: Error = APIError.notConfigured
+        for farm in candidates {
+            do {
+                return (try await farm.api.plateTagInfo(link), farm)
+            } catch APIError.http(404, let body) {
+                // Not this server's tag. Another server being unreachable says more, so keep that one.
+                if case APIError.notConfigured = failure { failure = APIError.http(404, body) }
+            } catch {
+                failure = error
+            }
+        }
+        throw failure
+    }
+
+    /// The server's name when there is more than one, so the confirmation says which farm the printer is in.
+    private func serverName(_ farm: FarmStore) -> String? {
+        hub.stores.count > 1 ? farm.server?.name : nil
+    }
+
+    private func clear(_ found: Found) {
+        let info = found.info, farm = found.farm
         pending = nil
         busy = true
         Task {
             defer { busy = false }
             do {
-                try await APIClient.shared.clearPlate(info.printerId)
+                try await farm.api.clearPlate(info.printerId)
                 InventoryHaptics.success()
                 cleared.append(Cleared(name: info.printerName, at: Date()))
                 show("Plate cleared on \(info.printerName).", error: false)

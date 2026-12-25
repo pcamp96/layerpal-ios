@@ -128,7 +128,7 @@ extension APIClient {
     /// The server accepts 3MF (zip), `.gcode.3mf`, STL, images and PDF; a raw `.gcode` is rejected
     /// with 400. `progress` receives 0...1 as the body goes out.
     func libUpload(fileURL: URL, folderId: Int?, progress: @escaping @Sendable (Double) -> Void) async throws -> LibUploadResult {
-        guard let base = ServerConfig.serverURL else { throw APIError.notConfigured }
+        guard let base = baseURL else { throw APIError.notConfigured }
         var url = base.appending(path: "api/v1/library/files")
         if let folderId { url.append(queryItems: [URLQueryItem(name: "folder_id", value: String(folderId))]) }
 
@@ -152,7 +152,7 @@ extension APIClient {
         var request = URLRequest(url: url, timeoutInterval: 600)
         request.httpMethod = "POST"
         request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
-        ServerConfig.authorize(&request)
+        authorize(&request)
 
         let (data, response) = try await URLSession.shared.upload(for: request, fromFile: bodyURL, delegate: UploadProgressDelegate(progress))
         let code = (response as? HTTPURLResponse)?.statusCode ?? 0
@@ -192,10 +192,10 @@ extension APIClient {
 
     /// JSON POST with a longer timeout than `request` (which allows 15 seconds).
     private func slowPost(_ path: String, body: Encodable, timeout: TimeInterval) async throws -> Data {
-        guard let base = ServerConfig.serverURL else { throw APIError.notConfigured }
+        guard let base = baseURL else { throw APIError.notConfigured }
         var request = URLRequest(url: base.appending(path: "api/v1/" + path), timeoutInterval: timeout)
         request.httpMethod = "POST"
-        ServerConfig.authorize(&request)
+        authorize(&request)
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         let encoder = JSONEncoder()
         encoder.keyEncodingStrategy = .convertToSnakeCase
@@ -208,7 +208,7 @@ extension APIClient {
 
     /// MakerWorld CDN image through Bambuddy's unauthenticated proxy: GET /makerworld/thumbnail?url=
     func makerWorldImageURL(_ cdn: String) -> URL? {
-        guard let base = ServerConfig.serverURL else { return nil }
+        guard let base = baseURL else { return nil }
         var url = base.appending(path: "api/v1/makerworld/thumbnail")
         url.append(queryItems: [URLQueryItem(name: "url", value: cdn)])
         return url

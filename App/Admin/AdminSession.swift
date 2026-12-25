@@ -4,6 +4,7 @@ import SwiftUI
 /// Bambuddy refuses API keys for admin-only permissions, so admin screens use a
 /// real login. The JWT lives in the keychain (never the password), with its
 /// expiry; when it lapses or the server answers 401 the user signs in again.
+/// Each server has its own session; this one belongs to the active server.
 @MainActor
 final class AdminSession: ObservableObject {
     static let shared = AdminSession()
@@ -16,14 +17,37 @@ final class AdminSession: ObservableObject {
     @Published private(set) var authEnabled: Bool?
     @Published var showSignIn = false
 
+    /// The server this session signs in to.
+    private var serverID: UUID?
+
     private init() {
-        if let stored = AdminKeychain.load(), stored.expiresAt > Date() {
+        AdminKeychain.removeSingleServerSession()
+        load()
+    }
+
+    /// Loads the active server's saved session, if any.
+    private func load() {
+        serverID = ServerStore.current.active?.id
+        token = nil
+        username = nil
+        expiresAt = nil
+        me = nil
+        authEnabled = nil
+        guard let serverID else { return }
+        if let stored = AdminKeychain.load(server: serverID), stored.expiresAt > Date() {
             token = stored.token
             username = stored.username
             expiresAt = stored.expiresAt
         } else {
-            AdminKeychain.clear()
+            AdminKeychain.clear(server: serverID)
         }
+    }
+
+    /// The active server changed: switch to that server's session (never send one server's JWT to another).
+    func activeServerChanged() {
+        guard ServerStore.current.active?.id != serverID else { return }
+        showSignIn = false
+        load()
     }
 
     /// True when no login is needed (auth disabled) or a live JWT is held.
@@ -80,7 +104,7 @@ final class AdminSession: ObservableObject {
         token = jwt
         username = name
         expiresAt = expiry
-        AdminKeychain.save(.init(token: jwt, username: name, expiresAt: expiry))
+        if let serverID { AdminKeychain.save(.init(token: jwt, username: name, expiresAt: expiry), server: serverID) }
         me = try? await APIClient.shared.adminMe(bearer: jwt)
         if let user = me?.username { username = user }
         showSignIn = false
@@ -97,7 +121,7 @@ final class AdminSession: ObservableObject {
         username = nil
         expiresAt = nil
         me = nil
-        AdminKeychain.clear()
+        if let serverID { AdminKeychain.clear(server: serverID) }
     }
 
     /// Runs an admin call with the session's bearer. A 401 ends the session and re-prompts.
@@ -144,17 +168,21 @@ enum AdminKeychain {
 
     private static var service: String { "\(ServerConfig.bundleBase).adminsession" }
 
-    private static func baseQuery() -> [String: Any] {
-        var query: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service]
-        if let prefix = Bundle.main.object(forInfoDictionaryKey: "AppIdentifierPrefix") as? String,
-           !prefix.isEmpty, !prefix.hasPrefix("$(") {
-            query[kSecAttrAccessGroup as String] = "\(prefix)\(ServerConfig.bundleBase).shared"
-        }
+    /// One item per server: account = profile id.
+    private static func baseQuery(server: UUID) -> [String: Any] {
+        var query: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
+                                    kSecAttrAccount as String: server.uuidString]
+        if let accessGroup = ServerConfig.accessGroup { query[kSecAttrAccessGroup as String] = accessGroup }
         return query
     }
 
-    static func load() -> Stored? {
-        var query = baseQuery()
+    /// The single-server app kept one session with no account; it can't be matched to a server.
+    static func removeSingleServerSession() {
+        KeychainAPIKeyStore(service: service, accessGroup: ServerConfig.accessGroup).removeLegacyKey()
+    }
+
+    static func load(server: UUID) -> Stored? {
+        var query = baseQuery(server: server)
         query[kSecReturnData as String] = true
         query[kSecMatchLimit as String] = kSecMatchLimitOne
         var item: CFTypeRef?
@@ -162,17 +190,17 @@ enum AdminKeychain {
         return try? JSONDecoder().decode(Stored.self, from: data)
     }
 
-    static func save(_ stored: Stored) {
-        clear()
+    static func save(_ stored: Stored, server: UUID) {
+        clear(server: server)
         guard let data = try? JSONEncoder().encode(stored) else { return }
-        var query = baseQuery()
+        var query = baseQuery(server: server)
         query[kSecValueData as String] = data
         // This device only: an admin session shouldn't ride along in a backup.
         query[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
         SecItemAdd(query as CFDictionary, nil)
     }
 
-    static func clear() { SecItemDelete(baseQuery() as CFDictionary) }
+    static func clear(server: UUID) { SecItemDelete(baseQuery(server: server) as CFDictionary) }
 }
 
 // MARK: - Gate

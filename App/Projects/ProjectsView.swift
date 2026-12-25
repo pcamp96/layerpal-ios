@@ -334,6 +334,7 @@ struct ProjectDetailView: View {
 
 /// Pick a project for an archive (PATCH /archives/{id} with project_id).
 struct ProjectPickerSheet: View {
+    @Environment(\.api) private var api
     let currentId: Int?
     let onPick: (Int?) async throws -> Void
     @Environment(\.dismiss) private var dismiss
@@ -367,7 +368,7 @@ struct ProjectPickerSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
             .task {
-                do { projects = try await APIClient.shared.projects(status: "active") } catch { self.error = FriendlyError.message(error) }
+                do { projects = try await api.projects(status: "active") } catch { self.error = FriendlyError.message(error) }
                 loaded = true
             }
         }

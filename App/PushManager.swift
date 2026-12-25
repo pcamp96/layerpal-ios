@@ -18,9 +18,17 @@ final class PushManager: ObservableObject {
     @Published private(set) var lastError: String?
     /// Relay checks this phone's Bambuddy every minute for the Lock Screen card.
     @Published private(set) var relayPolling = false
+    /// The servers the relay said it checks when this phone last registered; nil from older relays.
+    private var polledServers: [String]?
+
+    /// A printer to open: its name, and the key of the server that sent the event (nil from older relays).
+    struct PrinterTarget: Equatable {
+        let name: String
+        var serverKey: String?
+    }
 
     /// Set by notification taps; the UI navigates to that printer.
-    @Published var openPrinterName: String?
+    @Published var openPrinter: PrinterTarget?
 
     private var observedActivities = Set<String>()
     /// When each card was first seen, to tell "token still on its way" from "never getting one".
@@ -67,7 +75,10 @@ final class PushManager: ObservableObject {
             relayReady = registration.pushReady
             relayPolling = registration.polling ?? false
             webhookURL = ServerConfig.webhookURL
-            if !relayPolling { await provideReadOnlyKeyIfPossible() }
+            polledServers = registration.polledServers
+            let original = await relayServers.adoptOriginalServer()
+            await relayServers.removeForgottenServers()
+            await provideReadOnlyKeysIfPossible(polled: registration.polledServers, original: original)
             lastError = registration.pushReady ? nil : "The push relay isn't set up for this build type yet."
             for activity in PrintsActivity.activities {
                 if let token = activity.pushToken { await register(activity: activity, token: token.hexString) }
@@ -88,19 +99,32 @@ final class PushManager: ObservableObject {
         return await syncWithRelay()
     }
 
-    /// The relay needs a read-only key to check Bambuddy. Setup creates a dedicated
-    /// one; for older installs whose app key is itself read-only, reuse that.
-    private func provideReadOnlyKeyIfPossible() async {
-        guard let server = ServerConfig.serverURL else { return }
-        let farm = FarmStore.shared
-        if farm.authEnabled {
-            guard let key = ServerConfig.apiKey, !farm.permissions.isEmpty,
-                  !farm.permissions.contains("printers:control"), !farm.permissions.contains("queue:create") else { return }
-            try? await RelayClient.shared.setPollCredentials(server: server, apiKey: key)
-        } else {
-            try? await RelayClient.shared.setPollCredentials(server: server, apiKey: RelayClient.noAuth)
+    /// Tells the relay which servers to check, as far as the relay that last answered can be told.
+    var relayServers: RelayServerSync {
+        RelayServerSync(store: .current, relay: RelayClient.shared, polled: polledServers)
+    }
+
+    /// The relay needs a read-only key to check each Bambuddy server. Connecting a server creates a
+    /// dedicated one; for servers the relay doesn't check yet whose app key is itself read-only (older
+    /// installs), or that have login off, hand that over. `polled` is nil from older relays, which only
+    /// say whether they check any server.
+    private func provideReadOnlyKeysIfPossible(polled: [String]?, original: UUID?) async {
+        let store = ServerStore.current
+        if polled == nil, relayPolling { return }
+        // An older relay keeps one server per phone: offer it the selected one, as before.
+        for farm in polled == nil ? [FarmStore.shared] : FarmHub.shared.stores {
+            guard let server = farm.server, !(polled?.contains(server.key) ?? false) else { continue }
+            // The relay already checks the single-server app's server (as "", or under its key once adopted).
+            if polled?.contains("") == true, original == server.id { continue }
+            if farm.authEnabled {
+                guard let key = store.apiKey(for: server.id), !farm.permissions.isEmpty,
+                      !farm.permissions.contains("printers:control"), !farm.permissions.contains("queue:create") else { continue }
+                guard await relayServers.setPollCredentials(for: server, apiKey: key) else { continue }
+            } else {
+                guard await relayServers.setPollCredentials(for: server, apiKey: RelayClient.noAuth) else { continue }
+            }
+            relayPolling = true
         }
-        relayPolling = true
     }
 
     // MARK: Live Activities (one card for all active prints)
@@ -185,10 +209,11 @@ final class PushManager: ObservableObject {
         Task { for activity in PrintsActivity.activities { await activity.update(activity.content) } }
     }
 
-    func syncLiveActivity(_ statuses: [(Printer, PrinterStatus)]) {
+    /// `server` is the printer's server key when more than one server is connected (nil otherwise).
+    func syncLiveActivity(_ statuses: [(printer: Printer, server: String?, status: PrinterStatus)]) {
         guard LiveActivityPrefs.enabled else { return }
-        let snapshots = statuses.map { printer, status in
-            (name: printer.name, status: PrinterStatusSnapshot(
+        let snapshots = statuses.map { printer, server, status in
+            (name: printer.name, server: server, status: PrinterStatusSnapshot(
                 phase: FarmState(status) == .error && status.isPrinting ? "error" : status.phase,
                 progress: Int(status.progress ?? 0),
                 remainingMinutes: status.remainingTime ?? 0,
@@ -262,16 +287,16 @@ final class PushManager: ObservableObject {
     func handle(userInfo: [AnyHashable: Any], action: String) {
         let info = userInfo["bambuddy"] as? [String: Any] ?? [:]
         let makerworld = (info["makerworld_url"] as? String).flatMap(URL.init(string:))
-        let printer = info["printer_name"] as? String
+        let printer = (info["printer_name"] as? String).map { PrinterTarget(name: $0, serverKey: info["server_key"] as? String) }
 
         switch action {
         case Self.uploadMakeAction:
             if let makerworld { UIApplication.shared.open(makerworld) }
         case Self.openPrinterAction:
-            openPrinterName = printer
+            openPrinter = printer
         case UNNotificationDefaultActionIdentifier:
             // Tapping the MakerWorld nudge itself goes straight to the model page.
-            if let makerworld { UIApplication.shared.open(makerworld) } else { openPrinterName = printer }
+            if let makerworld { UIApplication.shared.open(makerworld) } else { openPrinter = printer }
         default:
             break
         }

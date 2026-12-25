@@ -122,6 +122,7 @@ struct LibraryTagsSheet: View {
 
 /// Options for POST /library/files/extract-zip, then the upload. Not available inside external folders.
 struct ZipExtractSheet: View {
+    @Environment(\.api) private var api
     let zipURL: URL
     let folderId: Int?
     let folderName: String
@@ -189,7 +190,7 @@ struct ZipExtractSheet: View {
             let scoped = zipURL.startAccessingSecurityScopedResource()
             defer { if scoped { zipURL.stopAccessingSecurityScopedResource() }; progress = nil }
             do {
-                result = try await APIClient.shared.libExtractZip(
+                result = try await api.libExtractZip(
                     fileURL: zipURL, folderId: folderId, preserveStructure: preserve, createFolderFromZip: wrap, generateThumbnails: thumbnails
                 ) { value in Task { @MainActor in progress = value } }
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
@@ -207,6 +208,7 @@ struct ZipExtractSheet: View {
 /// Pick STL files and copy counts, name the result, and POST /library/files/combine. The new 3MF holds every
 /// object on one plate and can then be sliced like any other 3MF; the STLs are left alone.
 struct CombineSTLSheet: View {
+    @Environment(\.api) private var api
     let tree: [LibFolderNode]
     let folderId: Int?
     var onDone: (LibUploadResult) -> Void
@@ -290,7 +292,7 @@ struct CombineSTLSheet: View {
 
     private func load() async {
         do {
-            let all = try await APIClient.shared.libFiles(folderId: nil, includeRoot: false)
+            let all = try await api.libFiles(folderId: nil, includeRoot: false)
             stls = all.filter { $0.filename.lowercased().hasSuffix(".stl") }.sorted { $0.filename.localizedStandardCompare($1.filename) == .orderedAscending }
             error = nil
         } catch { self.error = FriendlyError.message(error) }
@@ -303,7 +305,7 @@ struct CombineSTLSheet: View {
         Task {
             defer { busy = false }
             do {
-                let result = try await APIClient.shared.libCombine(items: chosen, filename: trimmedName, folderId: destination)
+                let result = try await api.libCombine(items: chosen, filename: trimmedName, folderId: destination)
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 onDone(result)
                 dismiss()
@@ -337,6 +339,7 @@ struct LinkExternalFolderSheet: View {
 }
 
 private struct LinkExternalForm: View {
+    @Environment(\.api) private var api
     let parentId: Int?
     let parentName: String
     let onDone: () -> Void
@@ -388,12 +391,12 @@ private struct LinkExternalForm: View {
         defer { busy = false }
         do {
             let id = try await session.perform {
-                try await APIClient.shared.libLinkExternalFolder(name: name.trimmingCharacters(in: .whitespaces), path: path.trimmingCharacters(in: .whitespaces),
+                try await api.libLinkExternalFolder(name: name.trimmingCharacters(in: .whitespaces), path: path.trimmingCharacters(in: .whitespaces),
                                                                  readonly: readonly, showHidden: showHidden, parentId: parentId, bearer: $0)
             }
             UINotificationFeedbackGenerator().notificationOccurred(.success)
             do {
-                let scan = try await APIClient.shared.libScanFolder(id)
+                let scan = try await api.libScanFolder(id)
                 show("Linked. Found \(scan.added) file\(scan.added == 1 ? "" : "s").", error: false)
             } catch {
                 show("Linked, but the first scan failed: \(FriendlyError.message(error)) Use Rescan folder to try again.", error: true)

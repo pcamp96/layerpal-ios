@@ -5,6 +5,7 @@ import SwiftUI
 /// Variant group of one library file: the job sliced for several printer models. View needs
 /// library:read_*; group, ungroup and reorder need library:update_*; queueing needs queue:create.
 struct VariantSection: View {
+    @Environment(\.api) private var api
     let file: LibFileItem
     let canEdit: Bool
     var onChange: () -> Void = {}
@@ -82,7 +83,7 @@ struct VariantSection: View {
         guard farm.can("library:read_all") || farm.can("library:read_own") else { loaded = true; return }
         if file.variantGroupId != nil || group != nil {
             do {
-                group = try await APIClient.shared.variantGroup(forFile: file.id)
+                group = try await api.variantGroup(forFile: file.id)
                 error = nil
             } catch {
                 self.error = FriendlyError.message(error)
@@ -96,6 +97,7 @@ struct VariantSection: View {
 
 /// Queue one job that any variant can fill: whichever printer frees up first runs the file sliced for it.
 struct VariantQueueSheet: View {
+    @Environment(\.api) private var api
     let group: VariantGroup
     @Environment(\.dismiss) private var dismiss
     @State private var selected: Set<Int>
@@ -153,7 +155,7 @@ struct VariantQueueSheet: View {
             defer { saving = false }
             do {
                 let ids = group.members.map(\.libraryFileId).filter(selected.contains)
-                try await APIClient.shared.queueVariants(fileIds: ids, quantity: quantity)
+                try await api.queueVariants(fileIds: ids, quantity: quantity)
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 done = true
                 error = nil
@@ -169,6 +171,7 @@ struct VariantQueueSheet: View {
 
 /// Pick the other slices of the same job, one per printer model (two files minimum).
 struct VariantCreateSheet: View {
+    @Environment(\.api) private var api
     let file: LibFileItem
     let onCreated: (VariantGroup) -> Void
     @Environment(\.dismiss) private var dismiss
@@ -246,7 +249,7 @@ struct VariantCreateSheet: View {
 
     private func load() async {
         do {
-            let all = try await APIClient.shared.libFiles(folderId: nil, includeRoot: false)
+            let all = try await api.libFiles(folderId: nil, includeRoot: false)
             candidates = all.filter { $0.id != file.id && $0.isSliced && $0.variantGroupId == nil }
                 .sorted { $0.filename.localizedStandardCompare($1.filename) == .orderedAscending }
         } catch {
@@ -265,7 +268,7 @@ struct VariantCreateSheet: View {
             defer { saving = false }
             do {
                 let explicit = models.mapValues { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.value.isEmpty }
-                let group = try await APIClient.shared.createVariantGroup(fileIds: [file.id] + picked, targetModels: explicit,
+                let group = try await api.createVariantGroup(fileIds: [file.id] + picked, targetModels: explicit,
                                                                           name: name.trimmingCharacters(in: .whitespaces))
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 onCreated(group)
@@ -282,6 +285,7 @@ struct VariantCreateSheet: View {
 
 /// Rename, reorder, add, remove or ungroup. `onChange(nil)` means the group no longer exists.
 struct VariantManageSheet: View {
+    @Environment(\.api) private var api
     @State var group: VariantGroup
     let currentFileId: Int
     let onChange: (VariantGroup?) -> Void
@@ -366,7 +370,7 @@ struct VariantManageSheet: View {
         var order = group.members.map(\.libraryFileId)
         order.move(fromOffsets: from, toOffset: to)
         run {
-            group = try await APIClient.shared.updateVariantGroup(group.id, name: nil, memberFileIds: order)
+            group = try await api.updateVariantGroup(group.id, name: nil, memberFileIds: order)
             onChange(group)
         }
     }
@@ -375,18 +379,18 @@ struct VariantManageSheet: View {
         let name = newName.trimmingCharacters(in: .whitespaces)
         guard !name.isEmpty, name != group.name else { return }
         run {
-            group = try await APIClient.shared.updateVariantGroup(group.id, name: name, memberFileIds: nil)
+            group = try await api.updateVariantGroup(group.id, name: name, memberFileIds: nil)
             onChange(group)
         }
     }
 
     private func remove(_ member: VariantMember) {
         run {
-            try await APIClient.shared.removeVariantMember(group.id, fileId: member.libraryFileId)
+            try await api.removeVariantMember(group.id, fileId: member.libraryFileId)
             if group.members.count <= 2 {
                 onChange(nil)
                 dismiss()
-            } else if let refreshed = try await APIClient.shared.variantGroup(forFile: group.members.first { $0.libraryFileId != member.libraryFileId }?.libraryFileId ?? 0) {
+            } else if let refreshed = try await api.variantGroup(forFile: group.members.first { $0.libraryFileId != member.libraryFileId }?.libraryFileId ?? 0) {
                 group = refreshed
                 onChange(refreshed)
             }
@@ -395,7 +399,7 @@ struct VariantManageSheet: View {
 
     private func ungroup() {
         run {
-            try await APIClient.shared.deleteVariantGroup(group.id)
+            try await api.deleteVariantGroup(group.id)
             onChange(nil)
             dismiss()
         }
@@ -404,6 +408,7 @@ struct VariantManageSheet: View {
 
 /// Add one more sliced file to an existing group.
 struct VariantAddSheet: View {
+    @Environment(\.api) private var api
     let group: VariantGroup
     let onAdded: (VariantGroup) -> Void
     @Environment(\.dismiss) private var dismiss
@@ -458,7 +463,7 @@ struct VariantAddSheet: View {
 
     private func load() async {
         do {
-            let all = try await APIClient.shared.libFiles(folderId: nil, includeRoot: false)
+            let all = try await api.libFiles(folderId: nil, includeRoot: false)
             candidates = all.filter { $0.isSliced && $0.variantGroupId == nil }
                 .sorted { $0.filename.localizedStandardCompare($1.filename) == .orderedAscending }
         } catch {
@@ -474,7 +479,7 @@ struct VariantAddSheet: View {
             defer { saving = false }
             do {
                 let explicit = model.trimmingCharacters(in: .whitespaces)
-                let updated = try await APIClient.shared.addVariantMember(group.id, fileId: chosen.id, targetModel: explicit.isEmpty ? nil : explicit)
+                let updated = try await api.addVariantMember(group.id, fileId: chosen.id, targetModel: explicit.isEmpty ? nil : explicit)
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 onAdded(updated)
                 dismiss()

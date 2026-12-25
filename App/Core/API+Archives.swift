@@ -35,9 +35,9 @@ extension APIClient {
     /// carry no user and the media routes reject them while auth is on; this app signs in with an
     /// API key. The route accepts the key header directly, so the file is fetched with it.
     func downloadTimelapse(_ id: Int) async throws -> URL {
-        guard let base = ServerConfig.serverURL else { throw APIError.notConfigured }
+        guard let base = baseURL else { throw APIError.notConfigured }
         var request = URLRequest(url: base.appending(path: "api/v1/archives/\(id)/timelapse"), timeoutInterval: 180)
-        ServerConfig.authorize(&request)
+        authorize(&request)
         let (tmp, response) = try await URLSession.shared.download(for: request)
         let http = response as? HTTPURLResponse
         guard let code = http?.statusCode, (200 ..< 300).contains(code) else {

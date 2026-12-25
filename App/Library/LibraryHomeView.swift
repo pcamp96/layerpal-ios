@@ -61,6 +61,7 @@ struct LibraryHomeView: View {
 
 /// One folder level (or the root when `folderId` is nil): subfolders, files, search, sort, tags, upload.
 struct LibraryFolderView: View {
+    @Environment(\.api) private var api
     let folderId: Int?
     @EnvironmentObject private var farm: FarmStore
     @Environment(\.dismiss) private var dismiss
@@ -249,7 +250,7 @@ struct LibraryFolderView: View {
         }
         .sheet(item: $queuing) { file in
             TargetPicker(title: file.filename, slicedFor: file.slicedForModel, archiveId: nil, libraryFileId: file.id) { request in
-                try await APIClient.shared.addToQueue(QueueCreateBody(archiveId: nil, libraryFileId: file.id, request: request))
+                try await api.addToQueue(QueueCreateBody(archiveId: nil, libraryFileId: file.id, request: request))
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 notice = "Queued \(file.filename)."
             }
@@ -425,12 +426,12 @@ struct LibraryFolderView: View {
 
     private func load() async {
         do {
-            async let t = APIClient.shared.libFolderTree()
+            async let t = api.libFolderTree()
             let tagIds = Array(selectedTags)
-            async let f = APIClient.shared.libFiles(folderId: folderId, includeRoot: true, tagIds: tagIds)
+            async let f = api.libFiles(folderId: folderId, includeRoot: true, tagIds: tagIds)
             tree = try await t
             files = try await f
-            tags = (try? await APIClient.shared.libTags()) ?? tags
+            tags = (try? await api.libTags()) ?? tags
             allFiles = nil
             if searching { await loadAll() }
             error = nil
@@ -442,7 +443,7 @@ struct LibraryFolderView: View {
 
     private func loadAll() async {
         do {
-            allFiles = try await APIClient.shared.libFiles(folderId: nil, includeRoot: false, tagIds: Array(selectedTags))
+            allFiles = try await api.libFiles(folderId: nil, includeRoot: false, tagIds: Array(selectedTags))
         } catch {
             self.error = FriendlyError.message(error)
         }
@@ -468,7 +469,7 @@ struct LibraryFolderView: View {
                 uploadLabel = urls.count > 1 ? "Uploading \(name) (\(done + 1) of \(urls.count))" : "Uploading \(name)"
                 uploadProgress = 0
                 do {
-                    let result = try await APIClient.shared.libUpload(fileURL: url, folderId: folderId) { value in
+                    let result = try await api.libUpload(fileURL: url, folderId: folderId) { value in
                         Task { @MainActor in uploadProgress = value }
                     }
                     done += 1
@@ -493,7 +494,7 @@ struct LibraryFolderView: View {
         guard let folderId else { return }
         Task {
             do {
-                let scan = try await APIClient.shared.libScanFolder(folderId)
+                let scan = try await api.libScanFolder(folderId)
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 notice = "Rescanned: \(scan.added) added, \(scan.removed) removed."
                 await load()
@@ -506,7 +507,7 @@ struct LibraryFolderView: View {
         guard !name.isEmpty else { return }
         Task {
             do {
-                try await APIClient.shared.libCreateFolder(name: name, parentId: folderId)
+                try await api.libCreateFolder(name: name, parentId: folderId)
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
                 await load()
             } catch { self.error = FriendlyError.message(error) }
@@ -519,7 +520,7 @@ struct LibraryFolderView: View {
         guard !name.isEmpty, name != node.name else { return }
         Task {
             do {
-                try await APIClient.shared.libRenameFolder(node.id, name: name)
+                try await api.libRenameFolder(node.id, name: name)
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
                 await load()
             } catch { self.error = FriendlyError.message(error) }
@@ -530,7 +531,7 @@ struct LibraryFolderView: View {
         guard let node else { return }
         Task {
             do {
-                try await APIClient.shared.libDeleteFolder(node.id)
+                try await api.libDeleteFolder(node.id)
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 dismiss()
             } catch { self.error = FriendlyError.message(error) }
@@ -540,7 +541,7 @@ struct LibraryFolderView: View {
     private func delete(_ file: LibFileItem) {
         Task {
             do {
-                let trashed = try await APIClient.shared.libDeleteFile(file.id)
+                let trashed = try await api.libDeleteFile(file.id)
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 notice = trashed ? "Moved \(file.filename) to the trash." : "Deleted \(file.filename)."
                 await load()
@@ -551,10 +552,10 @@ struct LibraryFolderView: View {
     private func performMove(_ target: MoveTarget, to destination: Int?) async throws {
         switch target {
         case let .file(file):
-            let moved = try await APIClient.shared.libMoveFiles([file.id], to: destination)
+            let moved = try await api.libMoveFiles([file.id], to: destination)
             if moved == 0 { throw APIError.http(403, "{\"detail\":\"The server skipped the file. You may only move your own files.\"}") }
         case let .folder(folder):
-            try await APIClient.shared.libMoveFolder(folder.id, to: destination)
+            try await api.libMoveFolder(folder.id, to: destination)
         }
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         await load()

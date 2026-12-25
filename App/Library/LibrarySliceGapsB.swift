@@ -6,6 +6,7 @@ import SwiftUI
 /// GET /slice-jobs/{id}. Needs library:upload. Not offered here (the web dialog has them): per-setting process
 /// overrides and carrying the designer's individual setting tweaks; slicing STEP files is refused by the slicers.
 struct LibrarySliceSheet: View {
+    @Environment(\.api) private var api
     let fileId: Int
     let filename: String
     let isThreeMF: Bool
@@ -188,8 +189,8 @@ struct LibrarySliceSheet: View {
         defer { loading = false }
         plate = isThreeMF && plates.count > 1 ? (initialPlate ?? plates.first?.index) : nil
         do {
-            presets = try await APIClient.shared.slicerPresets()
-            if isThreeMF { slots = (try? await APIClient.shared.libSliceSlots(fileId, plateId: plate)) ?? [] }
+            presets = try await api.slicerPresets()
+            if isThreeMF { slots = (try? await api.libSliceSlots(fileId, plateId: plate)) ?? [] }
             applyDefaults()
             error = nil
         } catch { self.error = FriendlyError.message(error) }
@@ -197,7 +198,7 @@ struct LibrarySliceSheet: View {
 
     private func reloadSlots() async {
         let previous = filamentKeys
-        slots = (try? await APIClient.shared.libSliceSlots(fileId, plateId: plate == 0 ? nil : plate)) ?? slots
+        slots = (try? await api.libSliceSlots(fileId, plateId: plate == 0 ? nil : plate)) ?? slots
         applyDefaults()
         if previous.count == filamentKeys.count { filamentKeys = previous.enumerated().map { $0.element.isEmpty ? filamentKeys[$0.offset] : $0.element } }
     }
@@ -242,7 +243,7 @@ struct LibrarySliceSheet: View {
         error = nil
         phase = .running("Starting")
         do {
-            let job = try await APIClient.shared.libStartSlice(fileId, options: options)
+            let job = try await api.libStartSlice(fileId, options: options)
             UIImpactFeedbackGenerator(style: .light).impactOccurred()
             await poll(job)
         } catch {
@@ -257,7 +258,7 @@ struct LibrarySliceSheet: View {
         let deadline = Date().addingTimeInterval(20 * 60)
         while visible, Date() < deadline {
             do {
-                let state = try await APIClient.shared.sliceJob(job)
+                let state = try await api.sliceJob(job)
                 failures = 0
                 if state.status == "completed" {
                     phase = .finished(summary(state.result))

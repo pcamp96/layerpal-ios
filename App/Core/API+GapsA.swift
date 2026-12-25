@@ -26,7 +26,7 @@ extension APIClient {
     /// slot was configured with, so Bambuddy can notice a later re-configuration from elsewhere.
     func saveSlotPreset(printerId: Int, amsId: Int, trayId: Int, presetId: String, presetName: String,
                         source: String, trayInfoIdx: String?, bearer: String?) async throws {
-        guard let base = ServerConfig.serverURL else { throw APIError.notConfigured }
+        guard let base = baseURL else { throw APIError.notConfigured }
         var items = [("preset_id", presetId), ("preset_name", presetName), ("preset_source", source)]
         if let trayInfoIdx, !trayInfoIdx.isEmpty { items.append(("tray_info_idx", trayInfoIdx)) }
         // URLComponents leaves `+` bare and the server would read it as a space ("PLA+"), so encode by hand.
@@ -38,7 +38,7 @@ extension APIClient {
         guard let url = components?.url else { throw APIError.notConfigured }
         var request = URLRequest(url: url, timeoutInterval: 20)
         request.httpMethod = "PUT"
-        if let bearer { request.setValue("Bearer \(bearer)", forHTTPHeaderField: "Authorization") } else { ServerConfig.authorize(&request) }
+        if let bearer { request.setValue("Bearer \(bearer)", forHTTPHeaderField: "Authorization") } else { authorize(&request) }
         let (data, response) = try await URLSession.shared.data(for: request)
         let code = (response as? HTTPURLResponse)?.statusCode ?? 0
         guard (200 ..< 300).contains(code) else { throw APIError.http(code, String(decoding: data, as: UTF8.self)) }

@@ -5,6 +5,7 @@ import SwiftUI
 /// control this printer (not watch-only / cloud mode); nozzle info and links are read-only and
 /// always available.
 struct AdvancedSection: View {
+    @Environment(\.api) private var api
     let printerId: Int
     let printerName: String
     let model: String?
@@ -49,15 +50,15 @@ struct AdvancedSection: View {
                             Divider()
                         }
                         if let archiveId = status?.currentArchiveId, status?.isPrinting == true,
-                           let url = APIClient.shared.gcodeViewerURL(archiveId: archiveId) {
+                           let url = api.gcodeViewerURL(archiveId: archiveId) {
                             linkRow("Open G-code viewer", "cube.transparent", url)
                             Divider()
                         }
-                        if APIClient.shared.overlayURL(printerId: printerId) != nil {
+                        if api.overlayURL(printerId: printerId) != nil {
                             OverlayLinkRows(printerId: printerId) { web = AdvSafariDestination(url: $0) }
                             Divider()
                         }
-                        if let url = APIClient.shared.webAppURL() {
+                        if let url = api.webAppURL() {
                             linkRow("Open in Bambuddy", "safari", url)
                         }
                     }

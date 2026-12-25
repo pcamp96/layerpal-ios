@@ -10,6 +10,15 @@ struct RelayClient {
         let webhookUrl: String
         let pushReady: Bool
         let polling: Bool?
+        /// Keys of the servers the relay checks for this phone ("" is the single-server app's). Older relays
+        /// don't send it.
+        let polledServers: [String]?
+
+        init(json: Data) throws {
+            let decoder = JSONDecoder()
+            decoder.keyDecodingStrategy = .convertFromSnakeCase
+            self = try decoder.decode(Registration.self, from: json)
+        }
     }
 
     /// Sentinel for Bambuddy servers with login turned off.
@@ -48,9 +57,7 @@ struct RelayClient {
             // Off = relay stops starting and refreshing Lock Screen cards for this phone.
             "live_activities": LiveActivityPrefs.enabled,
         ])
-        let decoder = JSONDecoder()
-        decoder.keyDecodingStrategy = .convertFromSnakeCase
-        let registration = try decoder.decode(Registration.self, from: data)
+        let registration = try Registration(json: data)
         ServerConfig.relayToken = registration.relayToken
         ServerConfig.webhookURL = URL(string: registration.webhookUrl)
         return registration
@@ -62,10 +69,30 @@ struct RelayClient {
         _ = try await post("v1/activity", ["relay_token": relayToken, "push_token": pushToken])
     }
 
-    /// Hands the relay a read-only Bambuddy key so it can keep the Lock Screen card current.
-    func setPollCredentials(server: URL, apiKey: String) async throws {
+    /// Hands the relay a read-only key for one server so it can keep the Lock Screen card current.
+    func setPollCredentials(for profile: ServerProfile, apiKey: String) async throws {
         guard let relayToken = ServerConfig.relayToken else { return }
-        _ = try await post("v1/poll-credentials", ["relay_token": relayToken, "server_url": server.absoluteString, "api_key": apiKey])
+        var body: [String: Any?] = [
+            "relay_token": relayToken, "server_url": profile.url.absoluteString, "api_key": apiKey, "server_key": profile.key,
+        ]
+        // The single-server app's webhook has no server in its URL; its events belong to this server.
+        if ServerStore.current.legacyWebhookServerID == profile.id { body["legacy_hook"] = true }
+        _ = try await post("v1/poll-credentials", body)
+    }
+
+    /// Files what the relay holds for the single-server app (its poll entry, printers and key-less webhook)
+    /// under the server that app's settings became, so its events and card rows carry the server.
+    /// Goes through `RelayServerSync`: an older relay would clear its only entry instead.
+    func adoptOriginalServer(as profile: ServerProfile) async throws {
+        guard let relayToken = ServerConfig.relayToken else { return }
+        _ = try await post("v1/poll-credentials", ["relay_token": relayToken, "server_key": profile.key, "adopt_legacy": true])
+    }
+
+    /// Stops the relay checking a server. Goes through `RelayServerSync`: an older relay would clear its only
+    /// entry, whichever server that is.
+    func removePollCredentials(serverKey: String) async throws {
+        guard let relayToken = ServerConfig.relayToken else { return }
+        _ = try await post("v1/poll-credentials", ["relay_token": relayToken, "server_key": serverKey])
     }
 
     /// Sends a test event through the same path Bambuddy uses.

@@ -6,6 +6,7 @@ import SwiftUI
 /// because Bambu firmware ignores soft endstops for remote G-code. XY and Z are limited to
 /// 200 mm and the extruder to 100 mm per call; we cap steps far below that. Home always runs a full G28.
 struct MotionSheet: View {
+    @Environment(\.api) private var api
     let printerId: Int
     let model: String?
     let printing: Bool
@@ -41,14 +42,14 @@ struct MotionSheet: View {
             Button("OK") { error = nil }
         } message: { Text($0) }
         .confirmationDialog("Home all axes?", isPresented: $confirmHome, titleVisibility: .visible) {
-            Button("Home all axes") { send { try await APIClient.shared.homeAxes(printerId) } }
+            Button("Home all axes") { send { try await api.homeAxes(printerId) } }
         } message: {
             Text("The printer runs its full auto-home: parks the toolhead, homes X and Y, then Z. Make sure nothing is in the way.")
         }
         .confirmationDialog("Move Z by \(Self.format(pendingZ.map(abs) ?? 0)) mm?", isPresented: Binding(
             get: { pendingZ != nil }, set: { if !$0 { pendingZ = nil } }
         ), titleVisibility: .visible) {
-            Button("Move") { if let gap = pendingZ { send { try await APIClient.shared.bedJog(printerId, distance: gap) } } }
+            Button("Move") { if let gap = pendingZ { send { try await api.bedJog(printerId, distance: gap) } } }
         } message: {
             Text("A large Z move can drive the nozzle into the bed. The printer does not stop at its travel limits.")
         }
@@ -165,7 +166,7 @@ struct MotionSheet: View {
     // MARK: Actions
 
     private func xy(_ x: Double, _ y: Double) {
-        send { try await APIClient.shared.xyJog(printerId, x: x, y: y) }
+        send { try await api.xyJog(printerId, x: x, y: y) }
     }
 
     /// The bed-jog endpoint takes a signed nozzle-to-bed gap (positive opens it). On printers whose Z axis
@@ -173,11 +174,11 @@ struct MotionSheet: View {
     private func z(up: Bool) {
         let opensGap = toolheadMoves ? up : !up
         let distance = opensGap ? step : -step
-        if step >= Self.zConfirmStep { pendingZ = distance } else { send { try await APIClient.shared.bedJog(printerId, distance: distance) } }
+        if step >= Self.zConfirmStep { pendingZ = distance } else { send { try await api.bedJog(printerId, distance: distance) } }
     }
 
     private func extrude(_ distance: Double) {
-        send { try await APIClient.shared.extruderJog(printerId, distance: distance) }
+        send { try await api.extruderJog(printerId, distance: distance) }
     }
 
     private func send(_ action: @escaping () async throws -> Void) {

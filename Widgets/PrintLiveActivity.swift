@@ -197,6 +197,9 @@ private struct PrintRow: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(item.printer).font(.footnote.weight(.semibold)).lineLimit(1)
+                if let server = item.serverLabel {
+                    Text(server).font(.caption2).foregroundStyle(.secondary).lineLimit(1).layoutPriority(-1)
+                }
                 if !item.jobName.isEmpty {
                     Text(item.jobName).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                 }
@@ -216,6 +219,9 @@ private struct CompactRow: View {
         HStack(spacing: 6) {
             Circle().fill(Palette.tint(item)).frame(width: 6, height: 6)
             Text(item.printer).font(.caption.weight(.semibold)).lineLimit(1)
+            if let server = item.serverLabel {
+                Text(server).font(.caption2).foregroundStyle(.secondary).lineLimit(1).layoutPriority(-1)
+            }
             Text(item.jobName).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
             Spacer(minLength: 4)
             if item.isActive {

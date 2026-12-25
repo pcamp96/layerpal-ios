@@ -1,19 +1,46 @@
 import SwiftUI
 
-/// iPhone (compact width) More tab. On iPad the same items live in the sidebar.
+/// iPhone (compact width) More tab: the servers first, then every other screen. On iPad the same items
+/// live in the sidebar.
 struct MoreView: View {
     @EnvironmentObject private var farm: FarmStore
+    @EnvironmentObject private var servers: ServerList
     @ObservedObject private var admin = AdminSession.shared
     @ObservedObject private var badges = MoreBadges.shared
+    @State private var path: [MoreRoute] = []
+
+    /// What the More stack can show.
+    enum MoreRoute: Hashable {
+        case item(MoreItem)
+        case server(UUID)
+        case addServer
+
+        /// The switcher bar shows under screens that show the selected server only.
+        var followsSelectedServer: Bool {
+            if case let .item(item) = self { return item.followsSelectedServer }
+            return false
+        }
+    }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             List {
+                Section {
+                    ForEach(servers.servers) { server in
+                        NavigationLink(value: MoreRoute.server(server.id)) { ServerStatusRow(server: server) }
+                    }
+                    .onMove { servers.move(fromOffsets: $0, toOffset: $1) }
+                    NavigationLink(value: MoreRoute.addServer) {
+                        Label("Add a server", systemImage: "plus.circle").foregroundStyle(Color.accentTeal)
+                    }
+                } header: {
+                    ServersHeader()
+                }
                 ForEach(MoreItem.Group.allCases, id: \.self) { group in
                     Section {
                         if group == .admin { AdminSessionRow() }
                         ForEach(MoreItem.visible(in: group, farm: farm, admin: admin)) { item in
-                            NavigationLink { item.destination(farm: farm) } label: { MoreItemLabel(item: item) }
+                            NavigationLink(value: MoreRoute.item(item)) { MoreItemLabel(item: item) }
                         }
                         if group == .app, let url = ServerConfig.serverURL {
                             OpenBambuddyLink(url: url)
@@ -25,11 +52,27 @@ struct MoreView: View {
             }
             .farmBackground()
             .navigationTitle("More")
+            .navigationDestination(for: MoreRoute.self) { route in
+                switch route {
+                case let .item(item): item.destination(farm: farm)
+                case let .server(id): ServerDetailView(serverID: id, onChanged: { FarmHub.shared.reconnectAll() })
+                case .addServer:
+                    ServerConnectScreen(existing: nil) { profile in
+                        // Straight to the new server's page.
+                        path = [.server(profile.id)]
+                        FarmHub.shared.reconnectAll()
+                    }
+                }
+            }
             .task {
                 await admin.refreshStatus()
                 await badges.load()
             }
         }
+        // A server switch rebuilds the stack: the open section stays, screens pushed inside it close, since
+        // they belong to the previous server.
+        .id(servers.activeID)
+        .serverSwitcherBar(path.last?.followsSelectedServer ?? true)
     }
 }
 

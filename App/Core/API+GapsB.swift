@@ -190,10 +190,10 @@ extension APIClient {
 
     /// JSON call with a longer timeout than `request` (30 s).
     private func longJSON(_ path: String, method: String, body: Encodable?, timeout: TimeInterval) async throws -> Data {
-        guard let base = ServerConfig.serverURL else { throw APIError.notConfigured }
+        guard let base = baseURL else { throw APIError.notConfigured }
         var req = URLRequest(url: base.appending(path: "api/v1/" + path), timeoutInterval: timeout)
         req.httpMethod = method
-        ServerConfig.authorize(&req)
+        authorize(&req)
         if let body {
             req.setValue("application/json", forHTTPHeaderField: "Content-Type")
             let encoder = JSONEncoder()
@@ -209,7 +209,7 @@ extension APIClient {
     /// Multipart upload of one file as field `file`, streamed from a temp body so big archives never sit in memory.
     private func uploadMultipart(path: String, query: [URLQueryItem], fileURL: URL,
                                  progress: @escaping @Sendable (Double) -> Void) async throws -> Data {
-        guard let base = ServerConfig.serverURL else { throw APIError.notConfigured }
+        guard let base = baseURL else { throw APIError.notConfigured }
         var url = base.appending(path: "api/v1/" + path)
         if !query.isEmpty { url.append(queryItems: query) }
         let boundary = "LayerPal-\(UUID().uuidString)"
@@ -231,7 +231,7 @@ extension APIClient {
         var request = URLRequest(url: url, timeoutInterval: 900)
         request.httpMethod = "POST"
         request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
-        ServerConfig.authorize(&request)
+        authorize(&request)
         let (data, response) = try await URLSession.shared.upload(for: request, fromFile: bodyURL, delegate: UploadProgressDelegate(progress))
         let code = (response as? HTTPURLResponse)?.statusCode ?? 0
         guard (200 ..< 300).contains(code) else { throw APIError.http(code, String(decoding: data, as: UTF8.self)) }

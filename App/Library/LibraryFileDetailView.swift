@@ -3,6 +3,7 @@ import SwiftUI
 /// One library file: thumbnail, plates, print facts, notes, tags, and the actions
 /// (add to queue, rename, move, delete). Pushed from the folder list.
 struct LibraryFileDetailView: View {
+    @Environment(\.api) private var api
     let file: LibFileItem
     let tree: [LibFolderNode]
     let tags: [LibTag]
@@ -142,14 +143,14 @@ struct LibraryFileDetailView: View {
         .sheet(isPresented: $queuing) {
             TargetPicker(title: name, slicedFor: detail?.slicedForModel ?? file.slicedForModel, archiveId: nil,
                          libraryFileId: file.id, initialPlateId: plate) { request in
-                try await APIClient.shared.addToQueue(QueueCreateBody(archiveId: nil, libraryFileId: file.id, request: request))
+                try await api.addToQueue(QueueCreateBody(archiveId: nil, libraryFileId: file.id, request: request))
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 notice = "Added to the queue."
             }
         }
         .sheet(isPresented: $moving) {
             LibraryFolderPicker(tree: tree, title: "Move \(name)", allowRoot: true) { destination in
-                let moved = try await APIClient.shared.libMoveFiles([file.id], to: destination)
+                let moved = try await api.libMoveFiles([file.id], to: destination)
                 if moved == 0 { throw APIError.http(403, "{\"detail\":\"The server skipped the file. You may only move your own files.\"}") }
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 onChange()
@@ -264,9 +265,9 @@ struct LibraryFileDetailView: View {
 
     private func load() async {
         do {
-            detail = try await APIClient.shared.libFile(file.id)
+            detail = try await api.libFile(file.id)
             if detail?.filename.lowercased().hasSuffix(".3mf") == true {
-                plates = (try? await APIClient.shared.libPlates(file.id)) ?? []
+                plates = (try? await api.libPlates(file.id)) ?? []
             }
             error = nil
         } catch {
@@ -280,7 +281,7 @@ struct LibraryFileDetailView: View {
         run {
             var patch = LibPatch()
             patch["filename"] = .string(text)
-            detail = try await APIClient.shared.libUpdateFile(file.id, patch)
+            detail = try await api.libUpdateFile(file.id, patch)
             onChange()
         }
     }
@@ -290,14 +291,14 @@ struct LibraryFileDetailView: View {
         run {
             var patch = LibPatch()
             patch["notes"] = .string(notesText)
-            detail = try await APIClient.shared.libUpdateFile(file.id, patch)
+            detail = try await api.libUpdateFile(file.id, patch)
             onChange()
         }
     }
 
     private func toggleTag(_ tag: LibTag, on: Bool) {
         run {
-            try await APIClient.shared.libAssignTags(fileIds: [file.id], tagIds: [tag.id], action: on ? "add" : "remove")
+            try await api.libAssignTags(fileIds: [file.id], tagIds: [tag.id], action: on ? "add" : "remove")
             if on { fileTags.append(LibTagRef(id: tag.id, name: tag.name)) } else { fileTags.removeAll { $0.id == tag.id } }
             onChange()
         }
@@ -305,7 +306,7 @@ struct LibraryFileDetailView: View {
 
     private func delete() {
         run {
-            _ = try await APIClient.shared.libDeleteFile(file.id)
+            _ = try await api.libDeleteFile(file.id)
             onChange()
             dismiss()
         }

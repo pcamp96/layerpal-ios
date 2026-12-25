@@ -23,6 +23,8 @@ struct PrintsActivityAttributes: ActivityAttributes {
 
 struct PrintItem: Codable, Hashable, Identifiable {
     var printer: String
+    /// Key of the printer's server when the phone has more than one (absent otherwise, and from older relays).
+    var server: String? = nil
     /// printing | paused | error | finished | failed | stopped
     var phase: String
     var progress: Int
@@ -33,10 +35,20 @@ struct PrintItem: Codable, Hashable, Identifiable {
     var finishAt: Double
     var jobName: String
 
-    var id: String { printer }
+    /// Printer names repeat across servers, so the id includes the server.
+    var id: String { server.map { "\($0):\(printer)" } ?? printer }
 }
 
 extension PrintItem {
+    /// The printer's server name, shown when the phone has more than one server.
+    /// Looked up on the phone, so a rename shows at once.
+    var serverLabel: String? {
+        guard let server else { return nil }
+        let profiles = ServerStore.current.profiles
+        guard profiles.count > 1 else { return nil }
+        return profiles.first { $0.key == server }?.name
+    }
+
     var isActive: Bool { ["preparing", "printing", "paused", "error"].contains(phase) }
 
     var phaseLabel: String {
@@ -84,9 +96,9 @@ extension PrintsActivityAttributes.ContentState {
 
 extension PrintsActivityAttributes.ContentState {
     /// Builds the card from live statuses (used while the app is open).
-    static func from(_ statuses: [(name: String, status: PrinterStatusSnapshot)], now: Date = Date()) -> Self {
+    static func from(_ statuses: [(name: String, server: String?, status: PrinterStatusSnapshot)], now: Date = Date()) -> Self {
         let t = now.timeIntervalSince1970
-        var items: [PrintItem] = statuses.compactMap { name, s in
+        var items: [PrintItem] = statuses.compactMap { name, server, s in
             guard s.isActive else { return nil }
             let finish = s.remainingMinutes > 0 ? t + Double(s.remainingMinutes * 60) : 0
             var start = 0.0
@@ -94,8 +106,8 @@ extension PrintsActivityAttributes.ContentState {
                 let p = Double(s.progress) / 100
                 start = p <= 0 ? t : (p < 0.995 ? finish - (finish - t) / (1 - p) : 0)
             }
-            return PrintItem(printer: name, phase: s.phase, progress: s.progress, layer: s.layer, totalLayers: s.totalLayers,
-                             startAt: start, finishAt: finish, jobName: s.jobName)
+            return PrintItem(printer: name, server: server, phase: s.phase, progress: s.progress, layer: s.layer,
+                             totalLayers: s.totalLayers, startAt: start, finishAt: finish, jobName: s.jobName)
         }
         let rank = ["error": 0, "paused": 1, "printing": 2, "preparing": 2]
         items.sort {

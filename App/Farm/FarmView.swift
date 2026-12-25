@@ -1,8 +1,10 @@
 import SwiftUI
 
 /// Home tab: the whole farm at a glance, built to scale from 3 printers to 80+.
+/// With more than one server, every server's printers show here, each server in its own section.
 struct FarmView: View {
-    @EnvironmentObject private var farm: FarmStore
+    @EnvironmentObject private var hub: FarmHub
+    @EnvironmentObject private var servers: ServerList
     @EnvironmentObject private var push: PushManager
     @Environment(\.horizontalSizeClass) private var sizeClass
     @AppStorage("farm.layout") private var layoutRaw = Layout.auto.rawValue
@@ -21,27 +23,35 @@ struct FarmView: View {
 
     private var layout: Layout { Layout(rawValue: layoutRaw) ?? .auto }
     private var sort: Sort { Sort(rawValue: sortRaw) ?? .status }
-    private var compact: Bool { layout == .compact || (layout == .auto && farm.activePrinters.count > 12) }
+    private var compact: Bool { layout == .compact || (layout == .auto && hub.items.count > 12) }
 
     var body: some View {
         NavigationStack(path: $path) {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 14, pinnedViews: []) {
-                    if ServerConfig.serverURL == nil {
+                    if hub.stores.isEmpty {
                         EmptyStateCard(title: "Connect your Bambuddy",
                                        message: "Add your server in Settings to see your farm.", symbol: "server.rack")
                     } else {
                         FarmSummaryLine()
                         HStack(spacing: 8) {
                             StatusStrip(filter: $filter)
-                            if farm.locations.count > 1 { locationMenu }
+                            if hub.locations.count > 1 { locationMenu }
                         }
-                        ConnectionBanner()
-                        let attention = farm.needsAttention.filter(inSelectedLocation)
+                        if !hub.isMultiServer, let only = hub.stores.first {
+                            ConnectionBanner().printerScope(only)
+                        }
+                        let attention = hub.needsAttention.filter { inSelectedLocation($0.printer) }
                         if filter == nil, search.isEmpty, !attention.isEmpty {
-                            NeedsAttentionSection(printers: attention)
+                            NeedsAttentionSection(items: attention)
                         }
-                        printerSections
+                        if hub.isMultiServer {
+                            ForEach(hub.stores, id: \.serverID) { store in
+                                ServerFarmSection(store: store) { printerSections(for: store) }
+                            }
+                        } else if let only = hub.stores.first {
+                            printerSections(for: only)
+                        }
                     }
                 }
                 .padding(.horizontal)
@@ -49,26 +59,36 @@ struct FarmView: View {
             }
             .background(Color.bgPrimary)
             .navigationTitle("Farm")
-            .navigationDestination(for: Printer.self) { PrinterDetailView(printerId: $0.id) }
+            .navigationDestination(for: ServerPage.self) { page in
+                ServerDetailView(serverID: page.id, onChanged: { hub.reconnectAll() })
+            }
+            .navigationDestination(for: PrinterRef.self) { ref in
+                if let store = hub.store(for: ref) {
+                    PrinterDetailView(printerId: ref.printerID).printerScope(store)
+                } else {
+                    ContentUnavailableView("Printer unavailable", systemImage: "printer",
+                                           description: Text("Its server was removed from LayerPal."))
+                }
+            }
             .searchable(text: $search, prompt: "Printers, jobs, locations")
-            .refreshable { await farm.refresh() }
+            .refreshable { await hub.refresh() }
             .toolbar { toolbar }
             .sheet(isPresented: $showClearPlates) { ClearPlateScanView() }
-            .onChange(of: push.openPrinterName) { _, name in open(name) }
-            .onChange(of: farm.printers) { _, _ in open(push.openPrinterName) }
-            .onAppear { open(push.openPrinterName) }
+            .onChange(of: push.openPrinter) { _, target in open(target) }
+            .onChange(of: hub.items) { _, _ in open(push.openPrinter) }
+            .onAppear { open(push.openPrinter) }
         }
     }
 
     // MARK: Sections
 
-    @ViewBuilder private var printerSections: some View {
-        let shown = filtered
-        if shown.isEmpty, !farm.printers.isEmpty {
+    @ViewBuilder private func printerSections(for store: FarmStore) -> some View {
+        let shown = filtered(store)
+        if shown.isEmpty, !store.printers.isEmpty {
             EmptyStateCard(title: "No printers match", message: filter.map { "Nothing is \($0.label.lowercased()) right now." } ?? "Try a different search.",
                            symbol: "line.3.horizontal.decrease.circle")
         }
-        let groups = grouped(shown)
+        let groups = grouped(shown, in: store)
         ForEach(groups, id: \.0) { location, printers in
             VStack(alignment: .leading, spacing: 8) {
                 if groups.count > 1 {
@@ -78,7 +98,7 @@ struct FarmView: View {
                     // iPad: compact rows flow into columns instead of one long list.
                     LazyVGrid(columns: adaptiveCardColumns(sizeClass, minimum: 300, spacing: 10), spacing: 10) {
                         ForEach(printers) { printer in
-                            NavigationLink(value: printer) { Card(padding: 0) { CompactPrinterRow(printer: printer) } }
+                            NavigationLink(value: ref(printer, store)) { Card(padding: 0) { CompactPrinterRow(printer: printer) } }
                                 .buttonStyle(.plain)
                         }
                     }
@@ -86,7 +106,7 @@ struct FarmView: View {
                     Card(padding: 0) {
                         VStack(spacing: 0) {
                             ForEach(Array(printers.enumerated()), id: \.element.id) { index, printer in
-                                NavigationLink(value: printer) { CompactPrinterRow(printer: printer) }
+                                NavigationLink(value: ref(printer, store)) { CompactPrinterRow(printer: printer) }
                                     .buttonStyle(.plain)
                                 if index < printers.count - 1 { Divider().padding(.leading, 34) }
                             }
@@ -95,22 +115,27 @@ struct FarmView: View {
                 } else {
                     LazyVGrid(columns: adaptiveCardColumns(sizeClass), spacing: 14) {
                         ForEach(printers) { printer in
-                            NavigationLink(value: printer) { PrinterCard(printer: printer) }.buttonStyle(.plain)
+                            NavigationLink(value: ref(printer, store)) { PrinterCard(printer: printer) }.buttonStyle(.plain)
                         }
                     }
                 }
             }
         }
+        .printerScope(store)
     }
 
-    private var filtered: [Printer] {
-        var list = farm.activePrinters
-        if let filter { list = list.filter { farm.state($0.id) == filter } }
+    private func ref(_ printer: Printer, _ store: FarmStore) -> PrinterRef {
+        PrinterRef(serverID: store.serverID ?? UUID(), printerID: printer.id)
+    }
+
+    private func filtered(_ store: FarmStore) -> [Printer] {
+        var list = store.activePrinters
+        if let filter { list = list.filter { store.state($0.id) == filter } }
         list = list.filter(inSelectedLocation)
         let q = search.trimmingCharacters(in: .whitespaces).lowercased()
         if !q.isEmpty {
             list = list.filter { p in
-                [p.name, p.displayModel, p.location ?? "", farm.statuses[p.id]?.jobName ?? ""]
+                [p.name, p.displayModel, p.location ?? "", store.statuses[p.id]?.jobName ?? "", store.server?.name ?? ""]
                     .contains { $0.lowercased().contains(q) }
             }
         }
@@ -118,12 +143,12 @@ struct FarmView: View {
         case .name:
             list.sort { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
         case .finishing:
-            list.sort { (farm.statuses[$0.id]?.isPrinting == true ? farm.statuses[$0.id]?.remainingTime ?? .max : .max)
-                < (farm.statuses[$1.id]?.isPrinting == true ? farm.statuses[$1.id]?.remainingTime ?? .max : .max) }
+            list.sort { (store.statuses[$0.id]?.isPrinting == true ? store.statuses[$0.id]?.remainingTime ?? .max : .max)
+                < (store.statuses[$1.id]?.isPrinting == true ? store.statuses[$1.id]?.remainingTime ?? .max : .max) }
         case .status:
             let order = FarmState.allCases
             list.sort {
-                let a = order.firstIndex(of: farm.state($0.id)) ?? 0, b = order.firstIndex(of: farm.state($1.id)) ?? 0
+                let a = order.firstIndex(of: store.state($0.id)) ?? 0, b = order.firstIndex(of: store.state($1.id)) ?? 0
                 return a == b ? $0.name.localizedStandardCompare($1.name) == .orderedAscending : a < b
             }
         }
@@ -139,7 +164,7 @@ struct FarmView: View {
         Menu {
             Picker("Location", selection: $locationFilter) {
                 Text("All locations").tag(String?.none)
-                ForEach(farm.locations, id: \.self) { Text($0.isEmpty ? "No location" : $0).tag(String?.some($0)) }
+                ForEach(hub.locations, id: \.self) { Text($0.isEmpty ? "No location" : $0).tag(String?.some($0)) }
             }
         } label: {
             HStack(spacing: 4) {
@@ -154,25 +179,26 @@ struct FarmView: View {
         .accessibilityLabel(locationFilter.map { "Location filter, \($0.isEmpty ? "no location" : $0)" } ?? "Filter by location")
     }
 
-    private func grouped(_ list: [Printer]) -> [(String, [Printer])] {
+    private func grouped(_ list: [Printer], in store: FarmStore) -> [(String, [Printer])] {
         let byLocation = Dictionary(grouping: list) { $0.location ?? "" }
-        return farm.locations.compactMap { loc in byLocation[loc].map { (loc, $0) } }
+        return store.locations.compactMap { loc in byLocation[loc].map { (loc, $0) } }
     }
 
-    private func open(_ name: String?) {
-        guard let name, let printer = farm.printers.first(where: { $0.name == name }) else { return }
-        path = NavigationPath([printer])
-        push.openPrinterName = nil
+    /// Opens the printer a notification is about, on the server that sent it.
+    private func open(_ target: PushManager.PrinterTarget?) {
+        guard let target, let item = hub.find(name: target.name, serverKey: target.serverKey) else { return }
+        path = NavigationPath([item.id])
+        push.openPrinter = nil
     }
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
-        if farm.can("camera:view"), ServerConfig.serverURL != nil {
+        if hub.stores.contains(where: { $0.can("camera:view") }) {
             ToolbarItem(placement: .topBarLeading) {
                 NavigationLink { CamWallView() } label: { Image(systemName: "video.fill") }
                     .accessibilityLabel("Camera wall")
             }
         }
-        if farm.can("printers:clear_plate"), ServerConfig.serverURL != nil {
+        if hub.stores.contains(where: { $0.can("printers:clear_plate") }) {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { showClearPlates = true } label: { Image(systemName: "qrcode.viewfinder") }
                     .accessibilityLabel("Clear plates by scanning plate tags")
@@ -195,14 +221,59 @@ struct FarmView: View {
     }
 }
 
+// MARK: - Server sections
+
+/// A server's page, opened from its heading in the farm.
+private struct ServerPage: Hashable {
+    let id: UUID
+}
+
+/// One server's printers in the merged farm, headed by the server's name and how it's doing.
+/// A server that's down, too old or turning the key down says so here; the others carry on.
+/// The heading opens the server's page; long-press it to move the server up or down.
+private struct ServerFarmSection<Content: View>: View {
+    @ObservedObject var store: FarmStore
+    @ViewBuilder var content: Content
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            if let id = store.serverID {
+                NavigationLink(value: ServerPage(id: id)) { heading }
+                    .buttonStyle(.plain)
+                    .contextMenu { ServerMenuItems(serverID: id) }
+            } else {
+                heading
+            }
+            ConnectionBanner().printerScope(store)
+            if !store.connection.isBlocked { content }
+        }
+    }
+
+    private var heading: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "server.rack").font(.subheadline).foregroundStyle(Color.textMuted)
+            Text(store.server?.name ?? "Server").font(.title3.weight(.semibold)).foregroundStyle(.primary)
+            if !store.connection.isBlocked, !store.activePrinters.isEmpty {
+                Text("\(store.activePrinters.count)").font(.subheadline.monospacedDigit()).foregroundStyle(Color.textMuted)
+            }
+            Spacer()
+            Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Color.textMuted)
+        }
+        .contentShape(Rectangle())
+        .padding(.top, 6)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+    }
+}
+
 // MARK: - Summary
 
 /// One compact line: "7 printing · next done in 12m · 3 idle".
 private struct FarmSummaryLine: View {
-    @EnvironmentObject private var farm: FarmStore
+    @EnvironmentObject private var hub: FarmHub
 
     var body: some View {
-        if !farm.activePrinters.isEmpty {
+        if !hub.items.isEmpty {
             Text(text)
                 .font(.footnote.monospacedDigit())
                 .foregroundStyle(Color.textSecondary)
@@ -212,13 +283,11 @@ private struct FarmSummaryLine: View {
     }
 
     private var text: String {
-        var parts = ["\(farm.count(.printing)) printing"]
-        if let soonest = farm.printingSoonestFirst.first, let r = farm.statuses[soonest.id]?.remainingTime, r > 0 {
-            parts.append("next done in \(formatMinutes(r))")
-        }
-        let idle = farm.count(.idle)
+        var parts = ["\(hub.count(.printing)) printing"]
+        if let r = hub.soonestRemaining { parts.append("next done in \(formatMinutes(r))") }
+        let idle = hub.count(.idle)
         if idle > 0 { parts.append("\(idle) idle") }
-        let attention = farm.needsAttention.count
+        let attention = hub.needsAttentionCount
         if attention > 0 { parts.append("\(attention) need you") }
         return parts.joined(separator: " · ")
     }
@@ -227,15 +296,15 @@ private struct FarmSummaryLine: View {
 // MARK: - Status strip
 
 private struct StatusStrip: View {
-    @EnvironmentObject private var farm: FarmStore
+    @EnvironmentObject private var hub: FarmHub
     @Binding var filter: FarmState?
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                chip(label: "All", count: farm.activePrinters.count, color: .textSecondary, selected: filter == nil) { filter = nil }
+                chip(label: "All", count: hub.items.count, color: .textSecondary, selected: filter == nil) { filter = nil }
                 ForEach(FarmState.allCases) { state in
-                    let n = farm.count(state)
+                    let n = hub.count(state)
                     if n > 0 || state == .printing {
                         chip(label: state.label, count: n, color: state.color, selected: filter == state) {
                             filter = filter == state ? nil : state
@@ -265,8 +334,10 @@ private struct StatusStrip: View {
     }
 }
 
+/// How one server's connection is doing (inside its printer scope).
 private struct ConnectionBanner: View {
     @EnvironmentObject private var farm: FarmStore
+    @EnvironmentObject private var servers: ServerList
 
     var body: some View {
         switch farm.connection {
@@ -276,14 +347,37 @@ private struct ConnectionBanner: View {
             Label("Live updates paused, refreshing every 15 seconds", systemImage: "arrow.triangle.2.circlepath")
                 .font(.footnote).foregroundStyle(Color.textMuted)
         case let .offline(message):
-            Card {
+            problem(title: servers.isMultiServer ? "Can't reach \(name)" : "Can't reach Bambuddy", message: message,
+                    symbol: "wifi.exclamationmark", tint: .statusError)
+        case let .needsUpdate(version):
+            problem(title: servers.isMultiServer ? "\(name) needs an update" : "This server needs an update",
+                    message: "It runs Bambuddy \(version). LayerPal needs 1.3.0 or newer. Update the server, then pull to refresh.",
+                    symbol: "arrow.up.circle", tint: .statusWarning)
+        case .rejected:
+            problem(title: servers.isMultiServer ? "Sign in to \(name) again" : "Sign in to Bambuddy again",
+                    message: "The server turned LayerPal's key down. It may have been deleted, or your account changed.",
+                    symbol: "key.slash", tint: .statusWarning, signIn: true)
+        }
+    }
+
+    private var name: String { farm.server?.name ?? "this server" }
+
+    private func problem(title: String, message: String, symbol: String, tint: Color, signIn: Bool = false) -> some View {
+        Card {
+            VStack(alignment: .leading, spacing: 8) {
                 Label {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Can't reach Bambuddy").font(.subheadline.weight(.semibold))
+                        Text(title).font(.subheadline.weight(.semibold))
                         Text(message).font(.caption).foregroundStyle(Color.textMuted)
                     }
                 } icon: {
-                    Image(systemName: "wifi.exclamationmark").foregroundStyle(Color.statusError)
+                    Image(systemName: symbol).foregroundStyle(tint)
+                }
+                if signIn, let server = farm.server {
+                    NavigationLink("Sign in again") {
+                        ServerConnectScreen(existing: server) { _ in FarmHub.shared.reconnectAll() }
+                    }
+                    .font(.subheadline.weight(.medium))
                 }
             }
         }
@@ -293,40 +387,54 @@ private struct ConnectionBanner: View {
 // MARK: - Needs attention
 
 private struct NeedsAttentionSection: View {
-    @EnvironmentObject private var farm: FarmStore
+    @EnvironmentObject private var hub: FarmHub
     @Environment(\.horizontalSizeClass) private var sizeClass
-    let printers: [Printer]
+    let items: [FarmHub.Item]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            SectionHeader(title: "Needs you", trailing: "\(printers.count)")
+            SectionHeader(title: "Needs you", trailing: "\(items.count)")
             LazyVGrid(columns: adaptiveCardColumns(sizeClass, spacing: 8), spacing: 8) {
-                ForEach(printers) { printer in
-                    NavigationLink(value: printer) { row(printer) }.buttonStyle(.plain)
+                ForEach(items) { item in
+                    if let store = hub.store(for: item.id) {
+                        NavigationLink(value: item.id) { NeedsAttentionRow(printer: item.printer) }
+                            .buttonStyle(.plain)
+                            .printerScope(store)
+                    }
                 }
             }
         }
     }
+}
 
-    private func row(_ printer: Printer) -> some View {
+/// One printer that needs a person, inside its printer scope.
+private struct NeedsAttentionRow: View {
+    @EnvironmentObject private var farm: FarmStore
+    @Environment(\.api) private var api
+    let printer: Printer
+
+    var body: some View {
         let status = farm.statuses[printer.id]
         let state = farm.state(printer.id)
-        return Card(padding: 12) {
+        Card(padding: 12) {
             HStack(spacing: 12) {
                 Image(systemName: status?.awaitingPlateClear == true && state != .error ? "tray.and.arrow.up.fill" : state.symbol)
                     .font(.title3)
                     .foregroundStyle(state == .error ? Color.statusError : (state == .paused ? Color.statusWarning : Color.statusFinished))
                     .frame(width: 28)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(printer.name).font(.subheadline.weight(.semibold))
+                    HStack(spacing: 6) {
+                        Text(printer.name).font(.subheadline.weight(.semibold))
+                        ServerTag()
+                    }
                     Text(reason(status, state)).font(.caption).foregroundStyle(Color.textSecondary).lineLimit(2)
                 }
                 Spacer()
                 if status?.awaitingPlateClear == true, farm.can("printers:clear_plate") || farm.canControl {
-                    Button("Cleared") { Task { try? await APIClient.shared.clearPlate(printer.id); await farm.refresh() } }
+                    Button("Cleared") { Task { try? await api.clearPlate(printer.id); await farm.refresh() } }
                         .buttonStyle(.borderedProminent).tint(.accentTeal).controlSize(.small)
                 } else if state == .paused, farm.canControl(printer.id) {
-                    Button("Resume") { Task { try? await APIClient.shared.resume(printer.id) } }
+                    Button("Resume") { Task { try? await api.resume(printer.id) } }
                         .buttonStyle(.borderedProminent).tint(.accentTeal).controlSize(.small)
                 } else {
                     Image(systemName: "chevron.right").font(.caption).foregroundStyle(Color.textMuted)
@@ -347,6 +455,24 @@ private struct NeedsAttentionSection: View {
     }
 }
 
+/// The printer's server name, shown when more than one server is connected.
+struct ServerTag: View {
+    @Environment(\.server) private var server
+    @EnvironmentObject private var servers: ServerList
+
+    var body: some View {
+        if servers.isMultiServer, let server {
+            Text(server.name)
+                .font(.caption2.weight(.medium))
+                .foregroundStyle(Color.textSecondary)
+                .lineLimit(1)
+                .padding(.horizontal, 6).padding(.vertical, 2)
+                .background(Color.bgRaised, in: Capsule())
+                .accessibilityLabel("on \(server.name)")
+        }
+    }
+}
+
 // MARK: - Printer rows
 
 struct PrinterCard: View {
@@ -362,6 +488,7 @@ struct PrinterCard: View {
                     StateDot(state: state)
                     Text(printer.name).font(.headline)
                     Text(printer.displayModel).font(.caption).foregroundStyle(Color.textMuted)
+                    ServerTag()
                     Spacer()
                     Pill(text: status?.stgCurName?.isEmpty == false && state == .printing ? status!.stgCurName! : state.label,
                          tint: state.color)
@@ -422,6 +549,7 @@ struct CompactPrinterRow: View {
                 HStack(spacing: 6) {
                     Text(printer.name).font(.subheadline.weight(.semibold)).lineLimit(1)
                     Text(printer.displayModel).font(.caption2).foregroundStyle(Color.textMuted)
+                    ServerTag()
                 }
                 if let status, status.isPrinting {
                     Text(status.jobName).font(.caption).foregroundStyle(Color.textSecondary).lineLimit(1)

@@ -3,6 +3,7 @@ import SwiftUI
 /// Multi-select list of the current print's objects; skipped objects can't be
 /// un-skipped (the printer has no such command).
 struct SkipObjectsSheet: View {
+    @Environment(\.api) private var api
     let printerId: Int
     let canSkip: Bool
     @Environment(\.dismiss) private var dismiss
@@ -116,7 +117,7 @@ struct SkipObjectsSheet: View {
         loadError = nil
         defer { loading = false }
         do {
-            let fresh = try await APIClient.shared.printableObjects(printerId, reload: reload)
+            let fresh = try await api.printableObjects(printerId, reload: reload)
             result = fresh
             selection = selection.intersection(Set(fresh.objects.filter { !$0.skipped }.map(\.id)))
         } catch {
@@ -128,7 +129,7 @@ struct SkipObjectsSheet: View {
         sending = true
         defer { sending = false }
         do {
-            try await APIClient.shared.skipObjects(printerId, objectIds: selection.sorted())
+            try await api.skipObjects(printerId, objectIds: selection.sorted())
             UINotificationFeedbackGenerator().notificationOccurred(.success)
             selection = []
             await load(reload: false)

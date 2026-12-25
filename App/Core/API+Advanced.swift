@@ -83,7 +83,7 @@ extension APIClient {
 
     /// `{server}/gcode-viewer?archive={id}` (the server's G-code viewer page).
     func gcodeViewerURL(archiveId: Int, plate: Int? = nil) -> URL? {
-        guard let base = ServerConfig.serverURL else { return nil }
+        guard let base = baseURL else { return nil }
         var url = base.appending(path: "gcode-viewer")
         var items = [URLQueryItem(name: "archive", value: String(archiveId))]
         if let plate { items.append(URLQueryItem(name: "plate", value: String(plate))) }
@@ -92,17 +92,17 @@ extension APIClient {
     }
 
     /// `{server}/overlay/{printerId}` (standalone route; its camera may need a camera token if the server demands one).
-    func overlayURL(printerId: Int) -> URL? { ServerConfig.serverURL?.appending(path: "overlay/\(printerId)") }
+    func overlayURL(printerId: Int) -> URL? { baseURL?.appending(path: "overlay/\(printerId)") }
 
     /// The web app's printers page (index route). No per-printer deep link exists in 1.3.0.
-    func webAppURL() -> URL? { ServerConfig.serverURL }
+    func webAppURL() -> URL? { baseURL }
 
     // MARK: Helpers
 
     private func advNumber(_ value: Double) -> String { String(format: "%.2f", value) }
 
     private func advFileURLRequest(_ path: String, method: String, query: [(String, String)], timeout: TimeInterval) throws -> URLRequest {
-        guard let base = ServerConfig.serverURL else { throw APIError.notConfigured }
+        guard let base = baseURL else { throw APIError.notConfigured }
         guard var components = URLComponents(url: base.appending(path: "api/v1/" + path), resolvingAgainstBaseURL: false) else {
             throw APIError.notConfigured
         }
@@ -114,7 +114,7 @@ extension APIClient {
         guard let url = components.url else { throw APIError.notConfigured }
         var request = URLRequest(url: url, timeoutInterval: timeout)
         request.httpMethod = method
-        ServerConfig.authorize(&request)
+        authorize(&request)
         return request
     }
 

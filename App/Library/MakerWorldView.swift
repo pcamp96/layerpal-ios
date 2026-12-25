@@ -3,6 +3,7 @@ import UIKit
 
 /// Loads a MakerWorld CDN image through Bambuddy's proxy (GET /makerworld/thumbnail, no auth needed).
 private struct MWImage: View {
+    @Environment(\.api) private var api
     let cdnURL: String?
     @State private var image: UIImage?
 
@@ -18,7 +19,7 @@ private struct MWImage: View {
         .clipped()
         .task(id: cdnURL) {
             image = nil
-            guard let cdnURL, let url = APIClient.shared.makerWorldImageURL(cdnURL),
+            guard let cdnURL, let url = api.makerWorldImageURL(cdnURL),
                   let (data, response) = try? await URLSession.shared.data(from: url),
                   (response as? HTTPURLResponse)?.statusCode == 200 else { return }
             image = UIImage(data: data)
@@ -30,6 +31,7 @@ private struct MWImage: View {
 /// Paste a MakerWorld link, look up the model and its plates, import one into the library.
 /// Resolve needs makerworld:view; import needs makerworld:import and a Bambu Cloud sign-in on the server.
 struct MakerWorldView: View {
+    @Environment(\.api) private var api
     let tree: [LibFolderNode]
     var canImport = true
 
@@ -37,6 +39,9 @@ struct MakerWorldView: View {
     @State private var urlText = ""
     @State private var resolved: MWResolved?
     @State private var status: MWStatus?
+    /// The server said "no token" because this app's key lacks cloud access, not for want of a sign-in.
+    @State private var keyNeedsCloud = false
+    @StateObject private var cloudRunner = AdminActionRunner()
     @State private var recent: [MWRecentImport] = []
     @State private var folderId: Int?
     @State private var pickingFolder = false
@@ -71,7 +76,9 @@ struct MakerWorldView: View {
                 .buttonStyle(.borderless)
             } footer: { Text("Paste any MakerWorld model link. The Bambuddy server downloads the file, not this phone.") }
 
-            if let status, importable, !status.canDownload {
+            if importable, keyNeedsCloud {
+                CloudKeyAccessSection(runner: cloudRunner) { await loadAux() }
+            } else if let status, importable, !status.canDownload {
                 Section {
                     Label(status.signInExpired == true
                           ? "Bambuddy's Bambu Cloud sign-in expired. Sign in again in Bambuddy's settings before importing."
@@ -90,6 +97,7 @@ struct MakerWorldView: View {
         .navigationTitle("MakerWorld")
         .navigationBarTitleDisplayMode(.inline)
         .task { await loadAux() }
+        .adminActions(cloudRunner)
         .sheet(isPresented: $pickingFolder) {
             LibraryFolderPicker(tree: tree, title: "Import into", allowRoot: true, rootLabel: "MakerWorld (default folder)") { id in
                 folderId = id
@@ -189,8 +197,15 @@ struct MakerWorldView: View {
     // MARK: Actions
 
     private func loadAux() async {
-        status = try? await APIClient.shared.makerWorldStatus()
-        recent = (try? await APIClient.shared.makerWorldRecent()) ?? []
+        status = try? await api.makerWorldStatus()
+        // Only worth asking when the server reports no usable sign-in. A key with cloud access gets the real
+        // answer (none, or expired), shown below as before.
+        if let status, !status.hasCloudToken {
+            keyNeedsCloud = await api.appKeyCanUseCloud() == false
+        } else {
+            keyNeedsCloud = false
+        }
+        recent = (try? await api.makerWorldRecent()) ?? []
     }
 
     private func resolve() {
@@ -202,7 +217,7 @@ struct MakerWorldView: View {
         Task {
             defer { resolving = false }
             do {
-                resolved = try await APIClient.shared.makerWorldResolve(url: text)
+                resolved = try await api.makerWorldResolve(url: text)
                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
             } catch {
                 resolved = nil
@@ -219,12 +234,12 @@ struct MakerWorldView: View {
         Task {
             defer { importingId = nil }
             do {
-                let result = try await APIClient.shared.makerWorldImport(modelId: modelId, instanceId: plate.instanceId,
+                let result = try await api.makerWorldImport(modelId: modelId, instanceId: plate.instanceId,
                                                                          profileId: plate.profileId, folderId: folderId)
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 notice = result.wasExisting ? "\(result.filename) was already in your library." : "Imported \(result.filename)."
-                recent = (try? await APIClient.shared.makerWorldRecent()) ?? recent
-                if let again = try? await APIClient.shared.makerWorldResolve(url: urlText.trimmingCharacters(in: .whitespacesAndNewlines)) {
+                recent = (try? await api.makerWorldRecent()) ?? recent
+                if let again = try? await api.makerWorldResolve(url: urlText.trimmingCharacters(in: .whitespacesAndNewlines)) {
                     resolved = again
                 }
             } catch {

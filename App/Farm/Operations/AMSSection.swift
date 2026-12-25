@@ -20,6 +20,7 @@ extension AMSUnit {
 /// AMS and external-spool cards. Tap a tray for load / unload / RFID re-read;
 /// drying controls sit in each unit's header.
 struct AMSSection: View {
+    @Environment(\.api) private var api
     let printerId: Int
     let status: PrinterStatus
     let controllable: Bool
@@ -103,13 +104,13 @@ struct AMSSection: View {
                     if canTapTrays {
                         if choice.canLoad { Button("Load filament") { startLoad(choice) } }
                         if choice.canUnload {
-                            Button("Unload filament") { run { try await APIClient.shared.amsUnload(printerId, trayId: choice.trayId) } }
+                            Button("Unload filament") { run { try await api.amsUnload(printerId, trayId: choice.trayId) } }
                         }
                         Button("Configure slot…") { configureTarget = choice }
                         Button("Reset slot", role: .destructive) { resetTarget = choice }
                         if canRFID, !choice.isExternal, !choice.isRack {
                             Button("Re-read RFID tag") {
-                                run { try await APIClient.shared.refreshAmsSlot(printerId, amsId: choice.amsId, slotId: choice.slotId) }
+                                run { try await api.refreshAmsSlot(printerId, amsId: choice.amsId, slotId: choice.slotId) }
                             }
                         }
                     }
@@ -121,8 +122,8 @@ struct AMSSection: View {
                         }
                     }
                 case let .feed(choice):
-                    Button("Right nozzle") { run { try await APIClient.shared.amsLoad(printerId, trayId: choice.trayId, extruderId: 0) } }
-                    Button("Left nozzle") { run { try await APIClient.shared.amsLoad(printerId, trayId: choice.trayId, extruderId: 1) } }
+                    Button("Right nozzle") { run { try await api.amsLoad(printerId, trayId: choice.trayId, extruderId: 0) } }
+                    Button("Left nozzle") { run { try await api.amsLoad(printerId, trayId: choice.trayId, extruderId: 1) } }
                 }
             } message: { item in
                 switch item {
@@ -139,6 +140,7 @@ struct AMSSection: View {
                 Button("OK") { notice = nil }
             } message: { Text($0) }
             .task(id: farm.permissions) {
+                inventory.scope(to: farm)
                 if farm.can("inventory:view_assignments") { await inventory.loadAssignments() }
             }
             .sheet(item: $assignTarget) { choice in
@@ -170,7 +172,7 @@ struct AMSSection: View {
             .confirmationDialog("Reset \(resetTarget?.title ?? "slot")?", isPresented: Binding(get: { resetTarget != nil }, set: { if !$0 { resetTarget = nil } }),
                                 titleVisibility: .visible, presenting: resetTarget) { target in
                 Button("Reset slot", role: .destructive) {
-                    run { try await APIClient.shared.resetSlot(printerId: printerId, amsId: target.amsId, trayId: target.assignTray) }
+                    run { try await api.resetSlot(printerId: printerId, amsId: target.amsId, trayId: target.assignTray) }
                 }
             } message: { _ in
                 Text("The printer forgets this slot's filament type, colour and K-profile. The spool itself stays where it is.")
@@ -304,7 +306,7 @@ struct AMSSection: View {
             }
             dialog = .feed(choice)
         } else {
-            run { try await APIClient.shared.amsLoad(printerId, trayId: choice.trayId) }
+            run { try await api.amsLoad(printerId, trayId: choice.trayId) }
         }
     }
 
@@ -319,7 +321,7 @@ struct AMSSection: View {
             if status.dryingScreenOnly == true {
                 Label("Dry on printer", systemImage: "flame").font(.caption).foregroundStyle(Color.textMuted)
             } else if unit.isDrying {
-                Button { run { try await APIClient.shared.stopDrying(printerId, amsId: unit.id) } } label: {
+                Button { run { try await api.stopDrying(printerId, amsId: unit.id) } } label: {
                     Label("Stop drying", systemImage: "stop.circle").font(.caption.weight(.medium))
                 }
                 .buttonStyle(.bordered).tint(.statusWarning).controlSize(.small)
@@ -379,6 +381,7 @@ struct AMSSection: View {
 
 /// Start-drying sheet with per-material drying presets.
 struct DryingSheet: View {
+    @Environment(\.api) private var api
     let unit: AMSUnit
     let printerId: Int
     let anyLoaded: Bool
@@ -444,7 +447,7 @@ struct DryingSheet: View {
                     .confirmationDialog("Start drying \(filament)?", isPresented: $confirm, titleVisibility: .visible) {
                         Button("Start at \(temp)°C for \(hours) h") {
                             let ams = unit.id, t = temp, h = hours, f = filament, r = rotate && !anyLoaded
-                            run { try await APIClient.shared.startDrying(printerId, amsId: ams, temp: t, hours: h, filament: f, rotateTray: r) }
+                            run { try await api.startDrying(printerId, amsId: ams, temp: t, hours: h, filament: f, rotateTray: r) }
                             dismiss()
                         }
                     } message: {

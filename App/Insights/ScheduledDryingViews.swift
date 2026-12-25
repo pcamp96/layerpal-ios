@@ -7,6 +7,7 @@ struct ScheduledDryingsSection: View {
     let canCancel: Bool
     /// Bump to reload straight away (after scheduling a new run).
     let refresh: Int
+    @Environment(\.api) private var api
     @StateObject private var store = ScheduledDryingStore()
     @State private var target: InsScheduledDrying?
 
@@ -26,7 +27,7 @@ struct ScheduledDryingsSection: View {
         // Reload now when `refresh` changes, then every 30 s while the printer screen is open.
         .task(id: refresh) {
             while !Task.isCancelled {
-                await store.load(printerId: printerId)
+                await store.load(printerId: printerId, api: api)
                 try? await Task.sleep(nanoseconds: 30_000_000_000)
             }
         }
@@ -34,7 +35,7 @@ struct ScheduledDryingsSection: View {
                             titleVisibility: .visible, presenting: target) { item in
             Button(item.status == "failed" ? "Dismiss" : (item.status == "running" ? "Stop drying and cancel" : "Cancel schedule"),
                    role: item.status == "failed" ? nil : .destructive) {
-                Task { await store.cancel(item, printerId: printerId) }
+                Task { await store.cancel(item, printerId: printerId, api: api) }
             }
         } message: { item in
             if item.status == "running" { Text("The AMS stops heating its spools.") }
@@ -97,9 +98,9 @@ final class ScheduledDryingStore: ObservableObject {
     @Published private(set) var items: [InsScheduledDrying] = []
     @Published var error: String?
 
-    func load(printerId: Int) async {
+    func load(printerId: Int, api: APIClient) async {
         do {
-            items = try await APIClient.shared.insScheduledDryings(printerId: printerId)
+            items = try await api.insScheduledDryings(printerId: printerId)
             error = nil
         } catch is CancellationError {
         } catch let e as URLError where e.code == .cancelled {
@@ -109,9 +110,9 @@ final class ScheduledDryingStore: ObservableObject {
         }
     }
 
-    func cancel(_ item: InsScheduledDrying, printerId: Int) async {
+    func cancel(_ item: InsScheduledDrying, printerId: Int, api: APIClient) async {
         do {
-            try await APIClient.shared.insCancelScheduledDrying(item.id)
+            try await api.insCancelScheduledDrying(item.id)
             UINotificationFeedbackGenerator().notificationOccurred(.success)
             items.removeAll { $0.id == item.id }
             error = nil
@@ -119,13 +120,14 @@ final class ScheduledDryingStore: ObservableObject {
             UINotificationFeedbackGenerator().notificationOccurred(.error)
             self.error = insMessage(error)
         }
-        await load(printerId: printerId)
+        await load(printerId: printerId, api: api)
     }
 }
 
 /// "Schedule drying": same material presets as the Dry sheet, plus when to start
 /// (after a delay, or at a set time; the server takes either as `start_after`).
 struct ScheduleDryingSheet: View {
+    @Environment(\.api) private var api
     let unit: AMSUnit
     let printerId: Int
     let anyLoaded: Bool
@@ -223,7 +225,7 @@ struct ScheduleDryingSheet: View {
         working = true
         defer { working = false }
         do {
-            try await APIClient.shared.insScheduleDrying(printerId: printerId, amsId: unit.id, temp: temp, hours: hours, filament: filament,
+            try await api.insScheduleDrying(printerId: printerId, amsId: unit.id, temp: temp, hours: hours, filament: filament,
                                                          rotateTray: rotate && !anyLoaded, startAfter: start)
             UINotificationFeedbackGenerator().notificationOccurred(.success)
             onScheduled()

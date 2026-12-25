@@ -5,6 +5,7 @@ import SwiftUI
 /// (printers:control; an API key may use it). Presets come from Bambuddy's built-in filament table and
 /// its local presets, plus the signed-in user's Bambu Cloud and Orca Cloud presets (admin session + a linked account).
 struct ConfigureSlotSheet: View {
+    @Environment(\.api) private var api
     let printerId: Int
     /// 0-3 for a classic AMS, 128-135 for AMS-HT, 255 for the external spool.
     let amsId: Int
@@ -181,7 +182,7 @@ struct ConfigureSlotSheet: View {
     /// (the saved filament id no longer matches what the printer reports), as Bambuddy's own slot card does.
     private func recallPreset() async {
         guard choice == nil,
-              let saved = try? await APIClient.shared.savedSlotPreset(printerId: printerId, amsId: amsId, trayId: trayId) else { return }
+              let saved = try? await api.savedSlotPreset(printerId: printerId, amsId: amsId, trayId: trayId) else { return }
         if let now = slotInfoIdx, !now.isEmpty, let then = saved.trayInfoIdx, !then.isEmpty, now != then { return }
         let id = saved.presetId
         var resolved: Choice?
@@ -189,7 +190,7 @@ struct ConfigureSlotSheet: View {
             resolved = Choice(source: .builtin, name: saved.presetName, builtinId: String(id.dropFirst("builtin_".count)), local: nil)
         } else if id.hasPrefix("local_") {
             guard farm.can("settings:read"), let number = Int(id.dropFirst("local_".count)),
-                  let preset = try? await APIClient.shared.localPresets().filament.first(where: { $0.id == number }) else { return }
+                  let preset = try? await api.localPresets().filament.first(where: { $0.id == number }) else { return }
             resolved = Choice(source: .local, name: preset.name, builtinId: nil, local: preset)
         } else if id.hasPrefix("orca_") {
             resolved = Choice(source: .orca, name: saved.presetName, builtinId: nil, local: nil, remoteId: String(id.dropFirst("orca_".count)))
@@ -204,7 +205,7 @@ struct ConfigureSlotSheet: View {
     // MARK: Loading
 
     private func loadStatus() async {
-        guard let status = try? await APIClient.shared.mappingStatus(printerId: printerId) else { return }
+        guard let status = try? await api.mappingStatus(printerId: printerId) else { return }
         let tray = amsId == 255 ? status.vtTray?.first { $0.id == 254 + trayId } : status.ams?.first { $0.id == amsId }?.tray?.first { $0.id == trayId }
         slotInfoIdx = tray?.trayInfoIdx
         if let diameter = status.nozzles?.first?.nozzleDiameter, KProfilesView.nozzles.contains(diameter) { nozzle = diameter }
@@ -218,7 +219,7 @@ struct ConfigureSlotSheet: View {
         defer { kLoading = false }
         selectedK = nil
         do {
-            kProfiles = try await APIClient.shared.kProfiles(printerId: printerId, nozzleDiameter: nozzle)
+            kProfiles = try await api.kProfiles(printerId: printerId, nozzleDiameter: nozzle)
             kProblem = kProfiles.isEmpty ? "No K-profiles are stored for a \(nozzle) mm nozzle." : nil
         } catch {
             kProfiles = []
@@ -275,7 +276,7 @@ struct ConfigureSlotSheet: View {
                     config.kprofileSettingId = k.settingId ?? ""
                     config.kValue = k.kNumber ?? 0
                 }
-                let result = try await APIClient.shared.configureSlot(printerId: printerId, amsId: amsId, trayId: trayId, config)
+                let result = try await api.configureSlot(printerId: printerId, amsId: amsId, trayId: trayId, config)
                 var message = "\(title) is set to \(config.traySubBrands)."
                 var warn = result.kValueUnsent == true
                 if result.kValueUnsent == true { message += " The printer didn't accept the K value, so it kept its own." }
@@ -302,7 +303,7 @@ struct ConfigureSlotSheet: View {
     private func cloudFilamentId(for choice: Choice) async -> String {
         let settingId = choice.remoteId ?? ""
         return await CloudPresetIds.filamentId(listId: choice.remoteFilamentId, settingId: settingId, sessionReady: session.isReady) {
-            let answer = try? await session.perform { await APIClient.shared.cloudPresetFilamentId(settingId, bearer: $0) }
+            let answer = try? await session.perform { await api.cloudPresetFilamentId(settingId, bearer: $0) }
             return answer ?? nil
         }
     }
@@ -320,7 +321,7 @@ struct ConfigureSlotSheet: View {
         guard !presetId.isEmpty else { return false }
         do {
             try await session.perform {
-                try await APIClient.shared.saveSlotPreset(printerId: printerId, amsId: amsId, trayId: trayId, presetId: presetId,
+                try await api.saveSlotPreset(printerId: printerId, amsId: amsId, trayId: trayId, presetId: presetId,
                                                           presetName: name, source: source, trayInfoIdx: trayInfoIdx, bearer: $0)
             }
             return true
@@ -366,6 +367,7 @@ private struct SlotPresetPicker: View {
     @Binding var selection: ConfigureSlotSheet.Choice?
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject private var farm: FarmStore
+    @Environment(\.api) private var api
     @ObservedObject private var session = AdminSession.shared
     @State private var source = ConfigureSlotSheet.Choice.Source.builtin
     @State private var builtin: [BuiltinFilament] = []
@@ -507,9 +509,9 @@ private struct SlotPresetPicker: View {
     // MARK: Loading
 
     private func load() async {
-        do { builtin = try await APIClient.shared.builtinFilaments() } catch { notes.append("Built-in list unavailable: \(FriendlyError.message(error))") }
+        do { builtin = try await api.builtinFilaments() } catch { notes.append("Built-in list unavailable: \(FriendlyError.message(error))") }
         if canLocal {
-            do { local = try await APIClient.shared.localPresets().filament } catch { notes.append("Local presets unavailable: \(FriendlyError.message(error))") }
+            do { local = try await api.localPresets().filament } catch { notes.append("Local presets unavailable: \(FriendlyError.message(error))") }
         }
         loading = false
     }
@@ -523,7 +525,7 @@ private struct SlotPresetPicker: View {
         if tier == .cloud ? bambuLoaded : orcaLoaded { return }
         cloudLoading = true
         defer { cloudLoading = false }
-        let api = APIClient.shared
+        let api = self.api
         do {
             if tier == .cloud {
                 let status = try await session.perform { try await api.cloudStatus(bearer: $0) }

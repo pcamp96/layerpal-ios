@@ -41,12 +41,12 @@ extension APIClient {
 
     private func opsURLRequest(_ path: String, method: String, query: [URLQueryItem], bearer: String?,
                                timeout: TimeInterval) throws -> URLRequest {
-        guard let base = ServerConfig.serverURL else { throw APIError.notConfigured }
+        guard let base = baseURL else { throw APIError.notConfigured }
         var url = base.appending(path: "api/v1/" + path)
         if !query.isEmpty { url.append(queryItems: query) }
         var request = URLRequest(url: url, timeoutInterval: timeout)
         request.httpMethod = method
-        if let bearer { request.setValue("Bearer \(bearer)", forHTTPHeaderField: "Authorization") } else { ServerConfig.authorize(&request) }
+        if let bearer { request.setValue("Bearer \(bearer)", forHTTPHeaderField: "Authorization") } else { authorize(&request) }
         return request
     }
 

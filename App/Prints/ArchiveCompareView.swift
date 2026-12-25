@@ -3,6 +3,7 @@ import SwiftUI
 /// Two to five archives side by side: settings, filament, time and outcome, with the
 /// differences marked, plus what separated the good prints from the failed ones.
 struct ArchiveCompareView: View {
+    @Environment(\.api) private var api
     let ids: [Int]
     @Environment(\.dismiss) private var dismiss
     @State private var result: ArchiveComparison?
@@ -116,7 +117,7 @@ struct ArchiveCompareView: View {
 
     private func load() async {
         do {
-            result = try await APIClient.shared.compareArchives(ids)
+            result = try await api.compareArchives(ids)
             error = nil
         } catch {
             self.error = FriendlyError.message(error)

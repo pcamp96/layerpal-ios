@@ -3,6 +3,7 @@ import SwiftUI
 /// The library trash: restore, delete forever, empty. Needs library:delete_own or delete_all
 /// ("own" sees only the user's files). Pushed or presented inside a NavigationStack by the caller.
 struct LibraryTrashView: View {
+    @Environment(\.api) private var api
     @State private var page: LibTrashPage?
     @State private var error: String?
     @State private var notice: String?
@@ -75,7 +76,7 @@ struct LibraryTrashView: View {
 
     private func load() async {
         do {
-            page = try await APIClient.shared.libTrash()
+            page = try await api.libTrash()
             error = nil
         } catch {
             self.error = FriendlyError.message(error)
@@ -85,7 +86,7 @@ struct LibraryTrashView: View {
     private func restore(_ file: LibTrashFile) {
         Task {
             do {
-                try await APIClient.shared.libRestore(file.id)
+                try await api.libRestore(file.id)
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
                 notice = "Restored \(file.filename)."
                 await load()
@@ -96,7 +97,7 @@ struct LibraryTrashView: View {
     private func purge(_ file: LibTrashFile) {
         Task {
             do {
-                try await APIClient.shared.libPurge(file.id)
+                try await api.libPurge(file.id)
                 UINotificationFeedbackGenerator().notificationOccurred(.warning)
                 notice = nil
                 await load()
@@ -107,7 +108,7 @@ struct LibraryTrashView: View {
     private func emptyTrash() {
         Task {
             do {
-                let n = try await APIClient.shared.libEmptyTrash()
+                let n = try await api.libEmptyTrash()
                 UINotificationFeedbackGenerator().notificationOccurred(.warning)
                 notice = "Deleted \(n) file\(n == 1 ? "" : "s") for good."
                 await load()

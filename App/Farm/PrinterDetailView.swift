@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct PrinterDetailView: View {
+    @Environment(\.api) private var api
     let printerId: Int
     @EnvironmentObject private var farm: FarmStore
     @Environment(\.horizontalSizeClass) private var sizeClass
@@ -72,7 +73,7 @@ struct PrinterDetailView: View {
             Button("OK") { actionError = nil }
         } message: { Text($0) }
         .confirmationDialog("Stop this print?", isPresented: $confirmStop, titleVisibility: .visible) {
-            Button("Stop print", role: .destructive) { run { try await APIClient.shared.stop(printerId) } }
+            Button("Stop print", role: .destructive) { run { try await api.stop(printerId) } }
         } message: {
             Text("\(status?.jobName ?? "The current print") will be cancelled. This can't be undone.")
         }
@@ -81,7 +82,7 @@ struct PrinterDetailView: View {
         }
         .sheet(item: $editingTemp) { target in
             TemperatureSheet(target: target) { value in
-                run { try await APIClient.shared.setTemperature(printerId, kind: target.kind, target: value, nozzle: target.nozzle) }
+                run { try await api.setTemperature(printerId, kind: target.kind, target: value, nozzle: target.nozzle) }
             }
             .presentationDetents([.height(260)])
         }
@@ -197,7 +198,7 @@ struct PrinterDetailView: View {
                     }
                     Spacer()
                     if status?.awaitingPlateClear == true, farm.can("printers:clear_plate") {
-                        Button("Plate cleared") { run { try await APIClient.shared.clearPlate(printerId) } }
+                        Button("Plate cleared") { run { try await api.clearPlate(printerId) } }
                             .buttonStyle(.borderedProminent).tint(.accentTeal)
                     }
                 }
@@ -224,9 +225,9 @@ struct PrinterDetailView: View {
                 VStack(spacing: 12) {
                     HStack(spacing: 10) {
                         if status.phase == "paused" {
-                            controlButton("Resume", "play.fill", .accentTeal) { try await APIClient.shared.resume(printerId) }
+                            controlButton("Resume", "play.fill", .accentTeal) { try await api.resume(printerId) }
                         } else if status.isPrinting {
-                            controlButton("Pause", "pause.fill", .statusWarning) { try await APIClient.shared.pause(printerId) }
+                            controlButton("Pause", "pause.fill", .statusWarning) { try await api.pause(printerId) }
                         }
                         if status.isPrinting {
                             Button { confirmStop = true } label: { tileLabel("Stop", "stop.fill", .statusError) }
@@ -234,12 +235,12 @@ struct PrinterDetailView: View {
                         }
                         controlButton(status.chamberLight == true ? "Light on" : "Light off",
                                       status.chamberLight == true ? "lightbulb.fill" : "lightbulb", .statusFinished) {
-                            try await APIClient.shared.setLight(printerId, on: !(status.chamberLight ?? false))
+                            try await api.setLight(printerId, on: !(status.chamberLight ?? false))
                         }
                         if status.isPrinting {
                             Menu {
                                 ForEach([(1, "Silent"), (2, "Standard"), (3, "Sport"), (4, "Ludicrous")], id: \.0) { level, name in
-                                    Button { run { try await APIClient.shared.setSpeed(printerId, level: level) } } label: {
+                                    Button { run { try await api.setSpeed(printerId, level: level) } } label: {
                                         if status.speedLevel == level { Label(name, systemImage: "checkmark") } else { Text(name) }
                                     }
                                 }
@@ -358,7 +359,7 @@ struct PrinterDetailView: View {
     }
 
     private func loadQueue() async {
-        upNext = ((try? await APIClient.shared.queue(status: "pending")) ?? []).filter { $0.printerId == printerId }
+        upNext = ((try? await api.queue(status: "pending")) ?? []).filter { $0.printerId == printerId }
     }
 
     private func run(_ action: @escaping () async throws -> Void) {

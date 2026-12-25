@@ -7,6 +7,7 @@ import SwiftUI
 /// Bambuddy 1.3.0 has no rack command at all, and the H3C 9-nozzle layout is unverified on
 /// hardware, so nothing here ever sends anything to a rack or to an H3C.
 struct NozzlesSheet: View {
+    @Environment(\.api) private var api
     let printerId: Int
     let model: String?
     let canSelect: Bool
@@ -196,7 +197,7 @@ struct NozzlesSheet: View {
         Task {
             defer { busy = false }
             do {
-                try await APIClient.shared.selectExtruder(printerId, extruder: extruder)
+                try await api.selectExtruder(printerId, extruder: extruder)
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
             } catch {
                 self.error = error.localizedDescription

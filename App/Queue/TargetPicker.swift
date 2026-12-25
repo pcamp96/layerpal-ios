@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Plate choice for a multi-plate archive or library file, with each plate's thumbnail.
 struct PlatePickerSection: View {
+    @Environment(\.api) private var api
     var archiveId: Int?
     var libraryFileId: Int?
     /// Preselected plate (a reprint of one plate, or the plate chosen on the file's page).
@@ -58,12 +59,12 @@ struct PlatePickerSection: View {
 
     private func load() async {
         if let archiveId {
-            let list = (try? await APIClient.shared.archivePlates(archiveId)) ?? []
+            let list = (try? await api.archivePlates(archiveId)) ?? []
             plates = list.map {
                 Row(index: $0.index, title: $0.title, seconds: $0.printTimeSeconds, grams: $0.filamentUsedGrams, thumbnailPath: $0.thumbnailPath)
             }
         } else if let libraryFileId {
-            let list = (try? await APIClient.shared.libPlates(libraryFileId)) ?? []
+            let list = (try? await api.libPlates(libraryFileId)) ?? []
             plates = list.map {
                 Row(index: $0.index, title: $0.title, seconds: $0.printTimeSeconds.map { Int($0) }, grams: $0.filamentUsedGrams,
                     thumbnailPath: $0.hasThumbnail == true ? "library/files/\(libraryFileId)/plate-thumbnail/\($0.index)" : nil)

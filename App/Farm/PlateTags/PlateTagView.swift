@@ -7,6 +7,7 @@ import UIKit
 /// plate-clear gate after a confirmation. Needs printers:update, since a tag lets anyone holding
 /// the sticker clear this printer's plate.
 struct PlateTagView: View {
+    @Environment(\.api) private var api
     let printerId: Int
     let printerName: String
 
@@ -53,12 +54,12 @@ struct PlateTagView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task { await refresh() }
         .confirmationDialog("Replace the link?", isPresented: $confirmReplace, titleVisibility: .visible) {
-            Button("Replace link", role: .destructive) { change { try await APIClient.shared.createPlateTag(printerId, rotate: true) } }
+            Button("Replace link", role: .destructive) { change { try await api.createPlateTag(printerId, rotate: true) } }
         } message: {
             Text("Stickers already on \(printerName) stop working. Print or write a new one.")
         }
         .confirmationDialog("Turn off the plate tag?", isPresented: $confirmOff, titleVisibility: .visible) {
-            Button("Turn off", role: .destructive) { change { try await APIClient.shared.deletePlateTag(printerId) } }
+            Button("Turn off", role: .destructive) { change { try await api.deletePlateTag(printerId) } }
         } message: {
             Text("Every sticker for \(printerName) stops working.")
         }
@@ -72,7 +73,7 @@ struct PlateTagView: View {
                 Label("No plate tag yet", systemImage: "qrcode").font(.headline)
                 Text(explainer).font(.subheadline).foregroundStyle(Color.textSecondary)
                 Button {
-                    change { try await APIClient.shared.createPlateTag(printerId) }
+                    change { try await api.createPlateTag(printerId) }
                 } label: {
                     Text("Set up plate tag").frame(maxWidth: .infinity)
                 }
@@ -138,7 +139,7 @@ struct PlateTagView: View {
 
     private func refresh() async {
         do {
-            load = .loaded(try await APIClient.shared.plateTag(printerId))
+            load = .loaded(try await api.plateTag(printerId))
         } catch APIError.http(404, _) {
             load = .unsupported
         } catch {

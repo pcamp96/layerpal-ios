@@ -19,6 +19,7 @@ struct PrinterFilesSheet: View {
 }
 
 private struct PrinterFolderView: View {
+    @Environment(\.api) private var api
     let printerId: Int
     let path: String
     let title: String
@@ -138,12 +139,12 @@ private struct PrinterFolderView: View {
         loading = true
         defer { loading = false }
         do {
-            listing = try await APIClient.shared.printerFiles(printerId, path: path)
+            listing = try await api.printerFiles(printerId, path: path)
             loadError = nil
         } catch {
             loadError = error.localizedDescription
         }
-        if showStorage { storage = try? await APIClient.shared.printerStorage(printerId) }
+        if showStorage { storage = try? await api.printerStorage(printerId) }
     }
 
     private func open(_ file: AdvFileEntry) {
@@ -152,7 +153,7 @@ private struct PrinterFolderView: View {
         Task {
             defer { opening = nil }
             do {
-                let url = try await APIClient.shared.downloadPrinterFile(printerId, path: file.path)
+                let url = try await api.downloadPrinterFile(printerId, path: file.path)
                 if file.isPlayable { player = PlayerItem(url: url, title: file.name) } else { shareURL = url }
             } catch {
                 actionError = error.localizedDescription
@@ -164,7 +165,7 @@ private struct PrinterFolderView: View {
     private func delete(_ file: AdvFileEntry) {
         Task {
             do {
-                try await APIClient.shared.deletePrinterFile(printerId, path: file.path)
+                try await api.deletePrinterFile(printerId, path: file.path)
                 listing = listing.map { AdvFileListing(path: $0.path, files: $0.files.filter { $0.path != file.path }, warnings: $0.warnings) }
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
             } catch {

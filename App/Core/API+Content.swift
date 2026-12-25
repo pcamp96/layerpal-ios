@@ -11,12 +11,12 @@ extension APIClient {
     /// temp folder under the server's filename, ready for a share sheet or AirPrint.
     func downloadFile(_ path: String, method: String = "GET", query: [URLQueryItem] = [], body: Encodable? = nil,
                       fallbackName: String, timeout: TimeInterval = 120) async throws -> URL {
-        guard let base = ServerConfig.serverURL else { throw APIError.notConfigured }
+        guard let base = baseURL else { throw APIError.notConfigured }
         var url = base.appending(path: "api/v1/" + path)
         if !query.isEmpty { url.append(queryItems: query) }
         var request = URLRequest(url: url, timeoutInterval: timeout)
         request.httpMethod = method
-        ServerConfig.authorize(&request)
+        authorize(&request)
         if let body {
             let encoder = JSONEncoder()
             encoder.keyEncodingStrategy = .convertToSnakeCase
@@ -370,7 +370,7 @@ extension APIClient {
 
     /// POST /inventory/spools/import?dry_run=true|false, multipart field `file`. Max size is enforced server-side (413).
     func importSpoolsCSV(fileURL: URL, dryRun: Bool) async throws -> Data {
-        guard let base = ServerConfig.serverURL else { throw APIError.notConfigured }
+        guard let base = baseURL else { throw APIError.notConfigured }
         var url = base.appending(path: "api/v1/inventory/spools/import")
         url.append(queryItems: [URLQueryItem(name: "dry_run", value: dryRun ? "true" : "false")])
         let boundary = "LayerPal-\(UUID().uuidString)"
@@ -383,7 +383,7 @@ extension APIClient {
         var request = URLRequest(url: url, timeoutInterval: 120)
         request.httpMethod = "POST"
         request.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
-        ServerConfig.authorize(&request)
+        authorize(&request)
         let (data, response) = try await URLSession.shared.upload(for: request, from: body)
         let code = (response as? HTTPURLResponse)?.statusCode ?? 0
         guard (200 ..< 300).contains(code) else { throw APIError.http(code, String(decoding: data, as: UTF8.self)) }

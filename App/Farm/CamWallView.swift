@@ -11,7 +11,7 @@ import SwiftUI
 /// taken during a live view returns the live frame, so the wall pauses whenever
 /// a live view is open on top of it.
 struct CamWallView: View {
-    @EnvironmentObject private var farm: FarmStore
+    @EnvironmentObject private var hub: FarmHub
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.horizontalSizeClass) private var sizeClass
     @AppStorage("wall.columns") private var phoneColumns = 2
@@ -21,15 +21,15 @@ struct CamWallView: View {
     @State private var stateFilter: FarmState?
     @State private var onScreen = false
 
-    private var shown: [Printer] {
-        farm.activePrinters
-            .filter { farm.state($0.id) != .offline }
-            .filter { printer in
+    private var shown: [FarmHub.Item] {
+        hub.items
+            .filter { hub.state($0.id) != .offline }
+            .filter { item in
                 guard let location else { return true }
-                return (printer.location ?? "") == location
+                return (item.printer.location ?? "") == location
             }
-            .filter { stateFilter == nil || farm.state($0.id) == stateFilter }
-            .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+            .filter { stateFilter == nil || hub.state($0.id) == stateFilter }
+            .sorted { $0.printer.name.localizedStandardCompare($1.printer.name) == .orderedAscending }
     }
 
     private var active: Bool { onScreen && scenePhase == .active }
@@ -51,18 +51,21 @@ struct CamWallView: View {
                                    symbol: "video.slash")
                 } else {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: columns), spacing: 8) {
-                        ForEach(printers) { printer in
-                            // View-based like the link that pushes this wall: appending a value
-                            // to the Farm tab's NavigationPath would rebuild the stack from the
-                            // path and stack a second wall on top of the live view.
-                            NavigationLink {
-                                CamLiveView(printerId: printer.id)
-                            } label: {
-                                CamWallCell(printer: printer, status: farm.statuses[printer.id],
-                                            state: farm.state(printer.id), columns: density,
-                                            interval: Double(interval), active: active)
+                        ForEach(printers) { item in
+                            if let store = hub.store(for: item.id) {
+                                // View-based like the link that pushes this wall: appending a value
+                                // to the Farm tab's NavigationPath would rebuild the stack from the
+                                // path and stack a second wall on top of the live view.
+                                NavigationLink {
+                                    CamLiveView(printerId: item.printer.id).printerScope(store)
+                                } label: {
+                                    CamWallCell(printer: item.printer, server: hub.isMultiServer ? item.server.name : nil,
+                                                status: hub.status(item.id), state: hub.state(item.id), columns: density,
+                                                interval: Double(interval), active: active)
+                                        .printerScope(store)
+                                }
+                                .buttonStyle(.plain)
                             }
-                            .buttonStyle(.plain)
                         }
                     }
                 }
@@ -73,7 +76,7 @@ struct CamWallView: View {
         .background(Color.bgPrimary)
         .navigationTitle("Camera wall")
         .navigationBarTitleDisplayMode(.inline)
-        .refreshable { await farm.refresh() }
+        .refreshable { await hub.refresh() }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) { filterMenu }
             ToolbarItem(placement: .topBarTrailing) { layoutMenu }
@@ -83,7 +86,7 @@ struct CamWallView: View {
     }
 
     private func summary(count: Int) -> String {
-        var parts = ["\(count) of \(farm.activePrinters.count) printers"]
+        var parts = ["\(count) of \(hub.items.count) printers"]
         if let stateFilter { parts.append(stateFilter.label) }
         if let location { parts.append(location.isEmpty ? "No location" : location) }
         return parts.joined(separator: " · ")
@@ -95,10 +98,10 @@ struct CamWallView: View {
                 Text("All states").tag(FarmState?.none)
                 ForEach(FarmState.allCases.filter { $0 != .offline }) { Text($0.label).tag(FarmState?.some($0)) }
             }
-            if farm.locations.count > 1 {
+            if hub.locations.count > 1 {
                 Picker("Location", selection: $location) {
                     Text("All locations").tag(String?.none)
-                    ForEach(farm.locations, id: \.self) { Text($0.isEmpty ? "No location" : $0).tag(String?.some($0)) }
+                    ForEach(hub.locations, id: \.self) { Text($0.isEmpty ? "No location" : $0).tag(String?.some($0)) }
                 }
             }
         } label: {
@@ -128,7 +131,10 @@ struct CamWallView: View {
 // MARK: - Cell
 
 private struct CamWallCell: View {
+    @Environment(\.api) private var api
     let printer: Printer
+    /// Shown after the printer's name when the wall mixes servers.
+    let server: String?
     let status: PrinterStatus?
     let state: FarmState
     let columns: Int
@@ -154,7 +160,7 @@ private struct CamWallCell: View {
         .overlay(alignment: .topLeading) {
             HStack(spacing: 4) {
                 Circle().fill(state.color).frame(width: 6, height: 6)
-                Text(printer.name).lineLimit(1)
+                Text(server.map { "\(printer.name) · \($0)" } ?? printer.name).lineLimit(1)
             }
             .font((tiny ? Font.system(size: 10) : .caption).weight(.semibold))
             .padding(.horizontal, 6).padding(.vertical, 3)
@@ -215,7 +221,7 @@ private struct CamWallCell: View {
     private func fetchOnce() async -> Bool {
         await SnapshotGate.shared.acquire()
         defer { Task { await SnapshotGate.shared.release() } }
-        guard !Task.isCancelled, let data = await APIClient.shared.cameraSnapshot(printer.id), !Task.isCancelled else { return false }
+        guard !Task.isCancelled, let data = await api.cameraSnapshot(printer.id), !Task.isCancelled else { return false }
         let maxPixel = columns == 1 ? 1280 : 640
         let decoded = await Task.detached(priority: .utility) { Self.thumbnail(data, maxPixel: maxPixel) }.value
         guard let decoded, !Task.isCancelled else { return false }

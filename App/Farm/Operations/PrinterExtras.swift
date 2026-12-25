@@ -3,6 +3,7 @@ import SwiftUI
 /// Read-only "Update available" row (firmware:read). Hidden when there's no update
 /// or the account can't read firmware info.
 struct FirmwareBadge: View {
+    @Environment(\.api) private var api
     let printerId: Int
     @EnvironmentObject private var farm: FarmStore
     @State private var info: APIClient.OpsFirmwareInfo?
@@ -27,7 +28,7 @@ struct FirmwareBadge: View {
         }
         .task(id: printerId) {
             guard farm.can("firmware:read") else { return }
-            info = try? await APIClient.shared.firmwareUpdate(printerId: printerId)
+            info = try? await api.firmwareUpdate(printerId: printerId)
         }
     }
 }
@@ -35,6 +36,7 @@ struct FirmwareBadge: View {
 /// The printer's main power plug: state, power draw, and on/off with a confirmation
 /// (smart_plugs:read to see it, smart_plugs:control to switch it).
 struct SmartPlugCard: View {
+    @Environment(\.api) private var api
     let printerId: Int
     let printerName: String
     let printing: Bool
@@ -100,15 +102,15 @@ struct SmartPlugCard: View {
 
     private func load() async {
         guard farm.can("smart_plugs:read") else { return }
-        plug = try? await APIClient.shared.cardPlug(printerId: printerId)
-        if let plug { status = try? await APIClient.shared.plugStatus(plug.id) }
+        plug = try? await api.cardPlug(printerId: printerId)
+        if let plug { status = try? await api.plugStatus(plug.id) }
     }
 
     private func switchPlug(_ plug: APIClient.OpsPlugInfo, _ action: String) {
         run {
-            try await APIClient.shared.controlPlug(plug.id, action: action)
+            try await api.controlPlug(plug.id, action: action)
             try? await Task.sleep(nanoseconds: 1_000_000_000)
-            status = try? await APIClient.shared.plugStatus(plug.id)
+            status = try? await api.plugStatus(plug.id)
         }
     }
 }

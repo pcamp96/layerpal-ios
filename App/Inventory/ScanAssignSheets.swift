@@ -125,6 +125,7 @@ struct ScanAssignPickerSheet: View {
 /// looked up first so a missing or archived one says so and a material mismatch asks first.
 /// Spoolman spools go straight to the server, which checks them.
 struct ScanAssignView: View {
+    @Environment(\.api) private var api
     let slot: ScanSlot
     @ObservedObject var store: InventoryStore
     let finished: (String) -> Void
@@ -257,7 +258,7 @@ struct ScanAssignView: View {
 
     private func checkAndAssign(_ id: Int) async {
         do {
-            let spool = try await APIClient.shared.inventorySpool(id, spoolman: false)
+            let spool = try await api.inventorySpool(id, spoolman: false)
             if Task.isCancelled { return }
             if spool.isArchived {
                 fail("Spool #\(id) is archived. Restore it to assign it.")

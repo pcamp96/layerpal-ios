@@ -1,7 +1,7 @@
 import Foundation
 import SwiftUI
 
-/// Live state of the whole farm.
+/// Live state of one server's printers (`FarmHub` holds one per server).
 ///
 /// One WebSocket (`/api/v1/ws`) carries every printer's status. Messages are
 /// partial status objects, so each is merged key by key into a raw dictionary
@@ -10,14 +10,48 @@ import SwiftUI
 /// can't stay up, it falls back to `GET /bulk/printer-statuses` polling.
 @MainActor
 final class FarmStore: ObservableObject {
-    static let shared = FarmStore()
+    /// The active server's store, for the per-server screens.
+    static var shared: FarmStore { FarmHub.shared.activeStore }
 
-    enum Connection: Equatable { case connecting, live, polling, offline(String) }
+    /// nil only for the stand-in store before any server is set up.
+    private(set) var server: ServerProfile?
+    var serverID: UUID? { server?.id }
+    /// Talks to this store's own server, whichever server is active.
+    var api: APIClient { APIClient(server: server) }
+
+    init(server: ServerProfile?) {
+        self.server = server
+    }
+
+    /// A renamed server keeps its connection; a new address reconnects.
+    func update(server profile: ServerProfile) {
+        let moved = profile.url != server?.url
+        server = profile
+        if moved, running { restart() }
+    }
+
+    enum Connection: Equatable {
+        case connecting, live, polling, offline(String)
+        /// Older than the oldest Bambuddy LayerPal supports.
+        case needsUpdate(version: String)
+        /// The server turned LayerPal's key down (revoked, or the account lost access).
+        case rejected
+
+        /// Nothing to show from this server until the user fixes something.
+        var isBlocked: Bool {
+            switch self {
+            case .needsUpdate, .rejected: true
+            default: false
+            }
+        }
+    }
 
     @Published private(set) var printers: [Printer] = []
     @Published private(set) var statuses: [Int: PrinterStatus] = [:]
     @Published private(set) var permissions: Set<String> = []
     @Published private(set) var authEnabled = true
+    /// The server's Bambuddy version, once it has answered.
+    @Published private(set) var serverVersion: String?
     @Published private(set) var connection: Connection = .connecting
     @Published private(set) var lastUpdated: Date?
 
@@ -26,6 +60,7 @@ final class FarmStore: ObservableObject {
     private var flushTask: Task<Void, Never>?
     private var pollTask: Task<Void, Never>?
     private var running = false
+    private var versionCheckedAt: Date?
 
     // MARK: Permissions
 
@@ -67,11 +102,16 @@ final class FarmStore: ObservableObject {
     // MARK: Lifecycle
 
     func start() {
-        guard !running, ServerConfig.serverURL != nil else { return }
+        guard !running, server != nil else { return }
         running = true
-        Task { await refresh() }
-        socketTask = Task { [weak self] in await self?.socketLoop() }
         flushTask = Task { [weak self] in await self?.flushLoop() }
+        Task { await refresh() }
+    }
+
+    /// Opens the live connection once the server has answered a refresh.
+    private func ensureSocket() {
+        guard running, socketTask == nil, !connection.isBlocked else { return }
+        socketTask = Task { [weak self] in await self?.socketLoop() }
     }
 
     func stop() {
@@ -88,29 +128,58 @@ final class FarmStore: ObservableObject {
         stop()
         printers = []
         statuses = [:]
+        permissions = []
+        connection = .connecting
+        versionCheckedAt = nil
         Task { await merger.reset() }
         start()
     }
 
     /// Full REST refresh: printer list, permissions, and every status in one bulk call.
     func refresh() async {
-        guard let server = ServerConfig.serverURL else { return }
+        guard let server = server?.url else { return }
+        let api = self.api
+        // Recheck the version now and then (an update can happen while the app is open).
+        if versionCheckedAt.map({ Date().timeIntervalSince($0) > 600 }) ?? true || connection.isBlocked {
+            if let version = try? await api.publicServerVersion() {
+                versionCheckedAt = Date()
+                serverVersion = version
+                if ServerVersion.isTooOld(version) {
+                    connection = .needsUpdate(version: version)
+                    printers = []
+                    statuses = [:]
+                    socketTask?.cancel()
+                    socketTask = nil
+                    return
+                }
+            }
+        }
         do {
-            authEnabled = (try? await APIClient.shared.authStatus(server: server).authEnabled) ?? true
-            let list = try await APIClient.shared.printers()
+            authEnabled = (try? await api.authStatus(server: server).authEnabled) ?? true
+            let list = try await api.printers()
             printers = list
-            if authEnabled, let me = try? await APIClient.shared.me() {
+            if authEnabled, let me = try? await api.me() {
                 permissions = Set(me.permissions ?? [])
             }
             let ids = list.filter { $0.isActive != false }.map(\.id)
             if !ids.isEmpty {
-                let data = try await APIClient.shared.bulkStatusData(ids: ids)
+                let data = try await api.bulkStatusData(ids: ids)
                 await merger.ingestBulk(data)
                 await flush()
             }
-            if case .offline = connection { connection = .polling }
+            switch connection {
+            case .offline: connection = .polling
+            case .needsUpdate, .rejected: connection = .connecting
+            default: break
+            }
+            ensureSocket()
+        } catch let APIError.http(code, _) where code == 401 || code == 403 {
+            connection = .rejected
+            socketTask?.cancel()
+            socketTask = nil
         } catch {
             connection = .offline(error.localizedDescription)
+            ensureSocket() // keeps retrying, and falls back to polling
         }
     }
 
@@ -119,7 +188,8 @@ final class FarmStore: ObservableObject {
     private func socketLoop() async {
         var backoff: UInt64 = 2
         while !Task.isCancelled {
-            connection = .connecting
+            // An unreachable server stays reported as offline until it answers again.
+            if case .offline = connection {} else { connection = .connecting }
             do {
                 try await runSocket()
                 backoff = 2
@@ -133,11 +203,11 @@ final class FarmStore: ObservableObject {
     }
 
     private func runSocket() async throws {
-        guard let base = ServerConfig.serverURL,
+        guard let base = server?.url,
               var components = URLComponents(url: base.appending(path: "api/v1/ws"), resolvingAgainstBaseURL: false)
         else { throw APIError.notConfigured }
         components.scheme = components.scheme == "http" ? "ws" : "wss"
-        if authEnabled { components.queryItems = [URLQueryItem(name: "token", value: try await APIClient.shared.wsToken())] }
+        if authEnabled { components.queryItems = [URLQueryItem(name: "token", value: try await api.wsToken())] }
         guard let url = components.url else { throw APIError.notConfigured }
 
         let task = URLSession.shared.webSocketTask(with: url)
@@ -174,11 +244,13 @@ final class FarmStore: ObservableObject {
 
     private func startPolling() {
         guard pollTask == nil else { return }
-        connection = .polling
+        if case .offline = connection {} else { connection = .polling }
         pollTask = Task { [weak self] in
             while !Task.isCancelled {
                 await self?.refresh()
-                try? await Task.sleep(nanoseconds: 15_000_000_000)
+                // A server that needs the user (update, sign in) is checked less often.
+                let blocked = self?.connection.isBlocked ?? false
+                try? await Task.sleep(nanoseconds: (blocked ? 120 : 15) * 1_000_000_000)
             }
         }
     }
@@ -197,7 +269,7 @@ final class FarmStore: ObservableObject {
         guard !changed.isEmpty else { return }
         for (id, status) in changed { statuses[id] = status }
         lastUpdated = Date()
-        PushManager.shared.syncLiveActivity(activePrinters.compactMap { p in statuses[p.id].map { (p, $0) } })
+        FarmHub.shared.liveActivityChanged()
     }
 }
 
@@ -251,5 +323,32 @@ actor StatusMerger {
         }
         dirty.removeAll()
         return out
+    }
+}
+
+/// The oldest Bambuddy release LayerPal works with.
+enum ServerVersion {
+    static let minimum = [1, 3, 0]
+
+    /// Leading numeric parts of a version: "1.4.1b1" → [1, 4, 1], "1.2.5.7" → [1, 2, 5, 7].
+    static func components(_ version: String) -> [Int] {
+        var parts: [Int] = []
+        for piece in version.trimmingCharacters(in: .whitespaces).drop(while: { $0 == "v" }).split(separator: ".") {
+            let digits = piece.prefix { $0.isNumber }
+            guard let number = Int(digits) else { break }
+            parts.append(number)
+            if digits.count < piece.count { break } // "1b1": stop after the number
+        }
+        return parts
+    }
+
+    static func isTooOld(_ version: String) -> Bool {
+        let parts = components(version)
+        guard !parts.isEmpty else { return false } // unknown format: let the server decide
+        for (index, needed) in minimum.enumerated() {
+            let have = index < parts.count ? parts[index] : 0
+            if have != needed { return have < needed }
+        }
+        return false
     }
 }

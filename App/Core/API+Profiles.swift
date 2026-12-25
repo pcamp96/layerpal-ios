@@ -76,7 +76,7 @@ extension APIClient {
     /// URLComponents leaves it bare and the server would read it as a space ("PLA+").
     /// External spool: ams 255, tray 0 or 1.
     func configureSlot(printerId: Int, amsId: Int, trayId: Int, _ config: SlotConfiguration) async throws -> ConfigureSlotResult {
-        guard let base = ServerConfig.serverURL else { throw APIError.notConfigured }
+        guard let base = baseURL else { throw APIError.notConfigured }
         var components = URLComponents(url: base.appending(path: "api/v1/printers/\(printerId)/slots/\(amsId)/\(trayId)/configure"),
                                        resolvingAgainstBaseURL: false)
         let allowed = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
@@ -86,7 +86,7 @@ extension APIClient {
         guard let url = components?.url else { throw APIError.notConfigured }
         var request = URLRequest(url: url, timeoutInterval: 20)
         request.httpMethod = "POST"
-        ServerConfig.authorize(&request)
+        authorize(&request)
         let (data, response) = try await URLSession.shared.data(for: request)
         let code = (response as? HTTPURLResponse)?.statusCode ?? 0
         guard (200 ..< 300).contains(code) else { throw APIError.http(code, String(decoding: data, as: UTF8.self)) }

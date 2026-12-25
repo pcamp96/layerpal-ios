@@ -4,6 +4,7 @@ import SwiftUI
 /// the live stage (`stg_cur_name`) while the printer works. Bambuddy's web UI has no calibration
 /// screen in 1.3.0, so the option list comes straight from the endpoint.
 struct CalibrationSheet: View {
+    @Environment(\.api) private var api
     let printerId: Int
     let status: PrinterStatus
     let isDualNozzle: Bool
@@ -92,7 +93,7 @@ struct CalibrationSheet: View {
         Task {
             defer { busy = false }
             do {
-                try await APIClient.shared.startCalibration(printerId, options: chosen)
+                try await api.startCalibration(printerId, options: chosen)
                 started = true
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
             } catch {

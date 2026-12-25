@@ -189,7 +189,7 @@ enum MoreItem: String, CaseIterable, Identifiable, Hashable {
         case .purge: PurgeView()
         case .system: SystemInfoView()
         case .account: AccountView()
-        case .settings: SettingsView(onSaved: { farm.restart() })
+        case .settings: SettingsView(onSaved: { FarmHub.shared.reconnectAll() })
         }
     }
 

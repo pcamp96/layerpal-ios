@@ -3,6 +3,7 @@ import SwiftUI
 /// Rarely used controls (fans, airduct mode, AI detection / print options),
 /// collapsed behind a disclosure so the printer screen stays scannable.
 struct MoreControlsSection: View {
+    @Environment(\.api) private var api
     let printerId: Int
     let model: String
     let status: PrinterStatus
@@ -99,7 +100,7 @@ struct MoreControlsSection: View {
             }
             .sheet(item: $fanEdit) { fan in
                 FanSheet(fan: fan) { speed in
-                    run { try await APIClient.shared.setFanSpeed(printerId, fan: fan.key, speed: speed) }
+                    run { try await api.setFanSpeed(printerId, fan: fan.key, speed: speed) }
                 }
                 .presentationDetents([.height(300)])
             }
@@ -164,7 +165,7 @@ struct MoreControlsSection: View {
     }
 
     private func setAirduct(_ mode: String) {
-        run { try await APIClient.shared.setAirductMode(printerId, mode: mode) }
+        run { try await api.setAirductMode(printerId, mode: mode) }
     }
 
     // MARK: Print options
@@ -209,11 +210,11 @@ struct MoreControlsSection: View {
         // Plain toggles carry no sensitivity of their own; "medium" is the server default.
         // Pile-up reuses the spaghetti detector's level so toggling it doesn't reset that.
         let sensitivity = option.sensitivity ?? "medium"
-        run { try await APIClient.shared.setPrintOption(printerId, module: option.module, enabled: enabled, sensitivity: sensitivity) }
+        run { try await api.setPrintOption(printerId, module: option.module, enabled: enabled, sensitivity: sensitivity) }
     }
 
     private func sendSensitivity(_ module: String, _ level: String) {
-        run { try await APIClient.shared.setPrintOption(printerId, module: module, enabled: true, sensitivity: level) }
+        run { try await api.setPrintOption(printerId, module: module, enabled: true, sensitivity: level) }
     }
 }
 

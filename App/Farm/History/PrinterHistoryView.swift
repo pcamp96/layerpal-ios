@@ -9,6 +9,7 @@ struct PrinterHistoryView: View {
     let printerId: Int
     let printerName: String
     @EnvironmentObject private var farm: FarmStore
+    @Environment(\.api) private var api
     @StateObject private var model = PrinterHistoryModel()
     @State private var hours = 24
     @State private var amsId: Int?
@@ -51,13 +52,13 @@ struct PrinterHistoryView: View {
         .background(Color.bgPrimary)
         .navigationTitle("\(printerName) history")
         .navigationBarTitleDisplayMode(.inline)
-        .task(id: hours) { if canSensors { await model.loadSensors(printerId: printerId, hours: hours) } }
+        .task(id: hours) { if canSensors { await model.loadSensors(printerId: printerId, hours: hours, api: api) } }
         .task(id: AMSKey(hours: hours, ams: selectedAMS)) {
-            if canAMS, let id = selectedAMS { await model.loadAMS(printerId: printerId, amsId: id, hours: hours) }
+            if canAMS, let id = selectedAMS { await model.loadAMS(printerId: printerId, amsId: id, hours: hours, api: api) }
         }
         .refreshable {
-            if canSensors { await model.loadSensors(printerId: printerId, hours: hours) }
-            if canAMS, let id = selectedAMS { await model.loadAMS(printerId: printerId, amsId: id, hours: hours) }
+            if canSensors { await model.loadSensors(printerId: printerId, hours: hours, api: api) }
+            if canAMS, let id = selectedAMS { await model.loadAMS(printerId: printerId, amsId: id, hours: hours, api: api) }
         }
     }
 
@@ -298,11 +299,11 @@ final class PrinterHistoryModel: ObservableObject {
     @Published private(set) var amsLoading = false
     @Published private(set) var amsError: String?
 
-    func loadSensors(printerId: Int, hours: Int) async {
+    func loadSensors(printerId: Int, hours: Int, api: APIClient) async {
         sensorsLoading = true
         defer { sensorsLoading = false }
         do {
-            let result = try await APIClient.shared.insSensorHistory(printerId: printerId, hours: hours)
+            let result = try await api.insSensorHistory(printerId: printerId, hours: hours)
             guard !Task.isCancelled else { return }
             sensors = result
             sensorsError = nil
@@ -311,11 +312,11 @@ final class PrinterHistoryModel: ObservableObject {
         } catch { sensorsError = insMessage(error) }
     }
 
-    func loadAMS(printerId: Int, amsId: Int, hours: Int) async {
+    func loadAMS(printerId: Int, amsId: Int, hours: Int, api: APIClient) async {
         amsLoading = true
         defer { amsLoading = false }
         do {
-            let result = try await APIClient.shared.insAMSHistory(printerId: printerId, amsId: amsId, hours: hours)
+            let result = try await api.insAMSHistory(printerId: printerId, amsId: amsId, hours: hours)
             guard !Task.isCancelled else { return }
             ams = result
             amsError = nil

@@ -11,23 +11,25 @@ actor ImageCache {
 
     init() { cache.countLimit = 400 }
 
-    func image(apiPath: String) async -> UIImage? {
-        if let hit = cache.object(forKey: apiPath as NSString) { return hit }
-        if let running = inflight[apiPath] { return await running.value }
+    /// `client` decides the server; the same path on two servers is two different images.
+    func image(apiPath: String, client: APIClient = .shared) async -> UIImage? {
+        guard let server = client.server else { return nil }
+        let key = "\(server.key):\(apiPath)"
+        if let hit = cache.object(forKey: key as NSString) { return hit }
+        if let running = inflight[key] { return await running.value }
         let task = Task<UIImage?, Never> {
-            guard let base = ServerConfig.serverURL else { return nil }
             var path = apiPath
             if path.hasPrefix("/api/v1/") { path.removeFirst("/api/v1/".count) }
-            var request = URLRequest(url: base.appending(path: "api/v1/" + path), timeoutInterval: 20)
-            ServerConfig.authorize(&request)
+            var request = URLRequest(url: server.url.appending(path: "api/v1/" + path), timeoutInterval: 20)
+            ServerStore.current.authorize(&request, for: server)
             guard let result = try? await URLSession.shared.data(for: request),
                   (result.1 as? HTTPURLResponse)?.statusCode == 200 else { return nil }
             return UIImage(data: result.0)
         }
-        inflight[apiPath] = task
+        inflight[key] = task
         let image = await task.value
-        inflight[apiPath] = nil
-        if let image { cache.setObject(image, forKey: apiPath as NSString) }
+        inflight[key] = nil
+        if let image { cache.setObject(image, forKey: key as NSString) }
         return image
     }
 }
@@ -36,6 +38,7 @@ actor ImageCache {
 struct RemoteImage: View {
     let path: String?
     var contentMode: ContentMode = .fill
+    @Environment(\.api) private var api
     @State private var image: UIImage?
 
     var body: some View {
@@ -50,7 +53,7 @@ struct RemoteImage: View {
         .clipped()
         .task(id: path) {
             guard let path else { image = nil; return }
-            image = await ImageCache.shared.image(apiPath: path)
+            image = await ImageCache.shared.image(apiPath: path, client: api)
         }
     }
 }
@@ -64,6 +67,7 @@ struct PrintThumbnail: View {
     let coverPath: String?
     let cameraAllowed: Bool
     var refresh: TimeInterval = 60
+    @Environment(\.api) private var api
     @State private var image: UIImage?
     @State private var isCamera = false
 
@@ -92,7 +96,7 @@ struct PrintThumbnail: View {
     }
 
     private func load() async {
-        if let coverPath, let cover = await ImageCache.shared.image(apiPath: coverPath) {
+        if let coverPath, let cover = await ImageCache.shared.image(apiPath: coverPath, client: api) {
             image = cover
             isCamera = false
             return
@@ -101,7 +105,7 @@ struct PrintThumbnail: View {
         // Cancelled when the card scrolls away or the screen changes.
         while !Task.isCancelled {
             await SnapshotGate.shared.acquire()
-            let data = Task.isCancelled ? nil : await APIClient.shared.cameraSnapshot(printerId)
+            let data = Task.isCancelled ? nil : await api.cameraSnapshot(printerId)
             await SnapshotGate.shared.release()
             if let data, !Task.isCancelled,
                let frame = await Task.detached(priority: .utility, operation: { Self.downsample(data) }).value {
@@ -134,6 +138,7 @@ final class MJPEGStream: NSObject, ObservableObject, URLSessionDataDelegate {
     private var session: URLSession?
     private var buffer = Data()
     private var printerId: Int?
+    private var api = APIClient.shared
     private var fps = 8
     private var attempt = 0
     private var connectTask: Task<Void, Never>?
@@ -142,9 +147,10 @@ final class MJPEGStream: NSObject, ObservableObject, URLSessionDataDelegate {
     /// printer connection after 30 s, so a second try usually gets frames.
     private static let maxAttempts = 3
 
-    func start(printerId: Int, fps: Int = 8) {
+    func start(printerId: Int, fps: Int = 8, api: APIClient = .shared) {
         stop()
         self.printerId = printerId
+        self.api = api
         self.fps = fps
         attempt = 0
         failed = false
@@ -155,13 +161,14 @@ final class MJPEGStream: NSObject, ObservableObject, URLSessionDataDelegate {
         guard let printerId else { return }
         attempt += 1
         let fps = fps
+        let api = api
         connectTask = Task {
             // The printer's camera serves one connection well. A snapshot still in
             // flight (for example the camera wall tile just tapped) starves the
             // stream until Bambuddy's 30 s timeout, so let it finish first.
             await CameraActivity.shared.waitForSnapshots(printerId)
             guard !Task.isCancelled, self.printerId == printerId else { return }
-            guard let url = await APIClient.shared.mediaURL("printers/\(printerId)/camera/stream",
+            guard let url = await api.mediaURL("printers/\(printerId)/camera/stream",
                                                              extra: [URLQueryItem(name: "fps", value: String(fps))]) else {
                 failed = true
                 return
@@ -179,9 +186,9 @@ final class MJPEGStream: NSObject, ObservableObject, URLSessionDataDelegate {
 
     /// Starts the stream unless it is already running for this printer
     /// (for example when returning from full screen).
-    func ensureRunning(printerId: Int) {
-        if self.printerId == printerId, session != nil || connectTask != nil { return }
-        start(printerId: printerId)
+    func ensureRunning(printerId: Int, api: APIClient = .shared) {
+        if self.printerId == printerId, self.api.server?.id == api.server?.id, session != nil || connectTask != nil { return }
+        start(printerId: printerId, api: api)
     }
 
     func stop() {
@@ -190,7 +197,7 @@ final class MJPEGStream: NSObject, ObservableObject, URLSessionDataDelegate {
         session?.invalidateAndCancel()
         session = nil
         buffer.removeAll()
-        if let printerId { Task { await APIClient.shared.stopCamera(printerId) } }
+        if let printerId { let api = api; Task { await api.stopCamera(printerId) } }
         printerId = nil
     }
 
@@ -236,6 +243,7 @@ final class MJPEGStream: NSObject, ObservableObject, URLSessionDataDelegate {
 
 struct LiveCameraView: View {
     let printerId: Int
+    @Environment(\.api) private var api
     @StateObject private var stream = MJPEGStream()
     @State private var fullscreen = false
     @State private var inlineZoom: CGFloat = 1
@@ -283,7 +291,7 @@ struct LiveCameraView: View {
         }
         .contentShape(Rectangle())
         .onTapGesture { if stream.frame != nil, inlineZoom <= 1 { fullscreen = true } }
-        .onAppear { stream.ensureRunning(printerId: printerId) }
+        .onAppear { stream.ensureRunning(printerId: printerId, api: api) }
         // Presenting the full-screen cover also fires onDisappear here; keep streaming for it.
         .onDisappear { if !fullscreen { stream.stop() } }
         .fullScreenCover(isPresented: $fullscreen) {

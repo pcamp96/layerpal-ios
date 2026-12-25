@@ -219,6 +219,9 @@ struct SlicerPresetsView: View {
     @State private var search = ""
     @State private var loading = true
     @State private var error: String?
+    /// Bambu Cloud reads "not signed in" because this app's key lacks cloud access, not for want of a sign-in.
+    @State private var keyNeedsCloud = false
+    @StateObject private var cloudRunner = AdminActionRunner()
 
     private func presets(_ slots: SlicerPresetsResponse.Slots) -> [SlicerPresetsResponse.Preset] {
         let list: [SlicerPresetsResponse.Preset]
@@ -235,7 +238,8 @@ struct SlicerPresetsView: View {
         guard let response else { return [] }
         return [
             ("Local", nil, response.local),
-            ("Bambu Cloud", response.cloudStatus, response.cloud),
+            // The section above the tiers explains a key without cloud access; "not signed in" would be wrong.
+            ("Bambu Cloud", keyNeedsCloud ? nil : response.cloudStatus, response.cloud),
             ("OrcaSlicer Cloud", response.orcaCloudStatus, response.orcaCloud),
             ("Standard", nil, response.standard),
         ]
@@ -247,6 +251,7 @@ struct SlicerPresetsView: View {
                 Picker("Slot", selection: $slot) { ForEach(Slot.allCases) { Text($0.rawValue).tag($0) } }.pickerStyle(.segmented)
             }
             if let error { Section { Text(error).font(.footnote).foregroundStyle(Color.statusError) } }
+            if keyNeedsCloud { CloudKeyAccessSection(runner: cloudRunner) { await load() } }
             ForEach(tiers, id: \.title) { tier in
                 let list = presets(tier.slots)
                 if !list.isEmpty || (tier.status != nil && tier.status != "ok") {
@@ -275,6 +280,7 @@ struct SlicerPresetsView: View {
         .overlay { if loading { ProgressView() } }
         .task { await load() }
         .refreshable { await load() }
+        .adminActions(cloudRunner)
     }
 
     private static func statusText(_ status: String) -> String {
@@ -288,7 +294,13 @@ struct SlicerPresetsView: View {
 
     private func load() async {
         do {
-            response = try await APIClient.shared.slicerPresets()
+            let loaded = try await APIClient.shared.slicerPresets()
+            if loaded.cloudStatus == "not_authenticated" {
+                keyNeedsCloud = await APIClient.shared.appKeyCanUseCloud() == false
+            } else {
+                keyNeedsCloud = false
+            }
+            response = loaded
             error = nil
         } catch {
             if case APIError.http(403, _) = error {

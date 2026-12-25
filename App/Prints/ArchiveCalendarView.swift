@@ -3,6 +3,7 @@ import SwiftUI
 /// A month grid of prints, from GET /archives/prints for the visible month. Each day shows
 /// how many prints ended on it; tapping a day lists them.
 struct ArchiveCalendarView: View {
+    @Environment(\.api) private var api
     var printerId: Int?
     @EnvironmentObject private var farm: FarmStore
     @Environment(\.dismiss) private var dismiss
@@ -222,7 +223,7 @@ struct ArchiveCalendarView: View {
         do {
             var all: [PrintLogEntry] = []
             while true {
-                let page = try await APIClient.shared.archivePrints(from: f.string(from: interval.start), to: f.string(from: last),
+                let page = try await api.archivePrints(from: f.string(from: interval.start), to: f.string(from: last),
                                                                     printerId: printerId ?? printerFilter, limit: 1000, offset: all.count)
                 all += page.items
                 if page.items.isEmpty || all.count >= page.total { break }
