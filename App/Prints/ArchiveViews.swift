@@ -283,9 +283,9 @@ struct ArchiveRow: View {
                         Text("· \(name)")
                     }
                     if archive.status == "completed", archive.confirmRequested == true, archive.userVerdict == nil {
-                        Pill(text: String(localized: "Needs review"), tint: .statusWarning)
+                        Pill(text: "Needs review", tint: .statusWarning)
                     } else if archive.userVerdict == "reject" {
-                        Pill(text: String(localized: "Rejected"), tint: .statusError, systemImage: "hand.thumbsdown")
+                        Pill(text: "Rejected", tint: .statusError, systemImage: "hand.thumbsdown")
                     }
                 }
                 .font(.caption).foregroundStyle(Color.textSecondary)

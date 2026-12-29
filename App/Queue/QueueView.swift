@@ -156,17 +156,17 @@ struct QueueView: View {
 
     @ViewBuilder private var gateBanners: some View {
         ForEach(gatedPrinters, id: \.id) { gate in
-            gateRow(text: String(localized: "\(gate.name): the last print failed, so \(gate.count) queued jobs were skipped.")) {
+            gateRow(text: QueueText.skippedJobs(printer: gate.name, count: gate.count)) {
                 pending = PendingAction(title: String(localized: "Resume \(gate.name)?"), message: String(localized: "Clears the failed print's hold and puts the skipped jobs back in the queue."),
                                         button: String(localized: "Resume"), destructive: false) {
                     let r = try await APIClient.shared.resumePrinterQueue(gate.id)
-                    return String(localized: "Resumed \(gate.name): \(r.restored ?? 0) jobs restored.")
+                    return QueueText.resumed(printer: gate.name, restored: r.restored ?? 0)
                 }
             }
         }
         ForEach(gatedModels, id: \.model) { gate in
             let name = Printer.modelNames[gate.model] ?? gate.model
-            gateRow(text: String(localized: "\(gate.count) \"Any \(name)\" jobs are waiting: the last print failed on every free \(name).")) {
+            gateRow(text: QueueText.waitingJobs(model: name, count: gate.count)) {
                 pending = PendingAction(title: String(localized: "Resume \(name) jobs?"), message: String(localized: "Clears the failed-print hold on every \(name) printer."),
                                         button: String(localized: "Resume"), destructive: false) {
                     _ = try await APIClient.shared.resumeModelQueue(gate.model)

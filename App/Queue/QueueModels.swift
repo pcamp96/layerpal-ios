@@ -362,3 +362,21 @@ struct QueueAccess {
     var canDeleteAny: Bool { farm.can("queue:delete_all") || farm.can("queue:delete_own") }
     var canReorder: Bool { farm.can("queue:update_all") } // POST /queue/reorder requires queue:update_all
 }
+
+// MARK: Plural texts
+
+/// Sentences with a job count. Bundle and locale are parameters so tests can check the plural forms per language.
+enum QueueText {
+    static func skippedJobs(printer: String, count: Int, bundle: Bundle = .main, locale: Locale = .current) -> String {
+        String(localized: "\(printer): the last print failed, so \(count) queued jobs were skipped.", bundle: bundle, locale: locale)
+    }
+
+    static func waitingJobs(model: String, count: Int, bundle: Bundle = .main, locale: Locale = .current) -> String {
+        String(localized: "\(count) \"Any \(model)\" jobs are waiting: the last print failed on every free \(model).",
+               bundle: bundle, locale: locale)
+    }
+
+    static func resumed(printer: String, restored: Int, bundle: Bundle = .main, locale: Locale = .current) -> String {
+        String(localized: "Resumed \(printer): \(restored) jobs restored.", bundle: bundle, locale: locale)
+    }
+}
