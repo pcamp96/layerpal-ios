@@ -22,10 +22,10 @@ struct BatchRow: View {
     }
 
     private var summary: String {
-        var parts = ["\(batch.completedCount ?? 0)/\(batch.total) done"]
-        if let n = batch.printingCount, n > 0 { parts.append("\(n) printing") }
-        if let n = batch.pendingCount, n > 0 { parts.append("\(n) queued") }
-        if let n = batch.failedCount, n > 0 { parts.append("\(n) failed") }
+        var parts = [String(localized: "\(batch.completedCount ?? 0)/\(batch.total) done")]
+        if let n = batch.printingCount, n > 0 { parts.append(String(localized: "\(n) printing")) }
+        if let n = batch.pendingCount, n > 0 { parts.append(String(localized: "\(n) queued")) }
+        if let n = batch.failedCount, n > 0 { parts.append(String(localized: "\(n) failed")) }
         return parts.joined(separator: " · ")
     }
 }
@@ -52,11 +52,11 @@ struct BatchDetailView: View {
                         Text(batch.name).font(.headline)
                         FarmProgressBar(value: batch.progressPercent)
                         HStack(spacing: 14) {
-                            stat("Done", batch.completedCount)
-                            stat("Printing", batch.printingCount)
-                            stat("Queued", batch.pendingCount)
-                            stat("Failed", batch.failedCount)
-                            stat("Cancelled", batch.cancelledCount)
+                            stat(String(localized: "Done"), batch.completedCount)
+                            stat(String(localized: "Printing"), batch.printingCount)
+                            stat(String(localized: "Queued"), batch.pendingCount)
+                            stat(String(localized: "Failed"), batch.failedCount)
+                            stat(String(localized: "Cancelled"), batch.cancelledCount)
                         }
                         if let notes = batch.notes, !notes.isEmpty { Text(notes).font(.footnote).foregroundStyle(Color.textSecondary) }
                         if let due = batch.dueDate {
@@ -127,7 +127,7 @@ struct BatchDetailView: View {
             do {
                 initial = try await APIClient.shared.dispatchBatch(batchId)
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
-                notice = "Done. The batch's remaining runs are in the queue."
+                notice = String(localized: "Done. The batch's remaining runs are in the queue.")
                 error = nil
                 await load()
             } catch {
@@ -138,7 +138,7 @@ struct BatchDetailView: View {
     }
 
     private func confirmUngroup() {
-        pending = PendingAction(title: "Ungroup this batch?", message: "The jobs stay in the queue; they just stop being a batch.", button: "Ungroup",
+        pending = PendingAction(title: String(localized: "Ungroup this batch?"), message: String(localized: "The jobs stay in the queue; they just stop being a batch."), button: String(localized: "Ungroup"),
                                 destructive: false) {
             _ = try await APIClient.shared.ungroupBatch(batchId)
             dismiss()
@@ -147,8 +147,8 @@ struct BatchDetailView: View {
     }
 
     private func confirmCancel() {
-        pending = PendingAction(title: "Cancel the whole batch?", message: "Pending jobs in it are cancelled. Prints already running are not stopped.",
-                                button: "Cancel batch") {
+        pending = PendingAction(title: String(localized: "Cancel the whole batch?"), message: String(localized: "Pending jobs in it are cancelled. Prints already running are not stopped."),
+                                button: String(localized: "Cancel batch")) {
             try await APIClient.shared.cancelBatch(batchId)
             dismiss()
             return nil

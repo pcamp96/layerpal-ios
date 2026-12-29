@@ -24,7 +24,7 @@ struct FilamentNeed: Decodable, Identifiable, Hashable {
     let group: RackGroupInfo?
 
     var id: Int { slotId }
-    var materialName: String { (type?.isEmpty == false ? type! : "Filament") }
+    var materialName: String { (type?.isEmpty == false ? type! : String(localized: "Filament")) }
 }
 
 struct FilamentNeedsResponse: Decodable {
@@ -120,8 +120,8 @@ struct FilamentDeficit: Identifiable {
 
     var text: String {
         pooled
-            ? "\(slotLabel): this job uses \(formatGrams(requiredGrams)), but the backup spools of this material on that nozzle only have \(formatGrams(remainingGrams)) between them."
-            : "\(slotLabel): this job uses \(formatGrams(requiredGrams)), but the spool only has \(formatGrams(remainingGrams)) left."
+            ? String(localized: "\(slotLabel): this job uses \(formatGrams(requiredGrams)), but the backup spools of this material on that nozzle only have \(formatGrams(remainingGrams)) between them.")
+            : String(localized: "\(slotLabel): this job uses \(formatGrams(requiredGrams)), but the spool only has \(formatGrams(remainingGrams)) left.")
     }
 }
 
@@ -392,7 +392,7 @@ enum FilamentAutoMapper {
         guard !warningsDisabled, !slotMaterials.isEmpty, hasMapping else { return [] }
         var required: [Int: Double] = [:]
         for row in rows { if let tray = row.tray { required[tray.globalId, default: 0] += row.need.usedGrams ?? 0 } }
-        func label(_ id: Int) -> String { trays.first { $0.globalId == id }?.label ?? "Tray \(id)" }
+        func label(_ id: Int) -> String { trays.first { $0.globalId == id }?.label ?? String(localized: "Tray \(id)") }
 
         var out: [(id: Int, deficit: FilamentDeficit)] = []
         if backupOn == true {
@@ -545,7 +545,7 @@ final class FilamentMappingModel: ObservableObject {
             inventory = [:]
             slotMaterials = [:]
             backupOn = nil
-            printerNote = "Couldn't read this printer's filament (\(FriendlyError.message(error))). The scheduler will pick trays when the job starts."
+            printerNote = String(localized: "Couldn't read this printer's filament (\(FriendlyError.message(error))). The scheduler will pick trays when the job starts.")
             printerLoaded = true
             trySeed()
         }
@@ -606,7 +606,7 @@ final class FilamentMappingModel: ObservableObject {
                     type: tray.trayType ?? "", color: Self.color(tray.trayColor), globalId: global,
                     trayInfoIdx: tray.trayInfoIdx ?? "", subBrands: tray.traySubBrands ?? "",
                     extruderId: extruderMap[String(unit.id)], remain: tray.remain ?? -1,
-                    label: isHT ? Self.unitName(unit.id, isHT: true) : "\(Self.unitName(unit.id, isHT: false)) slot \(tray.id + 1)"))
+                    label: isHT ? Self.unitName(unit.id, isHT: true) : String(localized: "\(Self.unitName(unit.id, isHT: false)) slot \(tray.id + 1)")))
             }
         }
         if perNozzleExternals {
@@ -618,7 +618,7 @@ final class FilamentMappingModel: ObservableObject {
                     type: tray.trayType ?? "", color: Self.color(tray.trayColor), globalId: tray.id,
                     trayInfoIdx: tray.trayInfoIdx ?? "", subBrands: tray.traySubBrands ?? "",
                     extruderId: rackExtruderId, remain: tray.remain ?? -1,
-                    label: "Ext \(nozzle + 1)"))
+                    label: String(localized: "Ext \(nozzle + 1)")))
             }
         } else if externals.count <= 2 {
             for tray in externals where !(tray.trayType ?? "").isEmpty {
@@ -628,14 +628,14 @@ final class FilamentMappingModel: ObservableObject {
                     type: tray.trayType ?? "", color: Self.color(tray.trayColor), globalId: id,
                     trayInfoIdx: tray.trayInfoIdx ?? "", subBrands: tray.traySubBrands ?? "",
                     extruderId: dualNozzle ? 255 - id : nil, remain: tray.remain ?? -1,
-                    label: externals.count > 1 ? (id == 254 ? "External left" : "External right") : "External spool"))
+                    label: externals.count > 1 ? (id == 254 ? String(localized: "External left") : String(localized: "External right")) : String(localized: "External spool")))
             }
         } else {
-            skipped.append("the spool holders")
+            skipped.append(String(localized: "the spool holders"))
         }
         trays = out
         printerNote = skipped.isEmpty ? nil
-            : "Not offered: \(skipped.joined(separator: ", ")). Its tray numbering isn't a standard AMS layout, so LayerPal can't safely map to it."
+            : String(localized: "Not offered: \(skipped.joined(separator: ", ")). Its tray numbering isn't a standard AMS layout, so LayerPal can't safely map to it.")
         manual = manual.filter { entry in entry.value < 0 || out.contains { $0.globalId == entry.value } }
         printerLoaded = true
         trySeed()

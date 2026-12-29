@@ -32,7 +32,7 @@ struct QueueItemDetailView: View {
                     HStack(spacing: 8) {
                         QueueStatusPill(item: item)
                         Pill(text: item.target, tint: .textSecondary, systemImage: "printer")
-                        if item.archiveDeleted == true { Pill(text: "Source deleted", tint: .statusWarning) }
+                        if item.archiveDeleted == true { Pill(text: String(localized: "Source deleted"), tint: .statusWarning) }
                     }
                     if isPending, let reason = item.waitingReason, !reason.isEmpty {
                         Label(reason, systemImage: "hourglass").font(.footnote).foregroundStyle(Color.statusWarning)
@@ -48,42 +48,42 @@ struct QueueItemDetailView: View {
                 if let error { Text(error).font(.footnote).foregroundStyle(Color.statusError) }
                 if let notice { Text(notice).font(.footnote).foregroundStyle(Color.accentTeal) }
                 actions
-                SectionHeader(title: "Job")
+                SectionHeader(title: String(localized: "Job"))
                 Card {
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 12) {
-                        fact("Source", item.archiveId != nil ? "Past print" : (item.libraryFileId != nil ? "Library file" : nil))
-                        fact("Target", item.target)
-                        fact("Plate", item.plateId.map { "Plate \($0)" })
-                        fact("Print time", item.printTimeSeconds.flatMap { $0 > 0 ? formatMinutes($0 / 60) : nil })
-                        fact("Filament", filamentText)
-                        fact("Layer height", item.layerHeight.map { String(format: "%.2f mm", $0) })
-                        fact("Nozzle", item.nozzleDiameter.map { String(format: "%.1f mm", $0) })
-                        fact("Bed", item.bedType)
-                        fact("Sliced for", item.slicedForModel.map { Printer.modelNames[$0] ?? $0 })
+                        fact(String(localized: "Source"), item.archiveId != nil ? String(localized: "Past print") : (item.libraryFileId != nil ? String(localized: "Library file") : nil))
+                        fact(String(localized: "Target"), item.target)
+                        fact(String(localized: "Plate"), item.plateId.map { String(localized: "Plate \($0)") })
+                        fact(String(localized: "Print time"), item.printTimeSeconds.flatMap { $0 > 0 ? formatMinutes($0 / 60) : nil })
+                        fact(String(localized: "Filament"), filamentText)
+                        fact(String(localized: "Layer height"), item.layerHeight.map { String(format: "%.2f mm", $0) })
+                        fact(String(localized: "Nozzle"), item.nozzleDiameter.map { String(format: "%.1f mm", $0) })
+                        fact(String(localized: "Bed"), item.bedType)
+                        fact(String(localized: "Sliced for"), item.slicedForModel.map { Printer.modelNames[$0] ?? $0 })
                     }
                 }
-                SectionHeader(title: "Timing")
+                SectionHeader(title: String(localized: "Timing"))
                 Card {
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 12) {
-                        fact("Added", item.createdAt?.formatted(date: .abbreviated, time: .shortened))
-                        fact("Starts", isPending ? (item.scheduledTime?.formatted(date: .abbreviated, time: .shortened) ?? "As soon as possible") : nil)
-                        fact("Started", item.startedAt?.formatted(date: .abbreviated, time: .shortened))
-                        fact("Finished", item.completedAt?.formatted(date: .abbreviated, time: .shortened))
-                        fact("Added by", item.createdByUsername)
-                        fact("Batch", item.batchName)
-                        fact("Manual start", item.manualStart == true ? "Yes" : nil)
-                        fact("Needs previous print OK", item.requirePreviousSuccess == true ? "Yes" : nil)
+                        fact(String(localized: "Added"), item.createdAt?.formatted(date: .abbreviated, time: .shortened))
+                        fact(String(localized: "Starts"), isPending ? (item.scheduledTime?.formatted(date: .abbreviated, time: .shortened) ?? String(localized: "As soon as possible")) : nil)
+                        fact(String(localized: "Started"), item.startedAt?.formatted(date: .abbreviated, time: .shortened))
+                        fact(String(localized: "Finished"), item.completedAt?.formatted(date: .abbreviated, time: .shortened))
+                        fact(String(localized: "Added by"), item.createdByUsername)
+                        fact(String(localized: "Batch"), item.batchName)
+                        fact(String(localized: "Manual start"), item.manualStart == true ? String(localized: "Yes") : nil)
+                        fact(String(localized: "Needs previous print OK"), item.requirePreviousSuccess == true ? String(localized: "Yes") : nil)
                     }
                 }
-                SectionHeader(title: "Print options")
+                SectionHeader(title: String(localized: "Print options"))
                 Card {
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 12) {
-                        fact("Bed levelling", item.bedLevelling?.capitalized)
-                        fact("Flow calibration", item.flowCali?.capitalized)
-                        fact("Vibration calibration", item.vibrationCali.map { $0 ? "On" : "Off" })
-                        fact("Layer inspection", item.layerInspect.map { $0 ? "On" : "Off" })
-                        fact("Timelapse", item.timelapse.map { $0 ? "On" : "Off" })
-                        fact("Use AMS", item.useAms.map { $0 ? "Yes" : "No" })
+                        fact(String(localized: "Bed levelling"), item.bedLevelling.map { TriState(rawValue: $0)?.label ?? $0.capitalized })
+                        fact(String(localized: "Flow calibration"), item.flowCali.map { TriState(rawValue: $0)?.label ?? $0.capitalized })
+                        fact(String(localized: "Vibration calibration"), item.vibrationCali.map { $0 ? String(localized: "On") : String(localized: "Off") })
+                        fact(String(localized: "Layer inspection"), item.layerInspect.map { $0 ? String(localized: "On") : String(localized: "Off") })
+                        fact(String(localized: "Timelapse"), item.timelapse.map { $0 ? String(localized: "On") : String(localized: "Off") })
+                        fact(String(localized: "Use AMS"), item.useAms.map { $0 ? String(localized: "Yes") : String(localized: "No") })
                     }
                 }
             }
@@ -167,14 +167,14 @@ struct QueueItemDetailView: View {
             do {
                 try await APIClient.shared.startQueueItem(item.id)
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
-                notice = "Started. The scheduler will send it to the printer."
+                notice = String(localized: "Started. The scheduler will send it to the printer.")
                 error = nil
                 await refresh()
             } catch {
                 if let warning = FriendlyError.filamentWarning(error) {
-                    pending = PendingAction(title: "Start anyway?", message: warning, button: "Print anyway") {
+                    pending = PendingAction(title: String(localized: "Start anyway?"), message: warning, button: String(localized: "Print anyway")) {
                         try await APIClient.shared.startQueueItem(item.id, skipFilamentCheck: true)
-                        return "Started without the filament check."
+                        return String(localized: "Started without the filament check.")
                     }
                 } else {
                     UINotificationFeedbackGenerator().notificationOccurred(.error)
@@ -193,7 +193,7 @@ struct QueueItemDetailView: View {
                     .filter { $0.status == "pending" }.sorted { ($0.position ?? 0) < ($1.position ?? 0) }.map(\.id)
                 try await APIClient.shared.reorderQueue([item.id] + pendingIds.filter { $0 != item.id })
                 UINotificationFeedbackGenerator().notificationOccurred(.success)
-                notice = "Moved to the top."
+                notice = String(localized: "Moved to the top.")
                 error = nil
                 await refresh()
             } catch {
@@ -204,21 +204,21 @@ struct QueueItemDetailView: View {
     }
 
     private func confirmCancel() {
-        pending = PendingAction(title: "Cancel this job?", message: "It leaves the queue and moves to history.", button: "Cancel job") {
+        pending = PendingAction(title: String(localized: "Cancel this job?"), message: String(localized: "It leaves the queue and moves to history."), button: String(localized: "Cancel job")) {
             try await APIClient.shared.queueAction(item.id, "cancel")
-            return "Cancelled."
+            return String(localized: "Cancelled.")
         }
     }
 
     private func confirmStop() {
-        pending = PendingAction(title: "Stop this print?", message: "This stops the print on \(item.printerName ?? "the printer").", button: "Stop print") {
+        pending = PendingAction(title: String(localized: "Stop this print?"), message: String(localized: "This stops the print on \(item.printerName ?? String(localized: "the printer"))."), button: String(localized: "Stop print")) {
             try await APIClient.shared.queueAction(item.id, "stop")
-            return "Stop sent."
+            return String(localized: "Stop sent.")
         }
     }
 
     private func confirmDelete() {
-        pending = PendingAction(title: "Remove from history?", message: "\(item.name) is removed from the queue history.", button: "Remove") {
+        pending = PendingAction(title: String(localized: "Remove from history?"), message: String(localized: "\(item.name) is removed from the queue history."), button: String(localized: "Remove")) {
             try await APIClient.shared.removeQueueItem(item.id)
             dismiss()
             return nil
@@ -339,13 +339,27 @@ struct BulkEditSheet: View {
     @EnvironmentObject private var farm: FarmStore
 
     enum ScheduleChoice: String, CaseIterable, Identifiable {
-        case keep = "Leave as is", asap = "As soon as possible", at = "At a set time"
+        case keep, asap, at
         var id: String { rawValue }
+        var title: String {
+            switch self {
+            case .keep: String(localized: "Leave as is")
+            case .asap: String(localized: "As soon as possible")
+            case .at: String(localized: "At a set time")
+            }
+        }
     }
 
     enum ManualChoice: String, CaseIterable, Identifiable {
-        case keep = "Leave as is", on = "Wait for me", off = "Start automatically"
+        case keep, on, off
         var id: String { rawValue }
+        var title: String {
+            switch self {
+            case .keep: String(localized: "Leave as is")
+            case .on: String(localized: "Wait for me")
+            case .off: String(localized: "Start automatically")
+            }
+        }
     }
 
     @State private var target = QueueTarget()
@@ -359,7 +373,7 @@ struct BulkEditSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section { Text("\(ids.count) job\(ids.count == 1 ? "" : "s")").font(.headline) }
+                Section { Text("\(ids.count) jobs").font(.headline) }
                 Section("Printer") {
                     Toggle("Move to a specific printer", isOn: $changePrinter)
                     if changePrinter {
@@ -378,11 +392,11 @@ struct BulkEditSheet: View {
                     }
                 }
                 Section("Start time") {
-                    Picker("Start time", selection: $schedule) { ForEach(ScheduleChoice.allCases) { Text($0.rawValue).tag($0) } }
+                    Picker("Start time", selection: $schedule) { ForEach(ScheduleChoice.allCases) { Text($0.title).tag($0) } }
                     if schedule == .at { ScheduleField(date: $when) }
                 }
                 Section("Manual start") {
-                    Picker("Manual start", selection: $manual) { ForEach(ManualChoice.allCases) { Text($0.rawValue).tag($0) } }
+                    Picker("Manual start", selection: $manual) { ForEach(ManualChoice.allCases) { Text($0.title).tag($0) } }
                 }
                 Text("Only pending jobs you're allowed to edit are changed; the rest are skipped.").font(.footnote).foregroundStyle(Color.textMuted)
                 if let error { Text(error).font(.footnote).foregroundStyle(Color.statusError) }
@@ -419,7 +433,7 @@ struct BulkEditSheet: View {
             let result = try await APIClient.shared.bulkUpdateQueue(ids: ids, patch: patch)
             UINotificationFeedbackGenerator().notificationOccurred(result.updatedCount > 0 ? .success : .warning)
             if result.skippedCount > 0, result.updatedCount == 0 {
-                error = "Nothing changed: \(result.skippedCount) job(s) were skipped (not pending or not yours)."
+                error = String(localized: "Nothing changed: \(result.skippedCount) jobs were skipped (not pending or not yours).")
                 return
             }
             onDone()

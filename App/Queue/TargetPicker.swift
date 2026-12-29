@@ -115,14 +115,14 @@ struct TargetPicker: View {
 
     private var shortfallMessage: String {
         var lines = mapping.shortfalls.map { row -> String in
-            if row.match == .unassigned { return "Slot \(row.need.slotId) (\(row.need.materialName)) is not mapped." }
-            guard let tray = row.tray else { return "No \(row.need.materialName) is loaded for slot \(row.need.slotId)." }
-            return "Slot \(row.need.slotId) needs \(row.need.materialName) but is mapped to \(tray.type)."
+            if row.match == .unassigned { return String(localized: "Slot \(row.need.slotId) (\(row.need.materialName)) is not mapped.") }
+            guard let tray = row.tray else { return String(localized: "No \(row.need.materialName) is loaded for slot \(row.need.slotId).") }
+            return String(localized: "Slot \(row.need.slotId) needs \(row.need.materialName) but is mapped to \(tray.type).")
         }
         lines += mapping.deficits.map(\.text)
         let tail = mapping.shortfalls.isEmpty
-            ? "The spools may run out before the job finishes."
-            : "The job may wait or fail until the right filament is loaded."
+            ? String(localized: "The spools may run out before the job finishes.")
+            : String(localized: "The job may wait or fail until the right filament is loaded.")
         return lines.joined(separator: "\n") + "\n" + tail
     }
 
@@ -154,7 +154,7 @@ struct TargetPicker: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Queue") { attempt() }
+                    Button(String(localized: "Queue (button)", defaultValue: "Queue")) { attempt() }
                         .disabled(saving || (target.printerId == nil && target.targetModel == nil))
                 }
             }

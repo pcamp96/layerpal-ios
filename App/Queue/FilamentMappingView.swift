@@ -85,7 +85,7 @@ struct FilamentMappingSection: View {
             } label: {
                 HStack(spacing: 8) {
                     VStack(alignment: .trailing, spacing: 2) {
-                        Text(row.tray?.label ?? (row.match == .unassigned ? "Not mapped" : "Nothing loaded"))
+                        Text(row.tray?.label ?? (row.match == .unassigned ? String(localized: "Not mapped") : String(localized: "Nothing loaded")))
                             .font(.caption.weight(.medium)).foregroundStyle(.primary).multilineTextAlignment(.trailing)
                         statusText(row)
                     }
@@ -111,7 +111,7 @@ struct FilamentMappingSection: View {
                             UISelectionFeedbackGenerator().selectionChanged()
                             model.pickRack(group: groupId, position: option.position)
                         } label: {
-                            Label(option.eligible ? option.title : "\(option.title) (\(option.reason ?? "unavailable"))",
+                            Label(option.eligible ? option.title : "\(option.title) (\(option.reason ?? String(localized: "unavailable")))",
                                   systemImage: chosen == option.position ? "checkmark" : "circle")
                         }
                         .disabled(!option.eligible)
@@ -121,14 +121,14 @@ struct FilamentMappingSection: View {
                         Button { model.resetRack() } label: { Label("Let the printer assign", systemImage: "wand.and.stars") }
                     }
                 } label: {
-                    Label(chosen.map { "R\($0)" } ?? "Rack", systemImage: "square.grid.3x2")
+                    Label(chosen.map { "R\($0)" } ?? String(localized: "Rack"), systemImage: "square.grid.3x2")
                         .font(.caption2.weight(.semibold))
                         .padding(.horizontal, 7).padding(.vertical, 3)
                         .background(Color.bgRaised, in: Capsule())
                         .foregroundStyle(chosen == nil ? Color.statusWarning : Color.primary)
                 }
                 .accessibilityLabel("Nozzle rack position for slot \(need.slotId)")
-                .accessibilityValue(chosen.map { "Position \($0)" } ?? "Not set")
+                .accessibilityValue(chosen.map { String(localized: "Position \($0)") } ?? String(localized: "Not set"))
             } else {
                 Text("Fixed nozzle").font(.caption2).foregroundStyle(Color.textMuted)
             }
@@ -150,12 +150,12 @@ struct FilamentMappingSection: View {
     }
 
     private func accessibilityStatus(_ row: SlotComparison) -> String {
-        let tray = row.tray?.label ?? "none"
+        let tray = row.tray?.label ?? String(localized: "none")
         switch row.match {
-        case .match: return "\(tray), matches"
-        case .colorDiffers: return "\(tray), colour differs"
-        case .mismatch: return row.tray == nil ? "no matching material loaded" : "\(tray), different material"
-        case .unassigned: return "not mapped"
+        case .match: return String(localized: "\(tray), matches")
+        case .colorDiffers: return String(localized: "\(tray), colour differs")
+        case .mismatch: return row.tray == nil ? String(localized: "no matching material loaded") : String(localized: "\(tray), different material")
+        case .unassigned: return String(localized: "not mapped")
         }
     }
 

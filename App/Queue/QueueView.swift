@@ -39,7 +39,15 @@ struct QueueView: View {
     private let pageSize = 40
 
     enum Segment: String, CaseIterable {
-        case upNext = "Up next", printing = "Printing", history = "History"
+        case upNext, printing, history
+
+        var title: String {
+            switch self {
+            case .upNext: String(localized: "Up next")
+            case .printing: String(localized: "Printing")
+            case .history: String(localized: "History")
+            }
+        }
     }
 
     private var access: QueueAccess { QueueAccess(farm: farm, userId: userId) }
@@ -59,7 +67,7 @@ struct QueueView: View {
         var counts: [Int: (String, Int)] = [:]
         for item in active where item.status == "skipped" && item.errorMessage == printerGateMessage {
             guard let pid = item.printerId else { continue }
-            counts[pid] = (item.printerName ?? "Printer \(pid)", (counts[pid]?.1 ?? 0) + 1)
+            counts[pid] = (item.printerName ?? String(localized: "Printer \(pid)"), (counts[pid]?.1 ?? 0) + 1)
         }
         return counts.map { (id: $0.key, name: $0.value.0, count: $0.value.1) }.sorted { $0.name < $1.name }
     }
@@ -148,21 +156,21 @@ struct QueueView: View {
 
     @ViewBuilder private var gateBanners: some View {
         ForEach(gatedPrinters, id: \.id) { gate in
-            gateRow(text: "\(gate.name): the last print failed, so \(gate.count) queued job\(gate.count == 1 ? " was" : "s were") skipped.") {
-                pending = PendingAction(title: "Resume \(gate.name)?", message: "Clears the failed print's hold and puts the skipped jobs back in the queue.",
-                                        button: "Resume", destructive: false) {
+            gateRow(text: String(localized: "\(gate.name): the last print failed, so \(gate.count) queued jobs were skipped.")) {
+                pending = PendingAction(title: String(localized: "Resume \(gate.name)?"), message: String(localized: "Clears the failed print's hold and puts the skipped jobs back in the queue."),
+                                        button: String(localized: "Resume"), destructive: false) {
                     let r = try await APIClient.shared.resumePrinterQueue(gate.id)
-                    return "Resumed \(gate.name): \(r.restored ?? 0) job(s) restored."
+                    return String(localized: "Resumed \(gate.name): \(r.restored ?? 0) jobs restored.")
                 }
             }
         }
         ForEach(gatedModels, id: \.model) { gate in
             let name = Printer.modelNames[gate.model] ?? gate.model
-            gateRow(text: "\(gate.count) \"Any \(name)\" job\(gate.count == 1 ? " is" : "s are") waiting: the last print failed on every free \(name).") {
-                pending = PendingAction(title: "Resume \(name) jobs?", message: "Clears the failed-print hold on every \(name) printer.",
-                                        button: "Resume", destructive: false) {
+            gateRow(text: String(localized: "\(gate.count) \"Any \(name)\" jobs are waiting: the last print failed on every free \(name).")) {
+                pending = PendingAction(title: String(localized: "Resume \(name) jobs?"), message: String(localized: "Clears the failed-print hold on every \(name) printer."),
+                                        button: String(localized: "Resume"), destructive: false) {
                     _ = try await APIClient.shared.resumeModelQueue(gate.model)
-                    return "Resumed \(name) queue."
+                    return String(localized: "Resumed \(name) queue.")
                 }
             }
         }
@@ -259,17 +267,17 @@ struct QueueView: View {
         switch s {
         case .upNext: n = pendingItems.count
         case .printing: n = active.filter { $0.status == "printing" }.count
-        case .history: return historyTotal > 0 ? "\(s.rawValue) \(historyTotal)" : s.rawValue
+        case .history: return historyTotal > 0 ? "\(s.title) \(historyTotal)" : s.title
         }
-        return n > 0 ? "\(s.rawValue) \(n)" : s.rawValue
+        return n > 0 ? "\(s.title) \(n)" : s.title
     }
 
     private var emptyTitle: String {
-        switch segment { case .upNext: "Queue is empty"; case .printing: "Nothing printing from the queue"; case .history: "No history yet" }
+        switch segment { case .upNext: String(localized: "Queue is empty"); case .printing: String(localized: "Nothing printing from the queue"); case .history: String(localized: "No history yet") }
     }
 
     private var emptyMessage: String {
-        segment == .upNext && farm.canQueue ? "Tap + to queue a print from your library or past prints." : ""
+        segment == .upNext && farm.canQueue ? String(localized: "Tap + to queue a print from your library or past prints.") : ""
     }
 
     // MARK: Row actions
@@ -309,47 +317,47 @@ struct QueueView: View {
     }
 
     private func confirmCancel(_ item: QueueItem) {
-        pending = PendingAction(title: "Cancel \(item.name)?", message: "It leaves the queue and moves to history.", button: "Cancel job") {
+        pending = PendingAction(title: String(localized: "Cancel \(item.name)?"), message: String(localized: "It leaves the queue and moves to history."), button: String(localized: "Cancel job")) {
             try await APIClient.shared.queueAction(item.id, "cancel")
             return nil
         }
     }
 
     private func confirmStop(_ item: QueueItem) {
-        pending = PendingAction(title: "Stop \(item.name)?", message: "This stops the print on \(item.printerName ?? "the printer").", button: "Stop print") {
+        pending = PendingAction(title: String(localized: "Stop \(item.name)?"), message: String(localized: "This stops the print on \(item.printerName ?? String(localized: "the printer"))."), button: String(localized: "Stop print")) {
             try await APIClient.shared.queueAction(item.id, "stop")
             return nil
         }
     }
 
     private func confirmRemove(_ item: QueueItem) {
-        pending = PendingAction(title: "Remove from history?", message: "\(item.name) is removed from the queue history.", button: "Remove") {
+        pending = PendingAction(title: String(localized: "Remove from history?"), message: String(localized: "\(item.name) is removed from the queue history."), button: String(localized: "Remove")) {
             let deleted = try await APIClient.shared.removeQueueItem(item.id)
-            return deleted ? nil : "Kept as cancelled: it is the last run of its batch."
+            return deleted ? nil : String(localized: "Kept as cancelled: it is the last run of its batch.")
         }
     }
 
     private func confirmBulkCancel() {
         let ids = Array(selected)
-        pending = PendingAction(title: "Cancel \(ids.count) job\(ids.count == 1 ? "" : "s")?", message: "Pending jobs leave the queue. Others are skipped.",
-                                button: "Cancel \(ids.count)") {
+        pending = PendingAction(title: String(localized: "Cancel \(ids.count) jobs?"), message: String(localized: "Pending jobs leave the queue. Others are skipped."),
+                                button: String(localized: "Cancel \(ids.count)")) {
             var failed = 0
             for id in ids {
                 do { try await APIClient.shared.queueAction(id, "cancel") } catch { failed += 1 }
             }
             selecting = false
             selected = []
-            return failed == 0 ? "Cancelled \(ids.count)." : "Cancelled \(ids.count - failed); \(failed) could not be cancelled."
+            return failed == 0 ? String(localized: "Cancelled \(ids.count).") : String(localized: "Cancelled \(ids.count - failed); \(failed) could not be cancelled.")
         }
     }
 
     private func confirmClearHistory() {
         let status = historyStatus
-        pending = PendingAction(title: "Clear \(status.map { "\($0) " } ?? "")history?",
-                                message: "Removes every history entry matching this filter (\(historyTotal)). A batch's last run is kept as cancelled.",
-                                button: "Clear history") {
+        pending = PendingAction(title: clearHistoryTitle(status),
+                                message: String(localized: "Removes every history entry matching this filter (\(historyTotal)). A batch's last run is kept as cancelled."),
+                                button: String(localized: "Clear history")) {
             let r = try await APIClient.shared.clearQueueHistory(status: status)
-            return "Cleared \(r.cleared)\(r.kept > 0 ? ", kept \(r.kept) for their batch" : "")."
+            return r.kept > 0 ? String(localized: "Cleared \(r.cleared), kept \(r.kept) for their batch.") : String(localized: "Cleared \(r.cleared).")
         }
     }
 
@@ -361,7 +369,7 @@ struct QueueView: View {
                 error = nil
             } catch {
                 if let warning = FriendlyError.filamentWarning(error) {
-                    pending = PendingAction(title: "Start anyway?", message: warning, button: "Print anyway") {
+                    pending = PendingAction(title: String(localized: "Start anyway?"), message: warning, button: String(localized: "Print anyway")) {
                         try await APIClient.shared.startQueueItem(item.id, skipFilamentCheck: true)
                         return nil
                     }
@@ -415,6 +423,16 @@ struct QueueView: View {
         }
     }
 
+    private func clearHistoryTitle(_ status: String?) -> String {
+        switch status {
+        case "completed": String(localized: "Clear completed history?")
+        case "failed": String(localized: "Clear failed history?")
+        case "skipped": String(localized: "Clear skipped history?")
+        case "cancelled": String(localized: "Clear cancelled history?")
+        default: String(localized: "Clear history?")
+        }
+    }
+
     // MARK: Loading
 
     private func loadAll() async {
@@ -453,21 +471,21 @@ struct QueueStatusPill: View {
         switch item.status {
         case "pending":
             if item.filamentShort == true {
-                Pill(text: "Short on filament", tint: .statusWarning)
+                Pill(text: String(localized: "Short on filament"), tint: .statusWarning)
             } else if let reason = item.waitingReason, !reason.isEmpty {
                 Pill(text: reason, tint: .statusWarning)
             } else if let when = item.scheduledTime, when > Date() {
                 Pill(text: when.formatted(date: .abbreviated, time: .shortened), tint: .textSecondary, systemImage: "calendar")
             } else if item.manualStart == true {
-                Pill(text: "Waiting for start", tint: .textSecondary)
+                Pill(text: String(localized: "Waiting for start"), tint: .textSecondary)
             } else {
-                Pill(text: "Queued", tint: .textSecondary)
+                Pill(text: String(localized: "Queued"), tint: .textSecondary)
             }
-        case "printing": Pill(text: "Printing", tint: .accentTeal)
-        case "completed": Pill(text: "Done", tint: .accentTeal)
-        case "failed": Pill(text: "Failed", tint: .statusError)
-        case "skipped": Pill(text: "Skipped", tint: .statusWarning)
-        case "cancelled": Pill(text: "Cancelled", tint: .textMuted)
+        case "printing": Pill(text: String(localized: "Printing"), tint: .accentTeal)
+        case "completed": Pill(text: String(localized: "Done"), tint: .accentTeal)
+        case "failed": Pill(text: String(localized: "Failed"), tint: .statusError)
+        case "skipped": Pill(text: String(localized: "Skipped"), tint: .statusWarning)
+        case "cancelled": Pill(text: String(localized: "Cancelled"), tint: .textMuted)
         default: Pill(text: item.status.capitalized)
         }
     }
@@ -518,7 +536,15 @@ struct AddJobSheet: View {
     @State private var recent: [Archive] = []
     @State private var choice: Choice?
 
-    enum Source: String, CaseIterable { case recent = "Past prints", library = "Library" }
+    enum Source: String, CaseIterable { case recent, library
+
+        var title: String {
+            switch self {
+            case .recent: String(localized: "Past prints")
+            case .library: String(localized: "Library")
+            }
+        }
+    }
 
     struct Choice: Identifiable {
         let id = UUID()
@@ -548,7 +574,7 @@ struct AddJobSheet: View {
             }
             .safeAreaInset(edge: .top) {
                 Picker("Source", selection: $source) {
-                    ForEach(Source.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                    ForEach(Source.allCases, id: \.self) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 .padding(.horizontal)
@@ -621,10 +647,10 @@ struct TargetChoiceSection: View {
     var body: some View {
         Section("Printer") {
             if allowNoChange {
-                row(label: "Leave as is", subtitle: nil, selected: noChangeSelected) { onNoChange?() }
+                row(label: String(localized: "Leave as is"), subtitle: nil, selected: noChangeSelected) { onNoChange?() }
             }
             if let model, !model.isEmpty {
-                row(label: "Any \(Printer.modelNames[model] ?? model)", subtitle: "First one that's free",
+                row(label: String(localized: "Any \(Printer.modelNames[model] ?? model)"), subtitle: String(localized: "First one that's free"),
                     selected: !noChangeSelected && target.printerId == nil && target.targetModel != nil) {
                     target = QueueTarget(printerId: nil, targetModel: model)
                 }
@@ -635,7 +661,7 @@ struct TargetChoiceSection: View {
                 }
             }
             if allowUnassigned {
-                row(label: "Unassigned", subtitle: "Pick a printer later",
+                row(label: String(localized: "Unassigned"), subtitle: String(localized: "Pick a printer later"),
                     selected: !noChangeSelected && target.printerId == nil && target.targetModel == nil) {
                     target = QueueTarget(printerId: nil, targetModel: nil)
                 }
@@ -669,7 +695,7 @@ struct ScheduleField: View {
         Toggle("Start at a set time", isOn: $enabled)
             .onChange(of: enabled) { _, on in date = on ? value : nil }
         if enabled {
-            DatePicker("Start", selection: $value, in: Date()...)
+            DatePicker(String(localized: "Start (date)", defaultValue: "Start"), selection: $value, in: Date()...)
                 .onChange(of: value) { _, v in date = v }
         }
     }

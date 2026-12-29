@@ -100,11 +100,11 @@ enum NozzleRack {
             var reason: String?
             if !eligible {
                 if slot == nil || slot?.isEmpty == true {
-                    reason = "No nozzle in this position."
+                    reason = String(localized: "No nozzle in this position.")
                 } else {
                     let held = describe(diameter, type)
                     let needed = describe(group.nozzleDiameter, group.volumeType)
-                    reason = "Has a \(held) nozzle; this filament needs \(needed)."
+                    reason = String(localized: "Has a \(held) nozzle; this filament needs \(needed).")
                 }
             }
             return RackPositionOption(position: position, diameter: diameter, nozzleType: type, eligible: eligible, reason: reason)
@@ -154,6 +154,6 @@ enum NozzleRack {
 
     private static func describe(_ diameter: String, _ kind: String) -> String {
         let parts = [diameter.isEmpty ? "" : "\(diameter) mm", kind].filter { !$0.isEmpty }
-        return parts.isEmpty ? "an unknown size" : parts.joined(separator: " ")
+        return parts.isEmpty ? String(localized: "an unknown size") : parts.joined(separator: " ")
     }
 }

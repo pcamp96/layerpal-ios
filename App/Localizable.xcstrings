@@ -1,0 +1,5163 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {},
+    "–" : {},
+    "· %@" : {},
+    "· %lld/%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "· %1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "{%@}" : {},
+    "/ %lld°" : {},
+    "/mnt/models" : {},
+    "#%lld" : {},
+    "%@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "%@ · %@%%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@%%"
+          }
+        }
+      }
+    },
+    "%@ · %lld file%@ changed" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$lld file%3$@ changed"
+          }
+        }
+      }
+    },
+    "%@ (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "%@ (%lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (%2$lld)"
+          }
+        }
+      }
+    },
+    "%@ %lld%%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$lld%%"
+          }
+        }
+      }
+    },
+    "%@ → %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ → %2$@"
+          }
+        }
+      }
+    },
+    "%@ becomes a new active project with its parts list copied and nothing acquired yet." : {},
+    "%@ drops out of the statistics. The archive itself is not touched." : {},
+    "%@ goes to the trash and can be restored until it is purged. Files in linked external folders are removed immediately." : {},
+    "%@ has none stored for a %@ mm nozzle." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ has none stored for a %2$@ mm nozzle."
+          }
+        }
+      }
+    },
+    "%@ has spools assigned, so Bambuddy will refuse." : {},
+    "%@ history" : {},
+    "%@ in %lld spool%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ in %2$lld spool%3$@"
+          }
+        }
+      }
+    },
+    "%@ is printing. Cutting power will ruin the print and can damage the printer or leave filament in the hotend." : {},
+    "%@ is removed from the queue history." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ wird aus dem Verlauf der Warteschlange entfernt."
+          }
+        }
+      }
+    },
+    "%@ left" : {},
+    "%@ link actions" : {},
+    "%@ mm" : {},
+    "%@ nozzle%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ nozzle%2$@"
+          }
+        }
+      }
+    },
+    "%@ of %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@"
+          }
+        }
+      }
+    },
+    "%@ per kg" : {},
+    "%@ power" : {},
+    "%@ presets belong to your own Bambuddy account. Bambuddy doesn't let this app's API key read them, so sign in to see them." : {},
+    "%@ settings" : {},
+    "%@ slot %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ Slot %2$lld"
+          }
+        }
+      }
+    },
+    "%@ to %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ to %2$@"
+          }
+        }
+      }
+    },
+    "%@ uses your own server sign-in. LayerPal keeps the session on this iPhone, never your password." : {},
+    "%@ will be cancelled. This can't be undone." : {},
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@, %@, K %@, %@ nozzle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@, K %3$@, %4$@ nozzle"
+          }
+        }
+      }
+    },
+    "%@, %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$lld"
+          }
+        }
+      }
+    },
+    "%@, colour differs" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, Farbe weicht ab"
+          }
+        }
+      }
+    },
+    "%@, different material" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, anderes Material"
+          }
+        }
+      }
+    },
+    "%@, matches" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, passt"
+          }
+        }
+      }
+    },
+    "%@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "%@: %@ left of %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@ left of %3$@"
+          }
+        }
+      }
+    },
+    "%@: needs %@, loaded %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: benötigt %2$@, geladen %3$@"
+          }
+        }
+      }
+    },
+    "%@: the last print failed, so %lld queued jobs were skipped." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: Der letzte Druck ist fehlgeschlagen, daher %#@jobs@ übersprungen."
+          },
+          "substitutions" : {
+            "jobs" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "wurde %arg wartender Auftrag"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "wurden %arg wartende Aufträge"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: the last print failed, so %#@jobs@ skipped."
+          },
+          "substitutions" : {
+            "jobs" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg queued job was"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg queued jobs were"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%@: this job uses %@, but the backup spools of this material on that nozzle only have %@ between them." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: Der Auftrag braucht %2$@, die Ersatzspulen dieses Materials an dieser Düse haben zusammen aber nur %3$@."
+          }
+        }
+      }
+    },
+    "%@: this job uses %@, but the spool only has %@ left." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: Der Auftrag braucht %2$@, auf der Spule sind aber nur noch %3$@."
+          }
+        }
+      }
+    },
+    "%@?" : {},
+    "%@…" : {},
+    "%lld" : {},
+    "%lld \"Any %@\" jobs are waiting: the last print failed on every free %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@jobs@: Der letzte Druck ist auf jedem freien %3$@ fehlgeschlagen."
+          },
+          "substitutions" : {
+            "jobs" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Auftrag für „beliebiger %2$@“ wartet"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Aufträge für „beliebiger %2$@“ warten"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@jobs@ waiting: the last print failed on every free %3$@."
+          },
+          "substitutions" : {
+            "jobs" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg \"Any %2$@\" job is"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg \"Any %2$@\" jobs are"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld %2$@"
+          }
+        }
+      }
+    },
+    "%lld already added, hidden." : {},
+    "%lld archive%@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld archive%2$@ · %3$@"
+          }
+        }
+      }
+    },
+    "%lld cancelled" : {},
+    "%lld columns" : {},
+    "%lld dpi" : {},
+    "%lld failed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld fehlgeschlagen"
+          }
+        }
+      }
+    },
+    "%lld filament%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld filament%2$@"
+          }
+        }
+      }
+    },
+    "%lld file%@ · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld file%2$@ · %3$@"
+          }
+        }
+      }
+    },
+    "%lld file%@ couldn't be read." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld file%2$@ couldn't be read."
+          }
+        }
+      }
+    },
+    "%lld file%@, %lld object%@ in total." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld file%2$@, %3$lld object%4$@ in total."
+          }
+        }
+      }
+    },
+    "%lld files" : {},
+    "%lld g" : {},
+    "%lld group%@ of duplicate prints can be merged" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld group%2$@ of duplicate prints can be merged"
+          }
+        }
+      }
+    },
+    "%lld jobs" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Auftrag"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Aufträge"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld job"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld jobs"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld labels per sheet" : {},
+    "%lld models" : {},
+    "%lld ms" : {},
+    "%lld notifications" : {},
+    "%lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld skipped" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld skipped"
+          }
+        }
+      }
+    },
+    "%lld pending" : {},
+    "%lld percent" : {},
+    "%lld permissions · %lld users" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld permissions · %2$lld users"
+          }
+        }
+      }
+    },
+    "%lld plates" : {},
+    "%lld print%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld print%2$@"
+          }
+        }
+      }
+    },
+    "%lld printers" : {},
+    "%lld printing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld im Druck"
+          }
+        }
+      }
+    },
+    "%lld prints" : {},
+    "%lld prints in %lld periods" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld prints in %2$lld periods"
+          }
+        }
+      }
+    },
+    "%lld profile%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld profile%2$@"
+          }
+        }
+      }
+    },
+    "%lld queued" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld wartend"
+          }
+        }
+      }
+    },
+    "%lld recent log lines captured, with known secrets redacted by the server. Your email goes to the developers so they can reply." : {},
+    "%lld restored · %lld skipped%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld restored · %2$lld skipped%3$@"
+          }
+        }
+      }
+    },
+    "%lld rows had errors and were left out" : {},
+    "%lld selected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ausgewählt"
+          }
+        }
+      }
+    },
+    "%lld skipped" : {},
+    "%lld spool types. Weights are the empty spool, in grams." : {},
+    "%lld spool%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld spool%2$@"
+          }
+        }
+      }
+    },
+    "%lld successful, %lld failed" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld successful, %2$lld failed"
+          }
+        }
+      }
+    },
+    "%lld unread" : {},
+    "%lld waiting" : {},
+    "%lld-%lld°C" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld-%2$lld°C"
+          }
+        }
+      }
+    },
+    "%lld/%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld/%2$lld"
+          }
+        }
+      }
+    },
+    "%lld/%lld done" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld/%2$lld fertig"
+          }
+        }
+      }
+    },
+    "%lld/%lld done · %lld still to queue" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld/%2$lld fertig · %3$lld noch einzureihen"
+          }
+        }
+      }
+    },
+    "%lld/200" : {},
+    "%lld/2000" : {},
+    "%lld%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld%2$@"
+          }
+        }
+      }
+    },
+    "%lld%%" : {},
+    "%lld%% of %lld plates" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld%% of %2$lld plates"
+          }
+        }
+      }
+    },
+    "%lld°" : {},
+    "%llda" : {},
+    "%lldh printed" : {},
+    "%lldp" : {},
+    "•" : {},
+    "°C" : {},
+    "0" : {},
+    "1 column" : {},
+    "1. Scan this code" : {},
+    "1. Share the .crt file to the computer your slicer (Bambu Studio or OrcaSlicer) runs on, for example with AirDrop or Files." : {},
+    "1. Start recording" : {},
+    "2. Add it to that computer's trusted root certificates, or to the slicer's own certificate list if it has one." : {},
+    "2. Enter the code it shows" : {},
+    "2. Reproduce the problem" : {},
+    "3. Restart the slicer, then add the virtual printer by its IP address and access code (or let it appear through discovery on the same network)." : {},
+    "3. Stop and describe what happened" : {},
+    "6-digit code" : {},
+    "7 days" : {},
+    "8-character backup code" : {},
+    "12 hour" : {},
+    "12a" : {},
+    "12p" : {},
+    "24 hour" : {},
+    "30 days" : {},
+    "A backup is running…" : {},
+    "A cost center has either a monthly or a total budget, not both." : {},
+    "A delivery time of 0 uses the server's global setting." : {},
+    "A filament track switch is fitted. Choose which nozzle to feed." : {},
+    "A folder linked to a project feeds the project's file list, and prints from it count toward the project." : {},
+    "A full backup includes the database, archives and settings. A folder the server can't write to otherwise only fails hours later." : {},
+    "A group left with one file is dissolved." : {},
+    "A key can never do more than the account that creates it. Admin actions (printers, users, settings) always need a signed-in admin, never a key." : {},
+    "A large Z move can drive the nozzle into the bed. The printer does not stop at its travel limits." : {},
+    "A limited key only sees and controls these printers, whatever else it's allowed to do." : {},
+    "A pipeline bundles printer, process and filament profiles so one tap slices and queues a file." : {},
+    "A print is running. Changing the airduct mode changes how the chamber is cooled or heated." : {},
+    "A slot is mapped to a different material. It will print that way, so the filament check is skipped." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Slot ist einem anderen Material zugeordnet. So wird gedruckt, die Filamentprüfung entfällt daher."
+          }
+        }
+      }
+    },
+    "A target printer is optional. With one, this virtual printer uses that printer's access code, so the two always match." : {},
+    "A4" : {},
+    "About" : {},
+    "About %lld days left, empty around %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "About %1$lld days left, empty around %2$@"
+          }
+        }
+      }
+    },
+    "Access" : {},
+    "Access code" : {},
+    "Access code (8 characters)" : {},
+    "Access code (blank keeps current)" : {},
+    "Access codes are exactly 8 characters (%lld/8)." : {},
+    "Access token" : {},
+    "Access token (blank keeps saved)" : {},
+    "Account" : {},
+    "Accuracy" : {},
+    "Acquired %@" : {},
+    "Active" : {},
+    "Activity" : {},
+    "Add" : {},
+    "Add %@" : {},
+    "Add a filament, or load Bambuddy's default list from the menu." : {},
+    "Add a slice" : {},
+    "Add a spool type, or reset to Bambuddy's defaults from the menu." : {},
+    "Add a spool with the plus button." : {},
+    "Add another slice" : {},
+    "Add external link" : {},
+    "Add filament" : {},
+    "Add group" : {},
+    "Add link" : {},
+    "Add links in Bambuddy's Settings." : {},
+    "Add maintenance type" : {},
+    "Add manual print charge" : {},
+    "Add member" : {},
+    "Add ntfy, Pushover, Telegram, Discord and more with +." : {},
+    "Add part" : {},
+    "Add plugs in Bambuddy's Settings." : {},
+    "Add printer" : {},
+    "Add printers" : {},
+    "Add provider" : {},
+    "Add sensor" : {},
+    "Add spool" : {},
+    "Add spool type" : {},
+    "Add supplier" : {},
+    "Add to catalog" : {},
+    "Add to queue" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Druck einreihen"
+          }
+        }
+      }
+    },
+    "Add to shopping list" : {},
+    "Add unknown RFID spools automatically" : {},
+    "Add user" : {},
+    "Add user or group" : {},
+    "Add variable to message" : {},
+    "Add variable to title" : {},
+    "Add your first printer with the + button." : {},
+    "Add your Manyfold address and OAuth client to browse and import its models." : {},
+    "Added" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinzugefügt"
+          }
+        }
+      }
+    },
+    "Added by" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinzugefügt von"
+          }
+        }
+      }
+    },
+    "Added by %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinzugefügt von %@"
+          }
+        }
+      }
+    },
+    "Added to the queue." : {},
+    "Address" : {},
+    "Adjust a wallet" : {},
+    "Admin" : {},
+    "Admins can review and revoke any user's tokens, handy if one leaks." : {},
+    "Admins only" : {},
+    "AI detection and print options" : {},
+    "Airduct mode" : {},
+    "Alert" : {},
+    "Alert above" : {},
+    "Alert below" : {},
+    "Alert thresholds" : {},
+    "Alert when" : {},
+    "All" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle"
+          }
+        }
+      }
+    },
+    "All brands" : {},
+    "All checks passed" : {},
+    "All items disabled" : {},
+    "All locations" : {},
+    "All materials" : {},
+    "All plates" : {},
+    "All printers" : {},
+    "All states" : {},
+    "All statuses" : {},
+    "All users" : {},
+    "Allow controlling printers and the queue" : {},
+    "Allow insecure HTTP" : {},
+    "Allow sign-in" : {},
+    "Already skipped" : {},
+    "Also remove from statistics" : {},
+    "Amount" : {},
+    "Amounts are always positive; the type decides the direction." : {},
+    "Amounts are signed: charges are negative, deposits positive. Balances are recalculated." : {},
+    "AMS" : {},
+    "AMS %@ over the last %lld hours" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "AMS %1$@ over the last %2$lld hours"
+          }
+        }
+      }
+    },
+    "AMS unit" : {},
+    "An admin connects it in Bambuddy's Settings, then it shows up here." : {},
+    "An inactive printer is disconnected and hidden from the farm." : {},
+    "an unknown size" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "unbekannter Größe"
+          }
+        }
+      }
+    },
+    "Announcements" : {},
+    "Another location" : {},
+    "Any %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beliebiger %@"
+          }
+        }
+      }
+    },
+    "Any %@ · %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beliebiger %1$@ · %2$@"
+          }
+        }
+      }
+    },
+    "Any printer" : {},
+    "Any printer of a model" : {},
+    "Any status" : {},
+    "Any time" : {},
+    "Anything using this key stops working immediately. This can't be undone." : {},
+    "Anything using this token loses camera access immediately. This can't be undone." : {},
+    "API key" : {},
+    "API key (bb_…)" : {},
+    "App settings" : {},
+    "Applies to local profiles, which say which printers they fit." : {},
+    "Applies to new sign-ins, including this app's admin session." : {},
+    "Apply" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anwenden"
+          }
+        }
+      }
+    },
+    "Archive" : {},
+    "Archive %lld left alone (%@)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Archive %1$lld left alone (%2$@)."
+          }
+        }
+      }
+    },
+    "Archive all" : {},
+    "Archive all %lld files?" : {},
+    "Archive all…" : {},
+    "Archive file" : {},
+    "Archive this spool?" : {},
+    "Archived" : {},
+    "Archived spools can't be loaded." : {},
+    "Archiving" : {},
+    "Area" : {},
+    "As soon as possible" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So bald wie möglich"
+          }
+        }
+      }
+    },
+    "Ask an admin to create one so slicers can send prints straight to it." : {},
+    "Asking %@…" : {},
+    "Asking the printer…" : {},
+    "Assign" : {},
+    "Assign %@ to %@?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Assign %1$@ to %2$@?"
+          }
+        }
+      }
+    },
+    "Assign anyway" : {},
+    "Assign by QR" : {},
+    "Assign spool…" : {},
+    "Assign to printer slot" : {},
+    "Assigned" : {},
+    "Assigned spool %@" : {},
+    "Assigning to %@" : {},
+    "At a set time" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu einer bestimmten Zeit"
+          }
+        }
+      }
+    },
+    "Attach a screenshot" : {},
+    "Attach camera snapshot" : {},
+    "Attached screenshot" : {},
+    "Authenticator" : {},
+    "Authenticator app" : {},
+    "Authenticator code" : {},
+    "Auto" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch"
+          }
+        }
+      }
+    },
+    "Auto arrange" : {},
+    "Auto home all axes" : {},
+    "Auto orient" : {},
+    "Auto orient rotates models and auto arrange moves them, so leave both off for a layout you set on purpose. Slice as designed uses the file's own settings and only makes sense when the printer matches the design." : {},
+    "Auto orient rotates models and auto arrange repositions them on the plate." : {},
+    "Auto-archive finished prints" : {},
+    "Auto-archive prints" : {},
+    "Auto-deletes %@" : {},
+    "Auto-detect" : {},
+    "Auto-dispatch" : {},
+    "Automatic" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch"
+          }
+        }
+      }
+    },
+    "Automatic archive purge" : {},
+    "Automatic picks use the spool with the least filament left when several match (a Bambuddy setting)." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passen mehrere Spulen, nimmt die Automatik die mit dem geringsten Rest (eine Bambuddy-Einstellung)."
+          }
+        }
+      }
+    },
+    "Automatic sync pushes AMS changes to Spoolman as they happen. Manual waits for you to sync below." : {},
+    "Back to the report" : {},
+    "Back up and push" : {},
+    "Backup" : {},
+    "Backup codes" : {},
+    "Backup codes left" : {},
+    "Backup type" : {},
+    "Backups" : {},
+    "Backups enabled" : {},
+    "Backups on %@" : {},
+    "Backups on the server" : {},
+    "Bal %@" : {},
+    "Balance" : {},
+    "Balances track costs. Printing is limited only by the cost center's budget." : {},
+    "Bambu / Orca Cloud profiles" : {},
+    "Bambu account email" : {},
+    "Bambu Cloud" : {},
+    "Bambu firmware ignores its travel limits for moves sent from an app, so a jog can drive the toolhead or bed past the end of its range and cause a collision. Check the printer before every move, and keep everything clear." : {},
+    "Bambu is asking this network to pass a captcha, so no password will work right now. Try again later, or sign in from Bambuddy on a different network." : {},
+    "Bambuddy adds its starter list of filaments to the catalog." : {},
+    "Bambuddy can't widen a limited key back to every printer. Select all of them, or make a new key." : {},
+    "Bambuddy commits the selected data to %@ and pushes it." : {},
+    "Bambuddy couldn't reach the printer's storage." : {},
+    "Bambuddy does this in the background, so you can close this screen. Keep the printer idle and powered on." : {},
+    "Bambuddy downloads the firmware and copies it to the printer's SD card. You then finish the update on the printer's screen." : {},
+    "Bambuddy forgets the cloud token. Cloud presets stay unavailable until you sign in again." : {},
+    "Bambuddy forgets the Orca Cloud token. You can revoke it on Orca Cloud too." : {},
+    "Bambuddy forgets the repository, branch, token and schedule." : {},
+    "Bambuddy forwards it to its developers as a public GitHub issue. Check the text%@ for anything private. Limited to 5 reports per hour." : {},
+    "Bambuddy generates a password and emails it to the user." : {},
+    "Bambuddy has no Bambu Cloud sign-in, so imports will fail. Sign in to Bambu Cloud in Bambuddy's settings first." : {},
+    "Bambuddy has no slicer presets. Import presets in Bambuddy's Profiles page first." : {},
+    "Bambuddy internal address" : {},
+    "Bambuddy is running in Docker, where multicast discovery doesn't work. It will probe each address on the subnet." : {},
+    "Bambuddy keeps the preset name for the slot and preselects it next time. Needs your admin sign-in." : {},
+    "Bambuddy listens for printers announcing themselves for 10 seconds. Printers must be on the same network as the server, with LAN mode on." : {},
+    "Bambuddy only lets administrators register connected apps." : {},
+    "Bambuddy returned no profiles for this slot. Check the slicer and cloud sign-in in Bambuddy." : {},
+    "Bambuddy runs this on a schedule. Minimum 7 days." : {},
+    "Bambuddy slices the file with %@, then queues one print per copy. %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Bambuddy slices the file with %1$@, then queues one print per copy. %2$@."
+          }
+        }
+      }
+    },
+    "Bambuddy starts the drying cycle when the time comes, even if LayerPal is closed. If the printer is busy or offline it waits and retries." : {},
+    "Bambuddy stops talking to Spoolman until you connect again. Your spools stay in Spoolman." : {},
+    "Bambuddy voids the entry and rebuilds the balances. This can't be undone." : {},
+    "Bambuddy will delete archives older than %lld days on its own%@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Bambuddy will delete archives older than %1$lld days on its own%2$@."
+          }
+        }
+      }
+    },
+    "Bambuddy will move library files older than %lld days to the trash on its own." : {},
+    "Bambuddy will treat this spool as unused." : {},
+    "Bambuddy won't delete the last admin." : {},
+    "Bambuddy's Bambu Cloud sign-in expired. Sign in again in Bambuddy's settings before importing." : {},
+    "Batch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serie"
+          }
+        }
+      }
+    },
+    "Batch into one daily message" : {},
+    "Batches" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serien"
+          }
+        }
+      }
+    },
+    "Bed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Druckbett"
+          }
+        }
+      }
+    },
+    "Bed levelling" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bettnivellierung"
+          }
+        }
+      }
+    },
+    "Bed maximum" : {},
+    "Bed minimum" : {},
+    "Bed type" : {},
+    "Before you start" : {},
+    "Behavior" : {},
+    "Beta releases can be less stable. This also decides which release Bambuddy installs." : {},
+    "Binary sensors (door, window, leak) and numeric sensors (temperature, humidity, battery) are supported." : {},
+    "Bind a Home Assistant entity to a printer with +." : {},
+    "Bind a Home Assistant entity to a storage location with +." : {},
+    "Bind IP" : {},
+    "Black and white printer" : {},
+    "Block prints while alerting" : {},
+    "Both nozzles are saved in one command." : {},
+    "Bound to" : {},
+    "Branch" : {},
+    "Brand" : {},
+    "Brand (optional)" : {},
+    "Budget" : {},
+    "Built in" : {},
+    "Built-in" : {},
+    "Built-in filaments" : {},
+    "Built-in groups can't be renamed, deleted or have their permissions changed. You can still manage who belongs to them." : {},
+    "Built-in types are hidden, and \"Restore built-in types\" brings them back." : {},
+    "Bulk actions" : {},
+    "by %@" : {},
+    "Calendar" : {},
+    "Calibration" : {},
+    "Calibration is disabled while a print is running." : {},
+    "Callback URL" : {},
+    "Cam Wall" : {},
+    "Camera" : {},
+    "Camera snapshot with the detection area outlined" : {},
+    "Camera stream" : {},
+    "Camera unavailable" : {},
+    "Camera wall" : {},
+    "Can print" : {},
+    "Can't be imported" : {},
+    "Can't load yet" : {},
+    "Can't reach your server" : {},
+    "Cancel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        }
+      }
+    },
+    "Cancel %@?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ abbrechen?"
+          }
+        }
+      }
+    },
+    "Cancel %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld abbrechen"
+          }
+        }
+      }
+    },
+    "Cancel %lld jobs?" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Auftrag abbrechen?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Aufträge abbrechen?"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Cancel %lld job?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Cancel %lld jobs?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Cancel batch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serie abbrechen"
+          }
+        }
+      }
+    },
+    "Cancel job" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auftrag abbrechen"
+          }
+        }
+      }
+    },
+    "Cancel jobs" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufträge abbrechen"
+          }
+        }
+      }
+    },
+    "Cancel run" : {},
+    "Cancel schedule" : {},
+    "Cancel scheduled drying" : {},
+    "Cancel the whole batch?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die ganze Serie abbrechen?"
+          }
+        }
+      }
+    },
+    "Cancel this job?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesen Auftrag abbrechen?"
+          }
+        }
+      }
+    },
+    "Cancel this run?" : {},
+    "Cancelled" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgebrochen"
+          }
+        }
+      }
+    },
+    "Cancelled %lld; %lld could not be cancelled." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld abgebrochen; %2$lld ließen sich nicht abbrechen."
+          }
+        }
+      }
+    },
+    "Cancelled %lld." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld abgebrochen."
+          }
+        }
+      }
+    },
+    "Cancelled." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgebrochen."
+          }
+        }
+      }
+    },
+    "Captures one frame from the printer's built-in camera. Takes up to 15 seconds. The printer's camera allows one viewer, so close any live view first." : {},
+    "Cards" : {},
+    "Category" : {},
+    "Chamber light with camera" : {},
+    "Change" : {},
+    "Change password" : {},
+    "Change server or sign in again" : {},
+    "Change the target printer's access code to change this one." : {},
+    "Check again" : {},
+    "Check for server updates" : {},
+    "Check for updates automatically" : {},
+    "Check printer firmware" : {},
+    "Check the filament" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filament prüfen"
+          }
+        }
+      }
+    },
+    "Check the printer" : {},
+    "Checking the file" : {},
+    "Checking the printer…" : {},
+    "Checks" : {},
+    "Checks every" : {},
+    "Checks the network path first, then tries to pull a frame, and tells you which step fails." : {},
+    "China" : {},
+    "Choose" : {},
+    "Choose a cost center" : {},
+    "Choose a CSV file" : {},
+    "Choose a different screenshot" : {},
+    "Choose a Home Assistant entity" : {},
+    "Choose a printer" : {},
+    "Choose a user" : {},
+    "Choose category" : {},
+    "Choose file" : {},
+    "Choose material" : {},
+    "Choose printer" : {},
+    "Choose to update from the SD card." : {},
+    "Choose what to bring back. A category needs its own permission on top of github:restore, and sign-in and mail settings stay as they are unless you're an admin." : {},
+    "Choose which loaded spool feeds each filament slot" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle, welche geladene Spule welchen Filamentslot versorgt"
+          }
+        }
+      }
+    },
+    "Chosen" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gewählt"
+          }
+        }
+      }
+    },
+    "Clear" : {},
+    "Clear alerts" : {},
+    "Clear alerts?" : {},
+    "Clear all %@ permissions" : {},
+    "Clear all but the last 10" : {},
+    "Clear backup history?" : {},
+    "Clear cancelled history?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgebrochene aus dem Verlauf löschen?"
+          }
+        }
+      }
+    },
+    "Clear completed history?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgeschlossene aus dem Verlauf löschen?"
+          }
+        }
+      }
+    },
+    "Clear failed history?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehlgeschlagene aus dem Verlauf löschen?"
+          }
+        }
+      }
+    },
+    "Clear filters" : {},
+    "Clear finished runs" : {},
+    "Clear finished runs?" : {},
+    "Clear history" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf löschen"
+          }
+        }
+      }
+    },
+    "Clear history?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf löschen?"
+          }
+        }
+      }
+    },
+    "Clear list" : {},
+    "Clear location" : {},
+    "Clear plates" : {},
+    "Clear plates by scanning plate tags" : {},
+    "Clear print log" : {},
+    "Clear print log…" : {},
+    "Clear search" : {},
+    "Clear shopping list" : {},
+    "Clear skipped history?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übersprungene aus dem Verlauf löschen?"
+          }
+        }
+      }
+    },
+    "Clear the plate on %@?" : {},
+    "Clear the server log…" : {},
+    "Clear the shopping list?" : {},
+    "Clear the whole print log?" : {},
+    "Clear this spool's usage history?" : {},
+    "Clear verdict" : {},
+    "Cleared" : {},
+    "Cleared %lld, kept %lld for their batch." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld entfernt, %2$lld wegen ihrer Serie behalten."
+          }
+        }
+      }
+    },
+    "Cleared %lld." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld entfernt."
+          }
+        }
+      }
+    },
+    "Clears the error list on the printer. Problems that still exist will come back." : {},
+    "Clears the failed print's hold and puts the skipped jobs back in the queue." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hebt die Sperre nach dem Fehldruck auf und reiht die übersprungenen Aufträge wieder ein."
+          }
+        }
+      }
+    },
+    "Clears the failed-print hold on every %@ printer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hebt die Sperre nach dem Fehldruck bei allen %@-Druckern auf."
+          }
+        }
+      }
+    },
+    "Client ID" : {},
+    "Client secret" : {},
+    "Close" : {},
+    "Close timelapse" : {},
+    "Cloud" : {},
+    "Cloud access" : {},
+    "Cloud profiles come from %lld Bambu and %lld Orca account%@ connected to Bambuddy." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Cloud profiles come from %1$lld Bambu and %2$lld Orca account%3$@ connected to Bambuddy."
+          }
+        }
+      }
+    },
+    "Cloud profiles need a Bambu or Orca Cloud account connected in Bambuddy." : {},
+    "Color" : {},
+    "Color catalog" : {},
+    "Color name" : {},
+    "Color name (optional)" : {},
+    "Color name or hex" : {},
+    "Colour" : {},
+    "Colour differs" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Farbe weicht ab"
+          }
+        }
+      }
+    },
+    "Columns" : {},
+    "Columns: %lld" : {},
+    "Combine" : {},
+    "Combine STL files" : {},
+    "Coming up" : {},
+    "Comma-separated" : {},
+    "Command sent. The stage appears here once the printer starts." : {},
+    "Compact" : {},
+    "Compare" : {},
+    "Compare prints" : {},
+    "Compares the live camera to the reference photos taken of the empty plate. Needs plate detection set up and calibrated in Bambuddy." : {},
+    "Completed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgeschlossen"
+          }
+        }
+      }
+    },
+    "Completed prints by duration" : {},
+    "Concurrent uploads: %lld" : {},
+    "Confidence needed" : {},
+    "Configure slot" : {},
+    "Configure slot…" : {},
+    "Confirm this code on Orca Cloud" : {},
+    "Connect" : {},
+    "Connect checks the saved address and registers the extra fields Bambuddy stores in Spoolman." : {},
+    "Connect Manyfold" : {},
+    "Connection" : {},
+    "Control printers" : {},
+    "Cooling" : {},
+    "Copied" : {},
+    "Copied (clears in 2 minutes)" : {},
+    "Copied for 2 minutes" : {},
+    "Copies a link that contains an overlay token to the clipboard for two minutes" : {},
+    "Copies are queued on idle printers of this model. Round robin cycles through them; fill one first keeps every copy on a single printer." : {},
+    "Copies of %@" : {},
+    "Copies: %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopien: %lld"
+          }
+        }
+      }
+    },
+    "Copy" : {},
+    "Copy %lld" : {},
+    "Copy all" : {},
+    "Copy firmware to SD card" : {},
+    "Copy key" : {},
+    "Copy link" : {},
+    "Copy secret" : {},
+    "Copy setup key" : {},
+    "Copy token" : {},
+    "Copy webhook URL" : {},
+    "Corrects the printer's total print hours, which maintenance intervals count from." : {},
+    "Cost" : {},
+    "Cost and weight" : {},
+    "Cost center" : {},
+    "Cost over time: filament, energy and printer wear" : {},
+    "Cost per kg" : {},
+    "Couldn't do that" : {},
+    "Couldn't load entities" : {},
+    "Couldn't load objects" : {},
+    "Couldn't load slicer profiles: %@" : {},
+    "Couldn't load the printer list." : {},
+    "Couldn't read this printer's filament (%@). The scheduler will pick trays when the job starts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Filament dieses Druckers ließ sich nicht lesen (%@). Die Planung wählt die Fächer beim Start."
+          }
+        }
+      }
+    },
+    "Couldn't save" : {},
+    "Couldn't skip" : {},
+    "Count in" : {},
+    "Create" : {},
+    "Create 30-day token" : {},
+    "Create a long-lived access token in Home Assistant under your profile. The token is stored on your server and never shown again." : {},
+    "Create an OAuth application in Manyfold (Settings > Developer) and paste its client ID and secret. The secret is stored on your server and never shown again." : {},
+    "Create an overlay token?" : {},
+    "Create API key" : {},
+    "Create camera token" : {},
+    "Create one for Home Assistant, Frigate or a kiosk." : {},
+    "Created %@" : {},
+    "Created %lld spool%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Created %1$lld spool%2$@"
+          }
+        }
+      }
+    },
+    "CSV" : {},
+    "Currency" : {},
+    "Current password" : {},
+    "Current printer stage" : {},
+    "Custom range" : {},
+    "Customer no. %@" : {},
+    "Cut power during a print?" : {},
+    "Cut power now" : {},
+    "Daily" : {},
+    "Daily digest" : {},
+    "Date" : {},
+    "Date format" : {},
+    "Day" : {},
+    "days" : {},
+    "Days" : {},
+    "Debug logging" : {},
+    "Debug logging is on until you stop." : {},
+    "Default" : {},
+    "Default (0.020)" : {},
+    "Default interval" : {},
+    "Delete" : {},
+    "Delete %@" : {},
+    "Delete %@ forever?" : {},
+    "Delete %@?" : {},
+    "Delete all and load defaults" : {},
+    "Delete app" : {},
+    "Delete cost center" : {},
+    "Delete everything forever" : {},
+    "Delete folder" : {},
+    "Delete folder and its contents" : {},
+    "Delete forever" : {},
+    "Delete from printer" : {},
+    "Delete group" : {},
+    "Delete location" : {},
+    "Delete log entry" : {},
+    "Delete pipeline" : {},
+    "Delete print" : {},
+    "Delete printer" : {},
+    "Delete printer and its archives" : {},
+    "Delete printer, keep archives" : {},
+    "Delete provider" : {},
+    "Delete spool" : {},
+    "Delete these archives…" : {},
+    "Delete this backup?" : {},
+    "Delete this filament?" : {},
+    "Delete this file?" : {},
+    "Delete this K-profile?" : {},
+    "Delete this link?" : {},
+    "Delete this part?" : {},
+    "Delete this preset?" : {},
+    "Delete this print from the log?" : {},
+    "Delete this print?" : {},
+    "Delete this sheet?" : {},
+    "Delete this spool type?" : {},
+    "Delete this spool?" : {},
+    "Delete this supplier?" : {},
+    "Delete this tag?" : {},
+    "Delete this transaction?" : {},
+    "Delete transaction" : {},
+    "Delete user" : {},
+    "Delete user and everything they created" : {},
+    "Delete user, keep their items" : {},
+    "Delete virtual printer" : {},
+    "Deletes every completed, failed, cancelled and partly failed run you're allowed to cancel. Active runs and their queue jobs stay. This needs a Bambuddy sign-in." : {},
+    "Deletes the print files and photos and also removes these prints from your statistics. This can't be undone." : {},
+    "Deletes the print files and photos from the server and hides the archive entries. Your statistics keep counting them. This can't be undone." : {},
+    "Deletes the saved repository and token from Bambuddy. Commits already pushed stay in your repository." : {},
+    "Delivery time: %lld day%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Delivery time: %1$lld day%2$@"
+          }
+        }
+      }
+    },
+    "Density (optional)" : {},
+    "Deposit" : {},
+    "Description" : {},
+    "Description (optional)" : {},
+    "Detected networks" : {},
+    "Detection area" : {},
+    "Detection area and test" : {},
+    "Detector" : {},
+    "Developer LAN mode is off on %@. Some controls won't work on these printers until you turn it on." : {},
+    "Devices Bambuddy can see (Linux hosts only). Use a device path like /dev/video0 as the stream address with the USB camera type." : {},
+    "Diagnose" : {},
+    "Different material" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anderes Material"
+          }
+        }
+      }
+    },
+    "Disable" : {},
+    "Disabled" : {},
+    "Discard" : {},
+    "Discard %@?" : {},
+    "Discard all" : {},
+    "Discard all %lld files?" : {},
+    "Discard all…" : {},
+    "Discard file" : {},
+    "Discard this report?" : {},
+    "Disconnect" : {},
+    "Disconnect from Spoolman?" : {},
+    "Disconnect Manyfold?" : {},
+    "Dismiss" : {},
+    "Dismiss failed drying" : {},
+    "Docked" : {},
+    "Don't map this slot" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesen Slot nicht zuordnen"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        }
+      }
+    },
+    "Done. The batch's remaining runs are in the queue." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erledigt. Die restlichen Durchläufe der Serie sind eingereiht."
+          }
+        }
+      }
+    },
+    "Download" : {},
+    "Download installer" : {},
+    "Downloads and plays the video" : {},
+    "Downloads the file" : {},
+    "Drag the box to move it, drag a corner to resize it. Cover the build plate and keep the rest of the view out. Turn the chamber light on for a clear snapshot." : {},
+    "Drag to reorder. Swipe a file to take it out of the group; the file itself stays in the library." : {},
+    "Dry" : {},
+    "Dry AMS" : {},
+    "Dry AMS HT" : {},
+    "Dry filament between queued prints" : {},
+    "Dry idle printers when humid" : {},
+    "Dry on printer" : {},
+    "Drying" : {},
+    "Drying not running" : {},
+    "Due %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fällig am %@"
+          }
+        }
+      }
+    },
+    "Due now" : {},
+    "Duration" : {},
+    "e.g. Home Assistant" : {},
+    "e.g. Phone alerts" : {},
+    "Each code works once if you lose your authenticator. This is the only time they're shown, so save them somewhere safe now." : {},
+    "Each commit is one backup run. Newest first. Restoring writes into Bambuddy's live data, so preview first." : {},
+    "Each file becomes an archive without tags or notes." : {},
+    "Each file must be sliced for a different printer model. Pick the other slices of this job." : {},
+    "Earlier" : {},
+    "Edit" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bearbeiten"
+          }
+        }
+      }
+    },
+    "Edit %lld jobs" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Auftrag bearbeiten"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Aufträge bearbeiten"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Edit %lld job"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Edit %lld jobs"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Edit budget" : {},
+    "Edit filament" : {},
+    "Edit job" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auftrag bearbeiten"
+          }
+        }
+      }
+    },
+    "Edit K-profile" : {},
+    "Edit link" : {},
+    "Edit notes" : {},
+    "Edit notes and tags" : {},
+    "Edit part" : {},
+    "Edit pipeline" : {},
+    "Edit print" : {},
+    "Edit printer" : {},
+    "Edit sheet" : {},
+    "Edit spool" : {},
+    "Edit spool type" : {},
+    "Edit supplier" : {},
+    "Edit type" : {},
+    "Edit virtual printer" : {},
+    "Email" : {},
+    "Email (optional)" : {},
+    "Email (required)" : {},
+    "Email a password reset link" : {},
+    "Email code" : {},
+    "Email me a code" : {},
+    "Email me when" : {},
+    "Email notifications" : {},
+    "Emailed code" : {},
+    "Empty" : {},
+    "Empty folder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leerer Ordner"
+          }
+        }
+      }
+    },
+    "Empty spool weight (g)" : {},
+    "Empty the trash?" : {},
+    "Enable" : {},
+    "Enable Home Assistant" : {},
+    "Enable now" : {},
+    "Enabled" : {},
+    "Ends the sign-in session stored on this iPhone. Your account on the server is untouched." : {},
+    "Energy on stats" : {},
+    "Enter this code in the slicer when you add the virtual printer by IP address." : {},
+    "Entities" : {},
+    "Entity" : {},
+    "Entries" : {},
+    "Error: %@" : {},
+    "EU" : {},
+    "Every" : {},
+    "Every 5 seconds" : {},
+    "Every 8 seconds" : {},
+    "Every 15 seconds" : {},
+    "Every archive holds a different file." : {},
+    "Every copy goes to this printer." : {},
+    "Every entry, including ones you added, is deleted and Bambuddy's default list is loaded. This can't be undone." : {},
+    "Every file stays in the library and can still be printed on its own." : {},
+    "Every item is removed." : {},
+    "Every logged print you can see is removed and the statistics reset. Archives and the queue are not touched. This can't be undone." : {},
+    "Every printer found is already added." : {},
+    "Every sticker for %@ stops working." : {},
+    "Every trashed file you can see is removed from the server for good." : {},
+    "Every waiting file is deleted from the server. This can't be undone." : {},
+    "Everyone is already in" : {},
+    "Everything else" : {},
+    "Excel (XLSX)" : {},
+    "Expands the LayerPal print card on the Lock Screen." : {},
+    "Expires" : {},
+    "Expires %@" : {},
+    "Expires in %lld days" : {},
+    "Expires on" : {},
+    "Export" : {},
+    "Export and tools" : {},
+    "Export CSV" : {},
+    "Export CSV (%@)" : {},
+    "Export Excel (%@)" : {},
+    "Ext %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ext. %lld"
+          }
+        }
+      }
+    },
+    "External" : {},
+    "External camera" : {},
+    "External inputs" : {},
+    "External left" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extern links"
+          }
+        }
+      }
+    },
+    "External links" : {},
+    "External right" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extern rechts"
+          }
+        }
+      }
+    },
+    "External spool" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Externe Spule"
+          }
+        }
+      }
+    },
+    "Extract" : {},
+    "Extract ZIP" : {},
+    "Extracted %lld file%@, %lld new folder%@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Extracted %1$lld file%2$@, %3$lld new folder%4$@."
+          }
+        }
+      }
+    },
+    "Extracting on the server" : {},
+    "failed" : {},
+    "Failed" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fehlgeschlagen"
+          }
+        }
+      }
+    },
+    "Failure" : {},
+    "Failure reason" : {},
+    "Failure reasons feed the failure breakdown on the Stats screen." : {},
+    "Failures" : {},
+    "Failures by reason" : {},
+    "Fair" : {},
+    "Fan speed" : {},
+    "Fans" : {},
+    "Fans, airduct and AI detection" : {},
+    "Farm" : {},
+    "farm.example.com" : {},
+    "Favorite" : {},
+    "Favorites only" : {},
+    "Filament" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filament"
+          }
+        }
+      }
+    },
+    "Filament (%lld)" : {},
+    "Filament and cost" : {},
+    "Filament catalog" : {},
+    "Filament mapping" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filamentzuordnung"
+          }
+        }
+      }
+    },
+    "Filament preset" : {},
+    "Filament presets follow the project's slot order." : {},
+    "Filament used by color" : {},
+    "Filament used by material" : {},
+    "Filament, flow and nozzle can't change after creation. Create a new profile instead." : {},
+    "File" : {},
+    "Files" : {},
+    "Files sent to a virtual printer in queue mode show up here until you archive them." : {},
+    "Files you already imported stay in the library." : {},
+    "Filled in from a discovered printer. Enter its access code." : {},
+    "Fills the add printer form with this printer" : {},
+    "Filter" : {},
+    "Filter and sort" : {},
+    "Filter by location" : {},
+    "Filter by printer" : {},
+    "Filter by tag" : {},
+    "Filter cameras" : {},
+    "Filter prints" : {},
+    "Filter projects by status" : {},
+    "Filter runs by status" : {},
+    "Filter settings" : {},
+    "Finance actions" : {},
+    "Find printers" : {},
+    "Find printers on the network" : {},
+    "Fine tune" : {},
+    "Finished" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beendet"
+          }
+        }
+      }
+    },
+    "Finished %@" : {},
+    "Firmware" : {},
+    "First 100 matches" : {},
+    "First one that's free" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der erste freie"
+          }
+        }
+      }
+    },
+    "Fixed nozzle" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feste Düse"
+          }
+        }
+      }
+    },
+    "Flow" : {},
+    "Flow calibration" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flusskalibrierung"
+          }
+        }
+      }
+    },
+    "Folder (blank = Bambuddy default)" : {},
+    "Folder description %@" : {},
+    "Folder path on the server" : {},
+    "Folders" : {},
+    "For \"any printer\" jobs the scheduler picks a printer and maps these filaments itself when it starts the print." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei Aufträgen für „beliebiger Drucker“ wählt die Planung beim Start selbst einen Drucker und ordnet die Filamente zu."
+          }
+        }
+      }
+    },
+    "Forecast" : {},
+    "Forecast and shopping list" : {},
+    "Forecast options" : {},
+    "Forgejo" : {},
+    "Format" : {},
+    "Found" : {},
+    "Frequency" : {},
+    "From" : {},
+    "From template" : {},
+    "From the process preset" : {},
+    "Full screen" : {},
+    "Full spool" : {},
+    "General" : {},
+    "Get new backup codes" : {},
+    "Git" : {},
+    "Gitea" : {},
+    "GitHub" : {},
+    "GitLab" : {},
+    "Global" : {},
+    "Good" : {},
+    "Good print" : {},
+    "Grams" : {},
+    "Group" : {},
+    "Group name (optional)" : {},
+    "Group variants" : {},
+    "Group with other slices of this job" : {},
+    "Groups" : {},
+    "Has a %@ nozzle; this filament needs %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier steckt eine Düse %1$@; dieses Filament braucht %2$@."
+          }
+        }
+      }
+    },
+    "Has a color swatch" : {},
+    "Heater temperatures over the last %lld hours" : {},
+    "Heating" : {},
+    "Help and support" : {},
+    "Hex" : {},
+    "High" : {},
+    "High flow" : {},
+    "History" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf"
+          }
+        }
+      }
+    },
+    "History filter and clear" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlauf filtern und löschen"
+          }
+        }
+      }
+    },
+    "Hold notifications during quiet hours" : {},
+    "Home all axes" : {},
+    "Home all axes?" : {},
+    "Home Assistant connection" : {},
+    "Hotend fan" : {},
+    "Hour" : {},
+    "Hourly" : {},
+    "hours" : {},
+    "Hours" : {},
+    "How did it turn out?" : {},
+    "How it works" : {},
+    "How the Obico server reaches Bambuddy for camera snapshots. Leave empty to use Bambuddy's external address." : {},
+    "How to" : {},
+    "How to import it" : {},
+    "How-to link (optional)" : {},
+    "http://192.168.1.10:3333" : {},
+    "http://192.168.1.20:7912" : {},
+    "http://192.168.1.100:8123" : {},
+    "http://bambuddy:8000" : {},
+    "https://" : {},
+    "https://app.example.com/callback" : {},
+    "https://makerworld.com/models/..." : {},
+    "https://manyfold.example.com" : {},
+    "Humidity" : {},
+    "I understand" : {},
+    "I've saved the secret" : {},
+    "I've saved these codes" : {},
+    "Icon" : {},
+    "If you restored settings or archives, pull to refresh the other screens to see them." : {},
+    "Import" : {},
+    "Import %@" : {},
+    "Import %lld" : {},
+    "Import CSV" : {},
+    "Import from MakerWorld" : {},
+    "Import into" : {},
+    "Import presets in Bambuddy on the web." : {},
+    "Import spools" : {},
+    "In %@" : {},
+    "In stock" : {},
+    "Inactive cost centers can't be picked for new prints." : {},
+    "Include beta releases" : {},
+    "Include beta versions" : {},
+    "Include files never printed" : {},
+    "Include recorded logs" : {},
+    "Include system info" : {},
+    "Inside" : {},
+    "Install it at the printer" : {},
+    "Install on the printer" : {},
+    "Install update…" : {},
+    "Installed %@" : {},
+    "Installing" : {},
+    "Interval" : {},
+    "Into" : {},
+    "Inventory" : {},
+    "Inventory tools" : {},
+    "IP address or hostname" : {},
+    "ISO" : {},
+    "It disappears from Bambuddy's sidebar for everyone. The page it points to is not affected." : {},
+    "It goes back into active inventory." : {},
+    "It is removed from %@. Slots using it fall back to the default." : {},
+    "It is removed from %lld file%@. The files themselves are untouched." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "It is removed from %1$lld file%2$@. The files themselves are untouched."
+          }
+        }
+      }
+    },
+    "It is removed from Bambuddy's local preset library. This can't be undone." : {},
+    "It is removed from this project's parts list." : {},
+    "It leaves %@. The printer keeps its current filament settings." : {},
+    "It leaves active inventory and is taken out of any printer slot." : {},
+    "It leaves the queue and moves to history." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Auftrag verlässt die Warteschlange und wandert in den Verlauf."
+          }
+        }
+      }
+    },
+    "It may have been deleted or archived." : {},
+    "It stops, and files it received that you haven't archived yet are discarded. Slicers that were using it lose it." : {},
+    "Items" : {},
+    "Its %lld printers are kept but end up with no location. Queued jobs aimed at it stay as they are." : {},
+    "Its history is deleted with it. You can assign the type again later." : {},
+    "Its past runs stay in the history. This can't be undone." : {},
+    "Its printers and any queue jobs aimed at it move to the new name." : {},
+    "Job" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auftrag"
+          }
+        }
+      }
+    },
+    "Jobs in this batch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufträge dieser Serie"
+          }
+        }
+      }
+    },
+    "K value" : {},
+    "K-profile" : {},
+    "K-profiles" : {},
+    "K-profiles (pressure advance)" : {},
+    "Keep %lld backup%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Keep %1$lld backup%2$@"
+          }
+        }
+      }
+    },
+    "Keep bed warm for chamber-heated prints" : {},
+    "Keep editing" : {},
+    "Keep running" : {},
+    "Keep the extension. Bambu printers store files on FAT32, so avoid characters like / \\ : * ? \" < > |." : {},
+    "Keep the ZIP's folder structure" : {},
+    "Keep trash %lld day%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Keep trash %1$lld day%2$@"
+          }
+        }
+      }
+    },
+    "Keeps the oldest, merges %lld other%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Keeps the oldest, merges %1$lld other%2$@"
+          }
+        }
+      }
+    },
+    "Kept as cancelled: it is the last run of its batch." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als abgebrochen behalten: Es ist der letzte Durchlauf der Serie."
+          }
+        }
+      }
+    },
+    "Key" : {},
+    "Key created" : {},
+    "Kind" : {},
+    "Label" : {},
+    "Label sheets" : {},
+    "Labels" : {},
+    "Labels already printed with it are unaffected." : {},
+    "Last 7 days" : {},
+    "Last 30 days" : {},
+    "Last 90 days" : {},
+    "Last done" : {},
+    "Last error: %@" : {},
+    "Last seen %@" : {},
+    "Last sent %@" : {},
+    "Last used %@" : {},
+    "Latest %lld percent" : {},
+    "Layer height" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schichthöhe"
+          }
+        }
+      }
+    },
+    "Layer inspection" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schichtprüfung"
+          }
+        }
+      }
+    },
+    "LayerPal" : {},
+    "LayerPal %@ (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "LayerPal %1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "LayerPal always opens links in an in-app Safari sheet. The new-tab switch only changes Bambuddy's web sidebar." : {},
+    "LayerPal is an independent app. It isn't affiliated with Bambuddy or Bambu Lab." : {},
+    "LayerPal signs in once to create its own read-only key and turn on notifications. Your password isn't saved. Leave it blank if your server's login is off." : {},
+    "LayerPal's Bambuddy login doesn't have external_links:read." : {},
+    "LayerPal's Bambuddy login doesn't have pipelines:read." : {},
+    "Layout" : {},
+    "Leave a box empty to search every brand or material." : {},
+    "Leave as is" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unverändert lassen"
+          }
+        }
+      }
+    },
+    "Left nozzle" : {},
+    "Let the printer assign" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drucker zuweisen lassen"
+          }
+        }
+      }
+    },
+    "Letter" : {},
+    "Level" : {},
+    "Library" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bibliothek"
+          }
+        }
+      }
+    },
+    "Library actions" : {},
+    "Library file" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datei aus der Bibliothek"
+          }
+        }
+      }
+    },
+    "License" : {},
+    "Lifetime plug total" : {},
+    "Light on automatically" : {},
+    "Limit to specific printers" : {},
+    "Limited to specific printers or locations" : {},
+    "Lines on the label" : {},
+    "Link" : {},
+    "Link (optional)" : {},
+    "Link folder" : {},
+    "Link server folder" : {},
+    "Link to a print" : {},
+    "Linked project and print" : {},
+    "Linked to" : {},
+    "Linking folders needs the library:update_all permission." : {},
+    "Listening for printers…" : {},
+    "LIVE" : {},
+    "Live updates paused, refreshing every 15 seconds" : {},
+    "Load default filaments" : {},
+    "Load default filaments?" : {},
+    "Load defaults" : {},
+    "Load filament" : {},
+    "Load more" : {},
+    "Loaded in" : {},
+    "Loading" : {},
+    "Loading is paused while printing." : {},
+    "Loading objects" : {},
+    "Loading presets" : {},
+    "Loading settings" : {},
+    "Loading slicer profiles" : {},
+    "Loading snapshot…" : {},
+    "Loading timelapse" : {},
+    "Local" : {},
+    "Local presets" : {},
+    "Location" : {},
+    "Location filter, %@" : {},
+    "Location name" : {},
+    "Locations" : {},
+    "Lock Screen print activity" : {},
+    "Logs" : {},
+    "Long-lived access token" : {},
+    "Look up" : {},
+    "Looks like a spool you already have" : {},
+    "Low" : {},
+    "Low stock only" : {},
+    "Maintenance" : {},
+    "Maintenance types" : {},
+    "Make a new secret for %@?" : {},
+    "Make thumbnails for STL files" : {},
+    "MakerWorld" : {},
+    "Making labels" : {},
+    "Manage" : {},
+    "Manage archives" : {},
+    "Manage inventory" : {},
+    "Manage library" : {},
+    "Manage links" : {},
+    "Manage maintenance" : {},
+    "Manage pipelines" : {},
+    "Manage projects" : {},
+    "Manage tags" : {},
+    "Manual" : {},
+    "Manual moves are not limited" : {},
+    "Manual start" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manueller Start"
+          }
+        }
+      }
+    },
+    "Manyfold address" : {},
+    "Manyfold connection" : {},
+    "Manyfold isn't connected" : {},
+    "Margin in" : {},
+    "Margins and gaps (mm)" : {},
+    "Mark as a full spool?" : {},
+    "Mark done" : {},
+    "Matches" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passt"
+          }
+        }
+      }
+    },
+    "Material" : {},
+    "Material (PLA, PETG…)" : {},
+    "Material mismatch" : {},
+    "Material, brand, color" : {},
+    "Material, such as PLA" : {},
+    "Max nozzle: %lld°C" : {},
+    "Measured %@" : {},
+    "Medium" : {},
+    "Members lose access to it. Bambuddy may refuse if it still has history." : {},
+    "Members stay, but lose what %@ gave them." : {},
+    "Members%@" : {},
+    "Merge" : {},
+    "Merge %lld" : {},
+    "Merge %lld group%@?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Merge %1$lld group%2$@?"
+          }
+        }
+      }
+    },
+    "Merge duplicates" : {},
+    "Merged %lld group%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Merged %1$lld group%2$@"
+          }
+        }
+      }
+    },
+    "Message" : {},
+    "Messages" : {},
+    "Messages and apps" : {},
+    "Method" : {},
+    "Metric" : {},
+    "min %@  avg %@  max %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "min %1$@  avg %2$@  max %3$@"
+          }
+        }
+      }
+    },
+    "Min nozzle: %lld°C" : {},
+    "ML API token (optional)" : {},
+    "ML server address" : {},
+    "Mode" : {},
+    "Model" : {},
+    "Model for %@" : {},
+    "Model sources" : {},
+    "Monthly" : {},
+    "More" : {},
+    "More actions" : {},
+    "Motion, calibration, nozzles, storage, web" : {},
+    "Mounted" : {},
+    "Move" : {},
+    "Move & home" : {},
+    "Move %lld" : {},
+    "Move %lld spool%@ to" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Move %1$lld spool%2$@ to"
+          }
+        }
+      }
+    },
+    "Move folder" : {},
+    "Move here" : {},
+    "Move these files to trash…" : {},
+    "Move to %@" : {},
+    "Move to a specific printer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf bestimmten Drucker verschieben"
+          }
+        }
+      }
+    },
+    "Move to folder" : {},
+    "Move to top" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An den Anfang"
+          }
+        }
+      }
+    },
+    "Move to trash" : {},
+    "Move Z by %@ mm?" : {},
+    "Moved to the top." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An den Anfang verschoben."
+          }
+        }
+      }
+    },
+    "Moves files to the library trash, where they can be restored until the retention period below ends. After that they are deleted for good." : {},
+    "Multi-color%@" : {},
+    "n %@" : {},
+    "N coefficient" : {},
+    "Name" : {},
+    "Name in the library" : {},
+    "Name or filament" : {},
+    "Name or id" : {},
+    "Name, material, brand" : {},
+    "Name, such as Bambu Lab - Refill" : {},
+    "Needs previous print OK" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur nach erfolgreichem Vordruck"
+          }
+        }
+      }
+    },
+    "Network" : {},
+    "Never" : {},
+    "Never performed" : {},
+    "Never used" : {},
+    "New access code (blank keeps current)" : {},
+    "New access token (blank keeps the saved one)" : {},
+    "New API key" : {},
+    "New camera token" : {},
+    "New client secret (blank keeps the saved one)" : {},
+    "New cost center" : {},
+    "New file name" : {},
+    "New folder" : {},
+    "New K-profile" : {},
+    "New label sheet" : {},
+    "New location" : {},
+    "New password" : {},
+    "New password (blank keeps current)" : {},
+    "New pipeline" : {},
+    "New project" : {},
+    "New project from template" : {},
+    "New providers use Bambuddy's default events (finished, failed, stopped and a few more). Pick the rest after adding." : {},
+    "New sheet" : {},
+    "New snapshot" : {},
+    "New spool" : {},
+    "New tab" : {},
+    "New tag" : {},
+    "New token (blank keeps the saved one)" : {},
+    "New type" : {},
+    "New virtual printer" : {},
+    "Newest / highest first" : {},
+    "Newest first" : {},
+    "Next" : {},
+    "Next month" : {},
+    "No" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nein"
+          }
+        }
+      }
+    },
+    "No %@ is loaded for slot %lld." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Slot %2$lld ist kein %1$@ geladen."
+          }
+        }
+      }
+    },
+    "No %@ loaded" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein %@ geladen"
+          }
+        }
+      }
+    },
+    "No %@ presets" : {},
+    "No %@ projects" : {},
+    "No active projects" : {},
+    "No AMS history in this range." : {},
+    "No announcements" : {},
+    "No API keys" : {},
+    "No backups on the server yet." : {},
+    "No backups yet" : {},
+    "No camera tokens" : {},
+    "No connected apps" : {},
+    "No connected printers with an AMS." : {},
+    "No cost centers" : {},
+    "No custom filament presets in this %@ account." : {},
+    "No details reported." : {},
+    "No duplicates" : {},
+    "No events yet." : {},
+    "No external links" : {},
+    "No filament has reached its reorder point." : {},
+    "No filament is loaded on this printer (or it is offline). The scheduler will map trays when the job starts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem Drucker ist kein Filament geladen (oder er ist offline). Die Planung ordnet die Fächer beim Start zu."
+          }
+        }
+      }
+    },
+    "No filament to forecast" : {},
+    "No filaments loaded" : {},
+    "No groups yet." : {},
+    "No history yet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch kein Verlauf"
+          }
+        }
+      }
+    },
+    "No K-profiles" : {},
+    "No locations" : {},
+    "No log file to scan yet." : {},
+    "No log lines were captured." : {},
+    "No matches" : {},
+    "No matching entries." : {},
+    "no matching material loaded" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kein passendes Material geladen"
+          }
+        }
+      }
+    },
+    "No members yet" : {},
+    "No members yet." : {},
+    "No model sources" : {},
+    "No models" : {},
+    "No notification provider is subscribed to AI failure alerts, so you won't hear about detections." : {},
+    "No nozzle in this position." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Düse auf diesem Platz."
+          }
+        }
+      }
+    },
+    "No objects found" : {},
+    "No other sliced files that aren't already in a group." : {},
+    "No parts yet. Add the screws, magnets and other things this project needs." : {},
+    "No pipeline runs yet" : {},
+    "No pipelines" : {},
+    "No plate tag yet" : {},
+    "No presets match." : {},
+    "No printers" : {},
+    "No printers connected." : {},
+    "No printers found." : {},
+    "No printers here" : {},
+    "No prints" : {},
+    "No prints have used this spool yet." : {},
+    "No prints logged yet." : {},
+    "No prints match these filters." : {},
+    "No prints yet" : {},
+    "No profiles" : {},
+    "No projects" : {},
+    "No providers" : {},
+    "No recent activity" : {},
+    "No runs with this status" : {},
+    "No saved locations. Type a name below." : {},
+    "No saved sheets" : {},
+    "No sensors" : {},
+    "No setting stood out." : {},
+    "No smart plugs" : {},
+    "No snapshot. The camera may be off, busy or offline." : {},
+    "No spools" : {},
+    "No STL files" : {},
+    "No suppliers" : {},
+    "No tags yet" : {},
+    "No temperature history in this range. Bambuddy records it while the printer is connected." : {},
+    "No templates" : {},
+    "No transactions yet" : {},
+    "No types" : {},
+    "No update information. Firmware checks may be turned off in Bambuddy's settings, or the printers are offline." : {},
+    "No USB cameras found on your server." : {},
+    "No user (system)" : {},
+    "No virtual printers" : {},
+    "none" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "keines"
+          }
+        }
+      }
+    },
+    "None" : {},
+    "None (unlimited)" : {},
+    "None loaded" : {},
+    "Not available for this key" : {},
+    "Not available for your account" : {},
+    "Not eligible" : {},
+    "Not enough filament is loaded for this job." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für diesen Auftrag ist nicht genug Filament geladen."
+          }
+        }
+      }
+    },
+    "Not enough usage history yet" : {},
+    "Not in a printer slot." : {},
+    "not mapped" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nicht zugeordnet"
+          }
+        }
+      }
+    },
+    "Not mapped" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht zugeordnet"
+          }
+        }
+      }
+    },
+    "Not offered: %@. Its tray numbering isn't a standard AMS layout, so LayerPal can't safely map to it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht angeboten: %@. Die Fachnummerierung entspricht keinem Standard-AMS, daher kann LayerPal nicht sicher zuordnen."
+          }
+        }
+      }
+    },
+    "Not set" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht festgelegt"
+          }
+        }
+      }
+    },
+    "Not shown to your account" : {},
+    "Not sliced" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht gesliced"
+          }
+        }
+      }
+    },
+    "Note" : {},
+    "Note (optional)" : {},
+    "Note about this print" : {},
+    "Notes" : {},
+    "Notes (optional)" : {},
+    "Nothing changed: %lld jobs were skipped (not pending or not yours)." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nichts geändert: %lld Auftrag wurde übersprungen (nicht wartend oder nicht deiner)."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nichts geändert: %lld Aufträge wurden übersprungen (nicht wartend oder nicht deine)."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nothing changed: %lld job was skipped (not pending or not yours)."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nothing changed: %lld jobs were skipped (not pending or not yours)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Nothing from this project is queued." : {},
+    "Nothing here yet. Open a print and choose Project to add it." : {},
+    "Nothing here." : {},
+    "Nothing loaded" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts geladen"
+          }
+        }
+      }
+    },
+    "Nothing on the list." : {},
+    "Nothing printed this day." : {},
+    "Nothing printing from the queue" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus der Warteschlange druckt gerade nichts"
+          }
+        }
+      }
+    },
+    "Nothing sent yet" : {},
+    "Nothing to reorder" : {},
+    "Nothing tracked" : {},
+    "Nothing waiting" : {},
+    "Notifications" : {},
+    "Now" : {},
+    "Now in %@" : {},
+    "Nozzle" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Düse"
+          }
+        }
+      }
+    },
+    "Nozzle %lld" : {},
+    "Nozzle diameter" : {},
+    "Nozzle is %lld°. The printer refuses to extrude below its minimum temperature." : {},
+    "Nozzle maximum" : {},
+    "Nozzle minimum" : {},
+    "Nozzle rack position for slot %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position im Düsenmagazin für Slot %lld"
+          }
+        }
+      }
+    },
+    "Nozzle selection is disabled while printing." : {},
+    "Nozzles" : {},
+    "Obico" : {},
+    "Obico connection" : {},
+    "Obico server" : {},
+    "OctoEverywhere" : {},
+    "OctoEverywhere Gadget. Get an API key from your OctoEverywhere account. The key is never shown again after saving." : {},
+    "of %@" : {},
+    "Off" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus"
+          }
+        }
+      }
+    },
+    "Off keeps the structure flat: every file lands directly in the destination." : {},
+    "Offline" : {},
+    "OK" : {},
+    "Oldest / lowest first" : {},
+    "Oldest from %@, %lld prints" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Oldest from %1$@, %2$lld prints"
+          }
+        }
+      }
+    },
+    "On" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein"
+          }
+        }
+      }
+    },
+    "On the printer's touchscreen, go to Settings." : {},
+    "One card for all active prints. Tap it once for details, again to open LayerPal." : {},
+    "One filament per slot of the file you'll slice, in slot order. Profiles come from your local, Orca Cloud, Bambu Cloud and bundled lists." : {},
+    "One import covers every virtual printer on this Bambuddy." : {},
+    "One specific printer" : {},
+    "Only 3MF, STL and STEP files can be imported. Imports land in the library's Manyfold folder." : {},
+    "Only if the previous print succeeded" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur wenn der vorige Druck gelungen ist"
+          }
+        }
+      }
+    },
+    "Only items needing attention" : {},
+    "Only pending jobs you're allowed to edit are changed; the rest are skipped." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geändert werden nur wartende Aufträge, die du bearbeiten darfst. Der Rest wird übersprungen."
+          }
+        }
+      }
+    },
+    "Only profiles for this printer" : {},
+    "Only rows missing from Bambuddy are added. Nothing that exists now is changed." : {},
+    "Only send events from one printer. A few fleet-wide alerts may still come through, and events that aren't about a printer are skipped." : {},
+    "Only sliced files (.gcode.3mf) can be queued. Slice this one below, or in your slicer and upload the result." : {},
+    "Only sliced files (.gcode.3mf) can be queued. Slice this one in your slicer and upload the result." : {},
+    "Only the history list in Bambuddy is trimmed. Your repository isn't touched." : {},
+    "Open %@ on MakerWorld" : {},
+    "Open a project and choose Save as template." : {},
+    "Open approval page" : {},
+    "Open in a new tab on the web" : {},
+    "Open in authenticator app" : {},
+    "Open in Manyfold" : {},
+    "Open issue" : {},
+    "Open issue #%lld" : {},
+    "Open on MakerWorld" : {},
+    "Open printer" : {},
+    "Open release on GitHub" : {},
+    "Open Settings" : {},
+    "Open source page" : {},
+    "Opens %@ in Safari" : {},
+    "Opens archive options" : {},
+    "Opens in Safari" : {},
+    "Opens slot actions" : {},
+    "Opens the editor" : {},
+    "Opens the live camera" : {},
+    "Opens the overlay in Safari" : {},
+    "Opens this printer's maintenance" : {},
+    "Optional" : {},
+    "Options" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optionen"
+          }
+        }
+      }
+    },
+    "Or add it by hand with the key below. The key appears only now." : {},
+    "Orca" : {},
+    "Orca Cloud" : {},
+    "Order" : {},
+    "Other data" : {},
+    "Other slices" : {},
+    "Outcome" : {},
+    "Outcome verdict" : {},
+    "Overrides the plate the file was sliced for. Textured Cool Plate is OrcaSlicer only; Bambu Studio slices it as Cool Plate." : {},
+    "Overwrite existing rows" : {},
+    "PA %@" : {},
+    "Page" : {},
+    "Page %lld" : {},
+    "Pair Bambuddy with your Orca Cloud account to use its profiles. Approve the code on the Orca Cloud page; no password is entered here." : {},
+    "Pairing code %@" : {},
+    "Paper" : {},
+    "Part" : {},
+    "Part of this is set by environment variables on the server (HA_URL / HA_TOKEN), so it can't be changed here." : {},
+    "passed" : {},
+    "Password" : {},
+    "Password changed" : {},
+    "Passwords need 8+ characters with upper and lower case, a number and a symbol." : {},
+    "Past print" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Früherer Druck"
+          }
+        }
+      }
+    },
+    "Past prints" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Frühere Drucke"
+          }
+        }
+      }
+    },
+    "Paste" : {},
+    "Paste any MakerWorld model link. Your server downloads the file, not this phone." : {},
+    "Pause warning: %lld min" : {},
+    "PDF" : {},
+    "PDF can be printed straight to an AirPrint printer or shared." : {},
+    "Pending jobs in it are cancelled. Prints already running are not stopped." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wartende Aufträge werden abgebrochen. Laufende Drucke werden nicht gestoppt."
+          }
+        }
+      }
+    },
+    "Pending jobs leave the queue. Others are skipped." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wartende Aufträge verlassen die Warteschlange. Andere werden übersprungen."
+          }
+        }
+      }
+    },
+    "Pending uploads" : {},
+    "Perfect" : {},
+    "Period" : {},
+    "Permissions" : {},
+    "Personal account balance" : {},
+    "Photo when a print finishes" : {},
+    "Pick 2 to 5 prints to compare" : {},
+    "Pick a printer later" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drucker später wählen"
+          }
+        }
+      }
+    },
+    "Pick a printer to map these filaments to its AMS." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle einen Drucker, um die Filamente seinem AMS zuzuordnen."
+          }
+        }
+      }
+    },
+    "Pick at least one printer." : {},
+    "Pick Firmware." : {},
+    "Pick from color catalog" : {},
+    "Pipeline actions" : {},
+    "Pipelines" : {},
+    "Plate" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Platte"
+          }
+        }
+      }
+    },
+    "Plate %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Platte %lld"
+          }
+        }
+      }
+    },
+    "Plate cleared" : {},
+    "Plate detection" : {},
+    "Plate detection is per printer: turn it on under Printers, then the printer." : {},
+    "Plate is clear" : {},
+    "Plate tag" : {},
+    "Plate tag (QR / NFC)" : {},
+    "Plate tag for %@" : {},
+    "Plate tag QR code for %@" : {},
+    "Plates" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Platten"
+          }
+        }
+      }
+    },
+    "Plates (%lld)" : {},
+    "Play" : {},
+    "Play timelapse" : {},
+    "Plug or printer" : {},
+    "PNG image" : {},
+    "PNG is for label-printer apps. Several pages are sent as a ZIP. AirPrint needs PDF." : {},
+    "Point the camera at a printer's plate tag, or tap its NFC sticker." : {},
+    "Point the camera at the spool's label. Tap the code to read it again." : {},
+    "Position %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position %lld"
+          }
+        }
+      }
+    },
+    "Power" : {},
+    "Prefer the emptiest matching spool" : {},
+    "Preferences" : {},
+    "Preheat before queued prints" : {},
+    "Prepare update…" : {},
+    "Preparing" : {},
+    "Preselected: %@ is what was last chosen for this slot." : {},
+    "Presets" : {},
+    "Pressure advance" : {},
+    "Preview" : {},
+    "Preview of %@" : {},
+    "Preview of the first label" : {},
+    "Preview with sample data" : {},
+    "Previous" : {},
+    "Previous month" : {},
+    "Price each (optional)" : {},
+    "Price per kWh" : {},
+    "Price per kWh in %@. Free hours are fine: use 0. If this fails with 403, turn on \"Update energy price\" for LayerPal's API key or sign in as an admin." : {},
+    "Print" : {},
+    "Print again" : {},
+    "Print anyway" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trotzdem drucken"
+          }
+        }
+      }
+    },
+    "Print archive history" : {},
+    "Print calendar" : {},
+    "Print failed" : {},
+    "Print finished" : {},
+    "Print history" : {},
+    "Print hours" : {},
+    "Print hours per printer" : {},
+    "Print job" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Druckauftrag"
+          }
+        }
+      }
+    },
+    "Print label" : {},
+    "Print labels" : {},
+    "Print log" : {},
+    "Print on" : {},
+    "Print options" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Druckoptionen"
+          }
+        }
+      }
+    },
+    "Print or share label" : {},
+    "Print started" : {},
+    "Print starts by weekday and hour" : {},
+    "Print stopped" : {},
+    "Print time" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Druckzeit"
+          }
+        }
+      }
+    },
+    "Print tools" : {},
+    "Print where?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wo drucken?"
+          }
+        }
+      }
+    },
+    "Print: %@" : {},
+    "Printer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drucker"
+          }
+        }
+      }
+    },
+    "Printer (%lld)" : {},
+    "Printer %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drucker %lld"
+          }
+        }
+      }
+    },
+    "Printer access" : {},
+    "Printer limits are set in Bambuddy's web settings." : {},
+    "Printer maintenance actions" : {},
+    "Printer model" : {},
+    "Printer model, such as H2S" : {},
+    "Printer, model, version" : {},
+    "Printers" : {},
+    "Printers skip routines their hardware doesn't support. Keep the build plate clear and the door closed." : {},
+    "Printers that use this type lose it, along with its history. This cannot be undone." : {},
+    "Printers, jobs, locations" : {},
+    "Printing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Druckt"
+          }
+        }
+      }
+    },
+    "Prints" : {},
+    "Prints over time, stacked by outcome" : {},
+    "Priority" : {},
+    "Priority order" : {},
+    "Privacy policy" : {},
+    "Private cost centers belong to one user and can't have members." : {},
+    "Problems found" : {},
+    "Process (%lld)" : {},
+    "Profile" : {},
+    "Profiles" : {},
+    "Profiles stored on the printer for this nozzle size. Pick one that matches the filament, or leave the default." : {},
+    "Project" : {},
+    "Project actions" : {},
+    "Project name" : {},
+    "Project: %@" : {},
+    "Projects" : {},
+    "Provider" : {},
+    "Proxy relays everything to the target printer, so prints start as if the slicer were connected to it." : {},
+    "Purge automatically" : {},
+    "Purge old archives" : {},
+    "Purge old library files" : {},
+    "Put at the front of the queue" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An den Anfang der Warteschlange setzen"
+          }
+        }
+      }
+    },
+    "Put everything in a new folder named after the ZIP" : {},
+    "Puts back Bambuddy's original wording for this event." : {},
+    "QR code for your authenticator app" : {},
+    "Quality" : {},
+    "Quality verdict" : {},
+    "Quantity needed" : {},
+    "Queue" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warteschlange"
+          }
+        }
+      }
+    },
+    "Queue (button)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einreihen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Queue"
+          }
+        }
+      }
+    },
+    "Queue %lld" : {},
+    "Queue and scheduler" : {},
+    "Queue any variant" : {},
+    "Queue anyway" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trotzdem einreihen"
+          }
+        }
+      }
+    },
+    "Queue is empty" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Warteschlange ist leer"
+          }
+        }
+      }
+    },
+    "Queue job" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Druckauftrag"
+          }
+        }
+      }
+    },
+    "Queue prints" : {},
+    "Queue project files" : {},
+    "Queue the remaining %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restliche %lld einreihen"
+          }
+        }
+      }
+    },
+    "Queued" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wartend"
+          }
+        }
+      }
+    },
+    "Queued %lld file%@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Queued %1$lld file%2$@."
+          }
+        }
+      }
+    },
+    "Queued copies are cancelled. Prints already running keep going on the printer until you stop them." : {},
+    "Quick test" : {},
+    "Quiet hours" : {},
+    "Rack" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Magazin"
+          }
+        }
+      }
+    },
+    "Rack position %@" : {},
+    "Rack positions that are empty or hold another nozzle size can't be chosen. Bambuddy re-checks the rack when the print starts." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leere Magazinplätze oder solche mit anderer Düsengröße sind nicht wählbar. Bambuddy prüft das Magazin beim Druckstart erneut."
+          }
+        }
+      }
+    },
+    "Raise plate for finish photo" : {},
+    "Range" : {},
+    "Raw log text can include IP addresses and names. The support bundle redacts secrets; this export doesn't." : {},
+    "Re-read RFID tag" : {},
+    "Re-slice on the server" : {},
+    "Read status and history" : {},
+    "Read-only" : {},
+    "Read-only keeps LayerPal and Bambuddy from adding, changing or deleting files in that folder." : {},
+    "Read-only: you can't control this printer." : {},
+    "Read-only: your account can't change inventory." : {},
+    "Read-only: your account can't change label sheets." : {},
+    "Read-only: your account can't change suppliers." : {},
+    "Read-only: your account can't change the catalog." : {},
+    "Reading filament needs…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filamentbedarf wird gelesen …"
+          }
+        }
+      }
+    },
+    "Reading the printer's loaded filament…" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geladenes Filament wird gelesen …"
+          }
+        }
+      }
+    },
+    "Ready" : {},
+    "Ready to import" : {},
+    "Reason" : {},
+    "Recalculate all costs?" : {},
+    "Recalculate costs" : {},
+    "Recalculate costs…" : {},
+    "Recent imports" : {},
+    "Reconnect" : {},
+    "Recording. Go reproduce the problem, then come back here." : {},
+    "Records a charge for a print made outside Bambuddy. It reduces the user's balance." : {},
+    "Records logs while you reproduce the problem, then sends a report to Bambuddy's developers." : {},
+    "Records much more detail on the server and can grow its log quickly. Turn it off when you're done. It stays on across restarts." : {},
+    "Refresh" : {},
+    "Refresh status" : {},
+    "Region" : {},
+    "Register an app that should sign users in with Bambuddy, using +." : {},
+    "Register app" : {},
+    "Reject" : {},
+    "Rejected" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgelehnt"
+          }
+        }
+      }
+    },
+    "Rejected prints are left out of project totals." : {},
+    "Release notes" : {},
+    "Reload objects" : {},
+    "Remarks (optional)" : {},
+    "Remember for this slot" : {},
+    "Remembering a preset per slot is an admin action in Bambuddy; it isn't available to this app's API key." : {},
+    "Remote interface" : {},
+    "Remove" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernen"
+          }
+        }
+      }
+    },
+    "Remove %@" : {},
+    "Remove %@ from %@?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Remove %1$@ from %2$@?"
+          }
+        }
+      }
+    },
+    "Remove %@?" : {},
+    "Remove favorite" : {},
+    "Remove from group" : {},
+    "Remove from group?" : {},
+    "Remove from history" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus dem Verlauf entfernen"
+          }
+        }
+      }
+    },
+    "Remove from history?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus dem Verlauf entfernen?"
+          }
+        }
+      }
+    },
+    "Remove from project" : {},
+    "Remove from this printer" : {},
+    "Remove Git backup setup" : {},
+    "Remove Git backup setup?" : {},
+    "Remove link" : {},
+    "Remove member" : {},
+    "Remove screenshot" : {},
+    "Remove sensor" : {},
+    "Remove setup" : {},
+    "Remove tag filter %@" : {},
+    "Removes every history entry matching this filter (%lld). A batch's last run is kept as cancelled." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernt alle Verlaufseinträge, die zum Filter passen (%lld). Der letzte Durchlauf einer Serie bleibt als abgebrochen erhalten."
+          }
+        }
+      }
+    },
+    "Removes the printer from Bambuddy, along with its maintenance schedule and queue entries." : {},
+    "Rename" : {},
+    "Rename file" : {},
+    "Rename folder" : {},
+    "Rename group" : {},
+    "Rename location" : {},
+    "Rename or deactivate" : {},
+    "Rename tag" : {},
+    "Reorder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sortieren"
+          }
+        }
+      }
+    },
+    "Reorder point" : {},
+    "Reorder settings" : {},
+    "Repeat new password" : {},
+    "Replace client secret" : {},
+    "Replace link" : {},
+    "Replace secret" : {},
+    "Replace the link?" : {},
+    "Report a bug" : {},
+    "Repository" : {},
+    "Repository URL" : {},
+    "Reprices every archive and its runs from the current spool and filament prices. A cost you set by hand on an archive is replaced by the recalculated one. This can't be undone." : {},
+    "Require plate clear between prints" : {},
+    "Rescan" : {},
+    "Rescan folder" : {},
+    "Reset %@?" : {},
+    "Reset slot" : {},
+    "Reset the spool catalog?" : {},
+    "Reset this template?" : {},
+    "Reset to Bambuddy's default area" : {},
+    "Reset to default" : {},
+    "Reset to defaults" : {},
+    "Reset used weight to 0" : {},
+    "Resolution" : {},
+    "Restart Bambuddy on the server so it loads the restored data. You may need to sign in again." : {},
+    "Restore" : {},
+    "Restore %lld categor%@…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Restore %1$lld categor%2$@…"
+          }
+        }
+      }
+    },
+    "Restore built-in types" : {},
+    "Restore from Git" : {},
+    "Restore this spool?" : {},
+    "Restore…" : {},
+    "Result" : {},
+    "Results" : {},
+    "Results from the whole library" : {},
+    "Resume" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortsetzen"
+          }
+        }
+      }
+    },
+    "Resume %@ jobs?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@-Aufträge fortsetzen?"
+          }
+        }
+      }
+    },
+    "Resume %@?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ fortsetzen?"
+          }
+        }
+      }
+    },
+    "Resumed %@ queue." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@-Warteschlange fortgesetzt."
+          }
+        }
+      }
+    },
+    "Resumed %@: %lld jobs restored." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ fortgesetzt: %#@jobs@ wiederhergestellt."
+          },
+          "substitutions" : {
+            "jobs" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Auftrag"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg Aufträge"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumed %1$@: %#@jobs@ restored."
+          },
+          "substitutions" : {
+            "jobs" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg job"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg jobs"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Retention applies to everything in the trash, including files people delete by hand." : {},
+    "Retry failed copies" : {},
+    "Retry of run #%lld" : {},
+    "Revoke" : {},
+    "Revoke %@?" : {},
+    "Revoke key" : {},
+    "Revoke token" : {},
+    "Right nozzle" : {},
+    "Role" : {},
+    "Rotate spool during drying" : {},
+    "Rotation" : {},
+    "Routines" : {},
+    "Row %lld: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Row %1$lld: %2$@"
+          }
+        }
+      }
+    },
+    "Rows" : {},
+    "Rows in file" : {},
+    "Rows that already exist are updated to match the backup. Newer changes to those rows are lost." : {},
+    "Rows with errors are skipped. Fix them in the file and import again." : {},
+    "Rows: %lld" : {},
+    "RRGGBB" : {},
+    "Run" : {},
+    "Run #%lld" : {},
+    "Run %@" : {},
+    "Run a backup now?" : {},
+    "Run a Git backup first, then it shows up here." : {},
+    "Run anyway" : {},
+    "Run diagnostics" : {},
+    "Run history" : {},
+    "Run on a schedule" : {},
+    "Running" : {},
+    "Running low (%lld)" : {},
+    "Safety margin: %lld %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Safety margin: %1$lld %2$@"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichern"
+          }
+        }
+      }
+    },
+    "Save 3MF preview images" : {},
+    "Save address" : {},
+    "Save and enable" : {},
+    "Save API key" : {},
+    "Save as template" : {},
+    "Save in" : {},
+    "Save schedule" : {},
+    "Save the area first. The check uses the saved one." : {},
+    "Saved as RRGGBBAA. The catalog is Bambuddy's color list; it fills the name and color together." : {},
+    "Saved secrets show as asterisks. Leave them alone to keep them." : {},
+    "Saved sheets" : {},
+    "Say what you did, what you expected and what you saw instead." : {},
+    "Scan spool" : {},
+    "Scan spool label…" : {},
+    "Scanning %lld of %lld…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Scanning %1$lld of %2$lld…"
+          }
+        }
+      }
+    },
+    "Schedule" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitplan"
+          }
+        }
+      }
+    },
+    "Schedule AMS drying" : {},
+    "Schedule AMS HT drying" : {},
+    "Schedule drying" : {},
+    "Scheduled backups" : {},
+    "Scheduled drying" : {},
+    "Scheduled drying failed" : {},
+    "Scope" : {},
+    "Screenshot (optional)" : {},
+    "Search again" : {},
+    "Search by print name" : {},
+    "Search entities" : {},
+    "Search events" : {},
+    "Search filaments" : {},
+    "Search files" : {},
+    "Search Manyfold" : {},
+    "Search messages" : {},
+    "Search presets" : {},
+    "Search prints" : {},
+    "Search profiles" : {},
+    "Search spool types" : {},
+    "Search STL files" : {},
+    "Search the whole library" : {},
+    "Searches the network Bambuddy is on and fills in the name, serial, address and model for you." : {},
+    "Security" : {},
+    "Select" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auswählen"
+          }
+        }
+      }
+    },
+    "Select all" : {},
+    "Select all %@ permissions" : {},
+    "Select none" : {},
+    "Select objects to skip" : {},
+    "Select spools" : {},
+    "Select spools to label, archive, move or delete" : {},
+    "Selected printers" : {},
+    "Self-hosted Obico ML server. Edit its address and token under Server address and token." : {},
+    "Send a new code" : {},
+    "Send a notification on alert" : {},
+    "Send at" : {},
+    "Send notifications" : {},
+    "Send report" : {},
+    "Send test before saving" : {},
+    "Send test notification" : {},
+    "Send this bug report?" : {},
+    "Sends the user a one-hour link to choose a new password." : {},
+    "Sensitivity" : {},
+    "Sensitivity: %@" : {},
+    "Sensor" : {},
+    "Sensors and filament" : {},
+    "Sent to the address on your account." : {},
+    "Serial number" : {},
+    "Serial wasn't announced; you'll need to enter it." : {},
+    "Series" : {},
+    "Server" : {},
+    "Server address and token" : {},
+    "Server backup codes" : {},
+    "Server login is off" : {},
+    "Server logs" : {},
+    "Session length: %lld h" : {},
+    "Sessions" : {},
+    "Set" : {},
+    "Set %@ temperature" : {},
+    "Set fan speed" : {},
+    "Set print hours" : {},
+    "Set remaining" : {},
+    "Set remaining grams" : {},
+    "Set up authenticator app" : {},
+    "Set up plate tag" : {},
+    "Settings" : {},
+    "Settings (%lld)" : {},
+    "Setup key" : {},
+    "SHA-256 %@" : {},
+    "Share .crt" : {},
+    "Share %@" : {},
+    "Share or save" : {},
+    "Share these entries" : {},
+    "Shopping list" : {},
+    "Short on filament" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filament knapp"
+          }
+        }
+      }
+    },
+    "Shortened: the file is longer than the server shows." : {},
+    "Shortest job first" : {},
+    "Show" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anzeigen"
+          }
+        }
+      }
+    },
+    "Show archived" : {},
+    "Show differences only" : {},
+    "Show everyone's tokens" : {},
+    "Show hidden files" : {},
+    "Show inactive" : {},
+    "Show on location card" : {},
+    "Show on printer card" : {},
+    "Show print details" : {},
+    "Showing %lld of %lld lines in the log file." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Showing %1$lld of %2$lld lines in the log file."
+          }
+        }
+      }
+    },
+    "Showing the most recent 50,000 prints in this range." : {},
+    "Shows details" : {},
+    "Shrunk to %lld px and sent as a JPEG. It's posted publicly with the issue, so check it for anything private." : {},
+    "Sign in" : {},
+    "Sign in again" : {},
+    "Sign in as admin to install" : {},
+    "Sign in instead" : {},
+    "Sign in to continue" : {},
+    "Sign in to manage" : {},
+    "Sign in to remember presets" : {},
+    "Sign in to your server" : {},
+    "Sign in with Orca Cloud" : {},
+    "Sign in with your new password." : {},
+    "Sign out" : {},
+    "Sign out of Bambu Cloud" : {},
+    "Sign out of Bambu Cloud?" : {},
+    "Sign out of LayerPal" : {},
+    "Sign out of Orca Cloud" : {},
+    "Sign out of Orca Cloud?" : {},
+    "Sign out of server admin?" : {},
+    "Sign out of your server on this iPhone?" : {},
+    "Sign-in" : {},
+    "Signed in as" : {},
+    "Since last" : {},
+    "Size" : {},
+    "Skip" : {},
+    "Skip %lld object%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Skip %1$lld object%2$@"
+          }
+        }
+      }
+    },
+    "Skip %lld object%@?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Skip %1$lld object%2$@?"
+          }
+        }
+      }
+    },
+    "Skip objects" : {},
+    "Skipped" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übersprungen"
+          }
+        }
+      }
+    },
+    "Skipped objects stay skipped until the print ends. Skip an object that has failed so the printer stops printing it." : {},
+    "Slice" : {},
+    "Slice as designed" : {},
+    "Slice on the server" : {},
+    "Sliced" : {},
+    "Sliced files only" : {},
+    "Sliced for" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesliced für"
+          }
+        }
+      }
+    },
+    "Sliced for %@" : {},
+    "Slicer certificate" : {},
+    "Slicer estimate divided by actual time on completed prints. Over 100% means it finished faster than estimated." : {},
+    "Slicer login" : {},
+    "Slicer presets" : {},
+    "Slicer profiles" : {},
+    "Slicers stop seeing it and any upload in progress is dropped." : {},
+    "Slicing %@" : {},
+    "Slot" : {},
+    "Slot %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slot %lld"
+          }
+        }
+      }
+    },
+    "Slot %lld (%@) is not mapped." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slot %1$lld (%2$@) ist nicht zugeordnet."
+          }
+        }
+      }
+    },
+    "Slot %lld needs %@ but is mapped to %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slot %1$lld braucht %2$@, ist aber %3$@ zugeordnet."
+          }
+        }
+      }
+    },
+    "Slot configured" : {},
+    "Smart plugs" : {},
+    "Snapshot delay after light: %@ s" : {},
+    "Snapshot URL (optional)" : {},
+    "Snapshots" : {},
+    "Snooze alerts" : {},
+    "Sort" : {},
+    "Sort and filter" : {},
+    "Sort by" : {},
+    "Source" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelle"
+          }
+        }
+      }
+    },
+    "Source code" : {},
+    "Source deleted" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelle gelöscht"
+          }
+        }
+      }
+    },
+    "Source file" : {},
+    "Spool actions" : {},
+    "Spool assigned" : {},
+    "Spool catalog" : {},
+    "Spool catalog actions" : {},
+    "Spool inventory" : {},
+    "Spool not found" : {},
+    "Spool weight (g)" : {},
+    "Spoolman" : {},
+    "Spoolman keeps category, nozzle temperatures and the low-stock alert out of this form. Emptying subtype, brand or cost can't be done from here." : {},
+    "Spoolman mode: spools come from your Spoolman server." : {},
+    "Spools" : {},
+    "Spools need to be in inventory." : {},
+    "Spools you already added aren't affected." : {},
+    "Spools: %lld" : {},
+    "Spread copies" : {},
+    "Stagger group size: %lld" : {},
+    "Stagger interval: %lld min" : {},
+    "Standard" : {},
+    "Start" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starten"
+          }
+        }
+      }
+    },
+    "Start (date)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beginn"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start"
+          }
+        }
+      }
+    },
+    "Start %@" : {},
+    "Start another report" : {},
+    "Start anyway?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trotzdem starten?"
+          }
+        }
+      }
+    },
+    "Start at" : {},
+    "Start at %lld°C for %lld h" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Start at %1$lld°C for %2$lld h"
+          }
+        }
+      }
+    },
+    "Start at a set time" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu einer bestimmten Zeit starten"
+          }
+        }
+      }
+    },
+    "Start at label %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Start at label %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Start automatically" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch starten"
+          }
+        }
+      }
+    },
+    "Start calibration" : {},
+    "Start calibration?" : {},
+    "Start drying" : {},
+    "Start drying %@?" : {},
+    "Start now" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt starten"
+          }
+        }
+      }
+    },
+    "Start over" : {},
+    "Start search" : {},
+    "Start time" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startzeit"
+          }
+        }
+      }
+    },
+    "Started" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestartet"
+          }
+        }
+      }
+    },
+    "Started %@" : {},
+    "Started without the filament check." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Filamentprüfung gestartet."
+          }
+        }
+      }
+    },
+    "Started. The scheduler will send it to the printer." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gestartet. Die Planung schickt den Auftrag an den Drucker."
+          }
+        }
+      }
+    },
+    "Starting part-way through a sheet lets you reuse one with labels already peeled off." : {},
+    "Starting turns on debug logging and asks every printer for fresh data, so the report carries useful detail. Debug logging goes back to how it was when you stop." : {},
+    "Starts" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Startet"
+          }
+        }
+      }
+    },
+    "Starts %@" : {},
+    "Starts as soon as possible" : {},
+    "Starts with" : {},
+    "State" : {},
+    "Statistics, 30 days (CSV)" : {},
+    "Stats" : {},
+    "Status" : {},
+    "Status of %@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Status of %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "Step" : {},
+    "Stickers already on %@ stop working. Print or write a new one." : {},
+    "STL files" : {},
+    "Stop" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoppen"
+          }
+        }
+      }
+    },
+    "Stop %@?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ stoppen?"
+          }
+        }
+      }
+    },
+    "Stop drying" : {},
+    "Stop drying and cancel" : {},
+    "Stop print" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Druck stoppen"
+          }
+        }
+      }
+    },
+    "Stop sent." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stoppbefehl gesendet."
+          }
+        }
+      }
+    },
+    "Stop this print?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesen Druck stoppen?"
+          }
+        }
+      }
+    },
+    "Storage location" : {},
+    "Stored on each printer and read over MQTT, so the printer has to be online." : {},
+    "Stream URL" : {},
+    "Streaming overlay" : {},
+    "Subnet, e.g. 192.168.1.0/24" : {},
+    "Subtype (Basic, Matte, Silk…)" : {},
+    "Success rate" : {},
+    "Success rate trend, completed over completed plus failed" : {},
+    "Sum of prints" : {},
+    "Summary" : {},
+    "Supplier" : {},
+    "Suppliers" : {},
+    "Swatch" : {},
+    "Swipe a token to revoke it." : {},
+    "Swipe to download or delete. Press and hold for restore." : {},
+    "Switch airduct to %@?" : {},
+    "Switch to %@" : {},
+    "Sync" : {},
+    "Sync all printers" : {},
+    "Sync AMS to Spoolman" : {},
+    "System" : {},
+    "Tags" : {},
+    "Tags, separated by commas" : {},
+    "Tailscale connected" : {},
+    "Tailscale not available" : {},
+    "Tap + to add one." : {},
+    "Tap + to add where you buy filament." : {},
+    "Tap + to create one so slicers can send prints straight to it." : {},
+    "Tap + to create one, then add it to files." : {},
+    "Tap + to describe a sheet of labels." : {},
+    "Tap + to queue a print from your library or past prints." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe auf +, um einen Druck aus der Bibliothek oder aus früheren Drucken einzureihen."
+          }
+        }
+      }
+    },
+    "Tap + to start one." : {},
+    "Tap a file to archive it with tags, notes and a project. Swipe to discard." : {},
+    "Tap a printer to fill in its name, serial, address and model. You still need its access code." : {},
+    "Tap a type to edit it. Interval changes apply to printers that use the default." : {},
+    "Tap an NFC sticker" : {},
+    "Tap Edit, then drag the handles to reorder. The order matches Bambuddy's sidebar." : {},
+    "Target" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziel"
+          }
+        }
+      }
+    },
+    "Target number of plates (optional)" : {},
+    "Target printer" : {},
+    "Temperature" : {},
+    "Temperature and AMS history" : {},
+    "Temperatures (°C, optional)" : {},
+    "Templates" : {},
+    "Test" : {},
+    "Test and diagnose camera" : {},
+    "Test connection" : {},
+    "Test saved key" : {},
+    "Tests the stream or snapshot address saved on this printer." : {},
+    "The address and long-lived access token Bambuddy uses to reach Home Assistant." : {},
+    "The address changed, so type the token again (leave it empty only if the server has none)." : {},
+    "The address changed, so type the token again." : {},
+    "The address must start with http:// or https://." : {},
+    "The AMS heats its spools until the timer ends." : {},
+    "The AMS stops heating its spools." : {},
+    "The app can no longer sign anyone in, and its granted access is removed." : {},
+    "The backup file is removed from the server for good." : {},
+    "The bind IP is the address of your server's network card that slicers connect to. Each running virtual printer needs its own. Override the remote interface only if the auto-detected address is wrong (several network cards, Docker, VPN)." : {},
+    "The built-in sizes are always available when printing." : {},
+    "The callback URL must match exactly what the app sends, with no #fragment. Plain http works on a home network." : {},
+    "The catalog is empty" : {},
+    "The check runs on your server, which asks GitHub for the latest release." : {},
+    "The current secret stops working immediately. Update the app with the new one." : {},
+    "The file is removed from the server and cannot be restored." : {},
+    "The job goes to the first printer that is free and matches one of the chosen files." : {},
+    "The job may wait or fail until the right filament is loaded." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Auftrag wartet oder scheitert eventuell, bis das richtige Filament geladen ist."
+          }
+        }
+      }
+    },
+    "The jobs stay in the queue; they just stop being a batch." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Aufträge bleiben in der Warteschlange, gehören aber nicht mehr zu einer Serie."
+          }
+        }
+      }
+    },
+    "The linked folders have no files yet." : {},
+    "The loaded spool may run out before this finishes." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die geladene Spule könnte vorher leer sein."
+          }
+        }
+      }
+    },
+    "The login for your server. The password is used once to get a session and is not stored." : {},
+    "The longest a token can live is 365 days. There are no permanent tokens." : {},
+    "The oldest archive in each group stays and takes over the others' prints, photos and notes. The duplicates are removed and this can't be undone." : {},
+    "The overlay page needs a token to read this printer when Bambuddy's login is on. LayerPal creates one named \"LayerPal overlay\" and keeps it on this iPhone. You can revoke it under Camera tokens." : {},
+    "The path must be absolute, starting with /." : {},
+    "The print's files are removed from the server. Its filament and time still count in your statistics." : {},
+    "the printer" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dem Drucker"
+          }
+        }
+      }
+    },
+    "The printer answers over MQTT, so this can take a few seconds." : {},
+    "The printer forgets this slot's filament type, colour and K-profile. The spool itself stays where it is." : {},
+    "The printer has no tray loaded for a filament this job needs." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für ein benötigtes Filament ist kein Fach geladen."
+          }
+        }
+      }
+    },
+    "The printer heats the nozzle and moves filament." : {},
+    "The printer is busy. Firmware can only be copied while it is idle." : {},
+    "The printer is offline." : {},
+    "The printer keeps whatever filament settings it has." : {},
+    "The printer must be idle with an SD card in it. The firmware file is about 100 MB." : {},
+    "The printer refuses to extrude below its minimum temperature." : {},
+    "The printer runs its full auto-home: parks the toolhead, homes X and Y, then Z. Make sure nothing is in the way." : {},
+    "The printer was slow to answer. This list may be incomplete." : {},
+    "The printer will heat up and move its bed and toolhead for several minutes. Remove anything from the plate and keep clear." : {},
+    "The printer will stop printing the selected objects for the rest of this print. This can't be undone." : {},
+    "The printer will stop watching for this while the option is off." : {},
+    "The rate comes from your usage history over the last weeks, and needs at least two days of prints. Filament without enough history shows no estimate." : {},
+    "The received file is deleted from the server. This can't be undone." : {},
+    "The record of which prints used this spool is deleted. The spool's weight is unchanged, and forecasts lose this history." : {},
+    "The result is a 3MF with every chosen object on one plate. Slice it afterward so the slicer can arrange them." : {},
+    "The saved address, client ID and secret are removed from Bambuddy." : {},
+    "The secret isn't stored anywhere you can read it. Replacing it shows a new one once." : {},
+    "The server only shows announcements to admins, unless an admin turns them on for everyone." : {},
+    "The sliced file is saved next to the source as a new library file. Slicing runs on your server." : {},
+    "The spool catalog is empty" : {},
+    "the spool holders" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "die Spulenhalter"
+          }
+        }
+      }
+    },
+    "The spools may run out before the job finishes." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Spulen könnten vor Ende des Auftrags leer sein."
+          }
+        }
+      }
+    },
+    "The support bundle is a ZIP with system info and recent logs, with passwords, tokens and access codes redacted. Share it when asking for help." : {},
+    "The type's default is %@. Setting that value goes back to the default." : {},
+    "The weight of the empty spool, used to work out how much filament is left." : {},
+    "Then move printers into it from its page." : {},
+    "There are no user accounts to manage while the server's login is switched off." : {},
+    "These archives match on every compared setting." : {},
+    "These files don't say which printer they were sliced for. Enter the model, such as H2S or X1C." : {},
+    "These spools may run out before the job finishes." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Spulen könnten vor Ende des Auftrags leer sein."
+          }
+        }
+      }
+    },
+    "These stay required but are not used while \"Slice as designed\" is on." : {},
+    "They lose everything this built-in group gives them. Bambuddy doesn't check that an admin remains." : {},
+    "They lose what this group gave them." : {},
+    "This account has neither manyfold:view nor makerworld:view." : {},
+    "This account's password is managed by your directory server, so it can't be changed here." : {},
+    "This can't be undone." : {},
+    "This can't be undone. Deleting its archives also removes its print history and photos." : {},
+    "This can't be undone. Its printer slots are freed. Archive it instead to keep the history." : {},
+    "This can't be undone. Their archives, queue jobs and library files are kept (ownerless) or deleted with them." : {},
+    "This copies firmware to %@'s SD card. Nothing is installed until you start the update on the printer, and a firmware update takes 10 to 20 minutes during which the printer can't be used. Don't power it off." : {},
+    "This deletes the folder, every subfolder and every file in them. This cannot be undone." : {},
+    "This file" : {},
+    "This file doesn't say which printer it was sliced for." : {},
+    "This is a folder on the machine running Bambuddy (a Docker mount, not a folder on this iPhone). The server operator allows specific roots with BAMBUDDY_EXTERNAL_ROOTS; anything else is refused." : {},
+    "This is LayerPal's own provider. Deleting it stops push alerts and Lock Screen progress on this iPhone until you set up notifications again." : {},
+    "This is the only time Bambuddy shows the full key. Store it somewhere safe; if you lose it, revoke it and make a new one." : {},
+    "This is the only time Bambuddy shows the full token. Store it somewhere safe; if you lose it, revoke it and make a new one." : {},
+    "This is the only time the secret is shown. Put it in the app's settings now." : {},
+    "This job doesn't list any filament slots to map." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieser Auftrag enthält keine Filamentslots zum Zuordnen."
+          }
+        }
+      }
+    },
+    "This key looks like one LayerPal made. If a phone is using it, that phone stops working until you sign in again from LayerPal Settings." : {},
+    "This last step can only be done at the printer." : {},
+    "This only removes the binding in Bambuddy. The entity stays in Home Assistant." : {},
+    "This provider delivers LayerPal's push alerts. Changing its URL or turning it off affects this app." : {},
+    "This removes the file from the printer's storage. It can't be undone." : {},
+    "This resets the counter to now and logs it in the item's history." : {},
+    "This sends the choice to the printer, which can restart or resume the print." : {},
+    "This Spoolman links RFID tags natively." : {},
+    "This stops the print on %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das stoppt den Druck auf %@."
+          }
+        }
+      }
+    },
+    "This switches off power to %@." : {},
+    "This will stop the print on the printer." : {},
+    "Thumbnail of %@" : {},
+    "Time" : {},
+    "Time accuracy per printer, 100 percent means the slicer estimate matched" : {},
+    "Time format" : {},
+    "Time is in the server's zone%@. Older backups beyond the limit are deleted automatically." : {},
+    "Timelapse" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitraffer"
+          }
+        }
+      }
+    },
+    "Timeline, %@" : {},
+    "Timing" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitplan"
+          }
+        }
+      }
+    },
+    "Title" : {},
+    "To" : {},
+    "Today" : {},
+    "Token created" : {},
+    "Top" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach oben"
+          }
+        }
+      }
+    },
+    "Total" : {},
+    "Total hours" : {},
+    "Track this item" : {},
+    "Transaction actions" : {},
+    "Trash" : {},
+    "Trash and automatic purge" : {},
+    "Trash is empty" : {},
+    "Trashed files are removed for good after %lld days. Swipe right to restore." : {},
+    "Tray %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fach %lld"
+          }
+        }
+      }
+    },
+    "Tray for slot %lld, %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fach für Slot %1$lld, %2$@"
+          }
+        }
+      }
+    },
+    "Try again" : {},
+    "Try clearing the search or filters." : {},
+    "Turn off" : {},
+    "Turn off %@?" : {},
+    "Turn off authenticator" : {},
+    "Turn off email codes" : {},
+    "Turn off the plate tag?" : {},
+    "Turn on" : {},
+    "Turn on automatic library purge?" : {},
+    "Turn on automatic purge?" : {},
+    "Turn on debug logging, reproduce the problem, then download the support bundle. Bambuddy won't build one without it." : {},
+    "Turn on email codes" : {},
+    "Turn on LAN Mode Liveview on the printer." : {},
+    "Turn on LAN Only and Developer Mode in the printer's network settings." : {},
+    "Two-factor sign-in" : {},
+    "Two-step verification" : {},
+    "Type" : {},
+    "Type %@ to confirm" : {},
+    "Type actions" : {},
+    "Unassign" : {},
+    "Unassign %@?" : {},
+    "Unassign from %@?" : {},
+    "Unassign spool" : {},
+    "Unassigned" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht zugewiesen"
+          }
+        }
+      }
+    },
+    "unavailable" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nicht verfügbar"
+          }
+        }
+      }
+    },
+    "Ungroup" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auflösen"
+          }
+        }
+      }
+    },
+    "Ungroup (keep the jobs)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serie auflösen (Aufträge behalten)"
+          }
+        }
+      }
+    },
+    "Ungroup these files?" : {},
+    "Ungroup this batch?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Serie auflösen?"
+          }
+        }
+      }
+    },
+    "unknown" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "unbekannt"
+          }
+        }
+      }
+    },
+    "Unlimited" : {},
+    "Unload filament" : {},
+    "Unreachable" : {},
+    "Unread" : {},
+    "Until" : {},
+    "Up lifts the toolhead away from the plate." : {},
+    "Up next" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als Nächstes"
+          }
+        }
+      }
+    },
+    "Up raises the plate toward the nozzle." : {},
+    "Up to 64 characters. Names aren't case-sensitive." : {},
+    "Up to date" : {},
+    "Update" : {},
+    "Update %@" : {},
+    "Update available" : {},
+    "Update available %@" : {},
+    "Update energy price" : {},
+    "Updates" : {},
+    "Updates available" : {},
+    "Upload file" : {},
+    "Upload some STL files to the library first." : {},
+    "Uploading" : {},
+    "US" : {},
+    "Usage history" : {},
+    "Usage history, %@" : {},
+    "USB cameras on the server" : {},
+    "Use a private repository: backups can include printer access codes and integration tokens, and Bambuddy refuses a public one. The token is sent to your server only and isn't shown again." : {},
+    "Use AMS" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AMS verwenden"
+          }
+        }
+      }
+    },
+    "Use an address your phone can reach away from home, like your own domain or Tailscale." : {},
+    "Use an API key instead" : {},
+    "Use external camera" : {},
+    "Use Spoolman" : {},
+    "Use the file Export produced, or one with the same columns." : {},
+    "Use the file's setting" : {},
+    "Used" : {},
+    "Used %@" : {},
+    "Used for cloud slicer presets and firmware info. Your password goes straight to Bambu and isn't kept." : {},
+    "Used for per-print energy cost." : {},
+    "Used per day" : {},
+    "User" : {},
+    "User #%lld" : {},
+    "Username" : {},
+    "Users" : {},
+    "Valid until %@" : {},
+    "Variables" : {},
+    "Verification method" : {},
+    "Verify" : {},
+    "Version to copy" : {},
+    "Vibration calibration" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibrationskalibrierung"
+          }
+        }
+      }
+    },
+    "View" : {},
+    "View only" : {},
+    "Virtual printers use a certificate signed by Bambuddy's own authority. Import it into your slicer's trust store once so the slicer accepts the connection." : {},
+    "Virtual printers use a trusted certificate over Tailscale." : {},
+    "Wait" : {},
+    "Wait for drying to finish" : {},
+    "Wait for me" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf mich warten"
+          }
+        }
+      }
+    },
+    "Wait for me to start it" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warten, bis ich starte"
+          }
+        }
+      }
+    },
+    "Wait while it installs. Expect 10 to 20 minutes." : {},
+    "Waiting for start" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wartet auf Start"
+          }
+        }
+      }
+    },
+    "Wall layout" : {},
+    "Warn when filament is short" : {},
+    "Wear %lld%%" : {},
+    "Wear cost per hour" : {},
+    "Website (optional)" : {},
+    "Weekly" : {},
+    "Weigh the filament (without the spool) and enter what is left." : {},
+    "Weight" : {},
+    "Weight is locked, so AMS syncing won't overwrite it." : {},
+    "What happened?" : {},
+    "What it can do" : {},
+    "What this backup contains" : {},
+    "What to back up" : {},
+    "What you did" : {},
+    "When it spots a failure" : {},
+    "When several printers are free, the higher one in the list gets the job." : {},
+    "Where it prints" : {},
+    "Where to buy" : {},
+    "Where to get it" : {},
+    "Which variants may print it" : {},
+    "Whole file" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ganze Datei"
+          }
+        }
+      }
+    },
+    "With an API key, LayerPal can read your printers but can't set up notifications for you. You'll paste the webhook URL below into your server's settings yourself." : {},
+    "With errors" : {},
+    "Withdraw" : {},
+    "Without a budget, printing against this cost center is unlimited." : {},
+    "Without a saved area, Bambuddy uses its default (the lower middle of the frame)." : {},
+    "Works with any TOTP app. To switch to a new authenticator, turn this off and set it up again." : {},
+    "Works, with warnings" : {},
+    "Write to NFC sticker" : {},
+    "x%lld" : {},
+    "Year" : {},
+    "Yes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja"
+          }
+        }
+      }
+    },
+    "You" : {},
+    "You can close this. The server keeps slicing and the new file appears in the library when it's done." : {},
+    "You can't delete the account you're signed in with." : {},
+    "You'll be asked to sign in to Bambuddy. Then move printers into it from its page." : {},
+    "Your account can't change settings (settings:update), so the schedule is read-only." : {},
+    "Your account can't change settings (settings:update)." : {},
+    "Your account can't change the catalog." : {},
+    "Your account can't create projects, so templates are read-only." : {},
+    "Your account can't view slot assignments." : {},
+    "Your account can't view the forecast." : {},
+    "Your account doesn't have %@." : {},
+    "Your account has no email address, so the server can't save these. Ask an admin to add one." : {},
+    "Your account has no email address. Ask an admin to add one first." : {},
+    "Your account or this app's API key isn't allowed to do that." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Konto oder der API-Schlüssel der App darf das nicht."
+          }
+        }
+      }
+    },
+    "Your Bambu Cloud sign-in expired. Sign in again." : {},
+    "Your Bambuddy account can't read the print log." : {},
+    "Your Bambuddy account can't see pending uploads." : {},
+    "Your Bambuddy account doesn't have cloud:auth or orca_cloud:auth." : {},
+    "Your Bambuddy account doesn't have firmware:update, so firmware can't be installed from here." : {},
+    "Your Bambuddy account needs settings:backup or github:backup." : {},
+    "Your customer number (optional)" : {},
+    "Your self-hosted Obico ML API. The token matches the server's ML_API_TOKEN, if you set one. It is never shown again after saving." : {},
+    "Your server" : {},
+    "Your server emails a 6-digit code at sign-in. The server needs outgoing mail (SMTP) set up." : {},
+    "Your server only lets a signed-in admin change %@. LayerPal keeps your session on this iPhone, never your password." : {},
+    "Your server sends events to LayerPal's push service, which forwards them to this phone. Print and printer names pass through it; nothing is stored beyond what's needed to deliver them." : {},
+    "Your server signs every device out after a password change, including this one." : {},
+    "Your wording for %@ is replaced." : {},
+    "Needs review" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfung offen"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
