@@ -146,3 +146,42 @@ final class MiscRulesTests: XCTestCase {
         XCTAssertNil(BugScreenshot(data: Data("not an image".utf8)))
     }
 }
+
+final class QueuePluralTests: XCTestCase {
+    private func check(_ language: String, one: [String], two: [String], file: StaticString = #filePath, line: UInt = #line) throws {
+        let path = try XCTUnwrap(Bundle.main.path(forResource: language, ofType: "lproj"), file: file, line: line)
+        let bundle = try XCTUnwrap(Bundle(path: path), file: file, line: line)
+        let locale = Locale(identifier: language)
+        for (count, expected) in [(1, one), (2, two)] {
+            XCTAssertEqual([
+                QueueText.skippedJobs(printer: "Shifu", count: count, bundle: bundle, locale: locale),
+                QueueText.waitingJobs(model: "X1C", count: count, bundle: bundle, locale: locale),
+                QueueText.resumed(printer: "Shifu", restored: count, bundle: bundle, locale: locale),
+            ], expected, file: file, line: line)
+        }
+    }
+
+    func testEnglishPlurals() throws {
+        try check("en", one: [
+            "Shifu: the last print failed, so 1 queued job was skipped.",
+            "1 \"Any X1C\" job is waiting: the last print failed on every free X1C.",
+            "Resumed Shifu: 1 job restored.",
+        ], two: [
+            "Shifu: the last print failed, so 2 queued jobs were skipped.",
+            "2 \"Any X1C\" jobs are waiting: the last print failed on every free X1C.",
+            "Resumed Shifu: 2 jobs restored.",
+        ])
+    }
+
+    func testGermanPlurals() throws {
+        try check("de", one: [
+            "Shifu: Der letzte Druck ist fehlgeschlagen, daher wurde 1 wartender Auftrag übersprungen.",
+            "1 Auftrag für „beliebiger X1C“ wartet: Der letzte Druck ist auf jedem freien X1C fehlgeschlagen.",
+            "Shifu fortgesetzt: 1 Auftrag wiederhergestellt.",
+        ], two: [
+            "Shifu: Der letzte Druck ist fehlgeschlagen, daher wurden 2 wartende Aufträge übersprungen.",
+            "2 Aufträge für „beliebiger X1C“ warten: Der letzte Druck ist auf jedem freien X1C fehlgeschlagen.",
+            "Shifu fortgesetzt: 2 Aufträge wiederhergestellt.",
+        ])
+    }
+}

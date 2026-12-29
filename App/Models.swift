@@ -299,15 +299,15 @@ struct QueueItem: Codable, Identifiable {
     /// H2C nozzle rack: filament group id -> 1-based rack position (JSON object keys are strings).
     let nozzleRackChoice: [String: Int]?
 
-    var name: String { archiveName ?? libraryFileName ?? "Print job" }
+    var name: String { archiveName ?? libraryFileName ?? String(localized: "Print job") }
 
     var target: String {
         if let printerName { return printerName }
         if let targetModel {
             let model = Printer.modelNames[targetModel] ?? targetModel
-            return targetLocation.map { "Any \(model) · \($0)" } ?? "Any \(model)"
+            return targetLocation.map { String(localized: "Any \(model) · \($0)") } ?? String(localized: "Any \(model)")
         }
-        return "Unassigned"
+        return String(localized: "Unassigned")
     }
 
     var thumbnailPath: String? {
@@ -378,10 +378,10 @@ struct Archive: Codable, Identifiable {
 
     var stateLabel: String {
         switch status {
-        case "completed": "Completed"
-        case "failed": "Failed"
-        case "cancelled", "aborted", "stopped": "Cancelled"
-        case "printing": "Printing"
+        case "completed": String(localized: "Completed")
+        case "failed": String(localized: "Failed")
+        case "cancelled", "aborted", "stopped": String(localized: "Cancelled")
+        case "printing": String(localized: "Printing")
         default: status.capitalized
         }
     }

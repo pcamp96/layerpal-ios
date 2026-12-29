@@ -12,6 +12,9 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.10"
+    # Collect UI strings into the String Catalog (App/Localizable.xcstrings).
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     # Shown as "LayerPal 1.0.0 (10)". Bump MARKETING_VERSION per release, CURRENT_PROJECT_VERSION per upload.
     MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "10"

@@ -20,7 +20,7 @@ struct QueueItemMappingSheet: View {
                 Section {
                     Text(item.name).font(.headline)
                     LabeledContent("Printer", value: item.target)
-                    if let plate = item.plateId { LabeledContent("Plate", value: "Plate \(plate)") }
+                    if let plate = item.plateId { LabeledContent("Plate", value: String(localized: "Plate \(plate)")) }
                 }
                 FilamentMappingSection(model: model, target: target)
                 if model.needs.isEmpty, !model.loadingNeeds, model.needsError == nil {

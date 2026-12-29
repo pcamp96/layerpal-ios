@@ -23,7 +23,7 @@ struct QueueBatchPlate: Decodable, Identifiable {
     let canDispatch: Bool?
 
     var id: Int { plateId ?? -1 }
-    var title: String { plateName?.isEmpty == false ? plateName! : (plateId.map { "Plate \($0)" } ?? "Whole file") }
+    var title: String { plateName?.isEmpty == false ? plateName! : (plateId.map { String(localized: "Plate \($0)") } ?? String(localized: "Whole file")) }
 }
 
 /// GET /queue/batches (PrintBatchResponse)
@@ -107,7 +107,7 @@ struct ArchivePlate: Decodable, Identifiable {
     let bedType: String?
 
     var id: Int { index }
-    var title: String { name?.isEmpty == false ? name! : "Plate \(index)" }
+    var title: String { name?.isEmpty == false ? name! : String(localized: "Plate \(index)") }
     var thumbnailPath: String? { hasThumbnail == true ? "archives/\(archiveIdForThumb ?? 0)/plate-thumbnail/\(index)" : nil }
     // Filled in by ArchivePlatesResponse so the plate can build its own thumbnail path.
     var archiveIdForThumb: Int?
@@ -138,7 +138,13 @@ struct ArchivePlatesResponse: Decodable {
 enum TriState: String, CaseIterable, Identifiable {
     case auto, on, off
     var id: String { rawValue }
-    var label: String { rawValue.capitalized }
+    var label: String {
+        switch self {
+        case .auto: String(localized: "Auto")
+        case .on: String(localized: "On")
+        case .off: String(localized: "Off")
+        }
+    }
 }
 
 /// The per-job print options Bambuddy's dispatch dialog offers.
@@ -294,7 +300,7 @@ enum FriendlyError {
             if let detail = json["detail"] as? String { return detail }
             if let list = json["detail"] as? [[String: Any]], let msg = list.first?["msg"] as? String { return msg }
         }
-        if code == 403 { return "Your account or this app's API key isn't allowed to do that." }
+        if code == 403 { return String(localized: "Your account or this app's API key isn't allowed to do that.") }
         return error.localizedDescription
     }
 
@@ -308,14 +314,14 @@ enum FriendlyError {
         switch code {
         case "insufficient_filament":
             let deficits = (detail["deficit"] as? [[String: Any]] ?? []).map { d -> String in
-                let type = d["filament_type"] as? String ?? "Filament"
+                let type = d["filament_type"] as? String ?? String(localized: "Filament")
                 let need = (d["required_grams"] as? Double).map { String(format: "%.0f g", $0) } ?? "?"
-                let have = (d["remaining_grams"] as? Double).map { String(format: "%.0f g", $0) } ?? "unknown"
-                return "\(type): needs \(need), loaded \(have)"
+                let have = (d["remaining_grams"] as? Double).map { String(format: "%.0f g", $0) } ?? String(localized: "unknown")
+                return String(localized: "\(type): needs \(need), loaded \(have)")
             }
-            return "The loaded spool may run out before this finishes.\n" + deficits.joined(separator: "\n")
+            return String(localized: "The loaded spool may run out before this finishes.") + "\n" + deficits.joined(separator: "\n")
         case "unmatched_filament":
-            return "The printer has no tray loaded for a filament this job needs."
+            return String(localized: "The printer has no tray loaded for a filament this job needs.")
         default:
             return nil
         }
@@ -355,4 +361,22 @@ struct QueueAccess {
     var canUpdateAny: Bool { farm.can("queue:update_all") || farm.can("queue:update_own") }
     var canDeleteAny: Bool { farm.can("queue:delete_all") || farm.can("queue:delete_own") }
     var canReorder: Bool { farm.can("queue:update_all") } // POST /queue/reorder requires queue:update_all
+}
+
+// MARK: Plural texts
+
+/// Sentences with a job count. Bundle and locale are parameters so tests can check the plural forms per language.
+enum QueueText {
+    static func skippedJobs(printer: String, count: Int, bundle: Bundle = .main, locale: Locale = .current) -> String {
+        String(localized: "\(printer): the last print failed, so \(count) queued jobs were skipped.", bundle: bundle, locale: locale)
+    }
+
+    static func waitingJobs(model: String, count: Int, bundle: Bundle = .main, locale: Locale = .current) -> String {
+        String(localized: "\(count) \"Any \(model)\" jobs are waiting: the last print failed on every free \(model).",
+               bundle: bundle, locale: locale)
+    }
+
+    static func resumed(printer: String, restored: Int, bundle: Bundle = .main, locale: Locale = .current) -> String {
+        String(localized: "Resumed \(printer): \(restored) jobs restored.", bundle: bundle, locale: locale)
+    }
 }
